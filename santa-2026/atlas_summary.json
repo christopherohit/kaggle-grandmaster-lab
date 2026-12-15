@@ -1,0 +1,16 @@
+{
+  "dataset": "Santa 2026: 1,000-Puzzle Structural & Algebraic Complexity Atlas",
+  "n_scored": 1000,
+  "n_practice": 200,
+  "practice_5fold_family_acc": 0.865,
+  "practice_5fold_lb_mae": 1.92,
+  "scored_predicted_families": {
+    "independent": 228,
+    "mixed": 299,
+    "shared": 249,
+    "multiplicative": 204,
+    "tiny": 20
+  },
+  "scored_total_sample_steps": 1490379,
+  "scored_sum_est_lower_bounds": 27747.1
+}
