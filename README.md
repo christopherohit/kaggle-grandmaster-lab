@@ -6,28 +6,28 @@
   <a href="https://christopherohit.github.io/ai4e/"><img src="https://img.shields.io/badge/AI4E-Interactive_Lab-10b981?style=for-the-badge" alt="AI4E" /></a>
 </p>
 
-Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://www.kaggle.com/hendrichscullen) — housing open research datasets, reproducible data-curation pipelines, diagnostic atlases, and public benchmark notebooks. *(Active competition private models and private optimization checkpoints are strictly kept out of this repository until competition deadlines.)*
+Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://www.kaggle.com/hendrichscullen) — housing **all 5 public open research datasets**, reproducible data-curation scripts, metadata-only leakage audits, diagnostic atlases, and public benchmark notebooks. *(Active competition private models, raw competition texts, and private solver checkpoints are strictly excluded.)*
 
 ---
 
-## Published Kaggle Datasets
+## Published Kaggle Datasets (5 / 5 Mirrored)
 
 | Dataset | Usability | Domain | Highlights | Links |
 | :--- | :---: | :--- | :--- | :--- |
-| **VehiDE Dataset v2.0** | `10.00 / 10` | Computer Vision · Insurance AI | `13,622` clean RGB JPEGs (`11,350` train / `2,272` val), `35,487` `pycocotools`-verified masks across `7` damage classes, `0` corrupt/RGBA thumbnails, `0` train↔val leakage. *IEEE KSE 2023 & JIT 2024*. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) · [Details](vehide-v2/README.md) |
-| **Name That LLM — 18-Model Forensic Stylometry Suite** | `10.00 / 10` | LLM Forensics · NLP | `132` pure Unicode typography, punctuation & discourse features across `2,699` competition passages (`18` frontier LLMs) + deterministic 5-fold `GroupKFold(prompt_id)`. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/name-that-llm-18-model-forensic-stylometry-suite) · [Code](name-that-llm/) |
+| **VehiDE Dataset v2.0** | `10.00 / 10` | Computer Vision · Insurance AI | `13,622` clean RGB JPEGs (`11,350` train / `2,272` val), `35,487` `pycocotools`-verified masks across `7` damage classes, `0` corrupt/RGBA thumbnails, `0` train↔val leakage. *IEEE KSE 2023 & JIT 2024*. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) · [Details](vehide-v2/README.md) · [CarInspectionDamage](https://github.com/christopherohit/CarInspectionDamage) |
+| **Name That LLM — Forensic Stylometry Suite (v2)** | `10.00 / 10` | LLM Forensics · NLP | `132` pure Unicode typography, punctuation & discourse features across `2,699` passages (`18` frontier LLMs), 5-fold `GroupKFold(prompt_id)`, **plus Open Pool v22 metadata audit CSVs** (`478,404` rows, `84` sources, zero raw text) and `kimi-k3` `gen_reasoning` strata (`3.8×` median `w` cliff). | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/name-that-llm-18-model-forensic-stylometry-suite) · [Code](name-that-llm/) |
 | **Santa 2026 — 1,000-Puzzle Algebraic Complexity Atlas** | `10.00 / 10` | Combinatorial Optimization | Exact 64-bit Miller-Rabin + Pollard-Rho prime factorizations, pairwise GCD/difference graphs, and 5-fold CV family & lower-bound predictions across `1,000` scored + `200` practice puzzles. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas) · [Code](santa-2026/) |
-| **Google QCC — Quantum Verifier Atlas & Salt Ledger** | `10.00 / 10` | Fault-Tolerant Quantum Compilation | `7,278` exact verifier-derived analytical rows across DQI (`R(ε⁺)·Q²·T`), InvSqrt (`Q·C` tolerance frontier), and `FeMoCo76o113e` DFTHC-SOS (`λ_eff·T·Q`). Zero circuit leakage. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/google-qcc-verifier-atlas-salt-ledger) · [Details](google-qcc/README.md) |
-| **PLE & GGA — Agent Harness Benchmark Atlas** | `10.00 / 10` | Agent Systems · Multimodal Engineering | Structured 29-task Physical-Engineering Last Exam catalog + `0.4p + 0.6·G·O'` cliff surface (`882` grid rows) + 20 fps / 200 ms Generalist Gaming Agent latency-action budgets. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/ple-gga-agent-harness-benchmark-atlas) · [Details](ple-gga/README.md) |
+| **Google QCC — Quantum Verifier Atlas & Salt Ledger** | `10.00 / 10` | Fault-Tolerant Quantum Compilation | `7,278` exact verifier-derived analytical rows across DQI (`R(ε⁺)·Q²·T`), InvSqrt (`Q·C` tolerance frontier), and `FeMoCo76o113e` DFTHC-SOS (`λ_eff·T·Q`). Zero circuit leakage. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/google-qcc-verifier-atlas-salt-ledger) · [Code](google-qcc/) |
+| **PLE & GGA — Agent Harness Benchmark Atlas** | `10.00 / 10` | Agent Systems · Multimodal Engineering | Structured 29-task Physical-Engineering Last Exam catalog + `0.4p + 0.6·G·O'` cliff surface (`882` grid rows) + 20 fps / 200 ms Generalist Gaming Agent latency-action budgets. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/ple-gga-agent-harness-benchmark-atlas) · [Code](ple-gga/) |
 
 ---
 
-## Published Public Notebooks
+## Published Public Notebooks (5 / 5 Mirrored)
 
 | Notebook | Hardware | Verified Result | Links |
 | :--- | :--- | :--- | :--- |
 | **VehiDE v2 — Complete EDA, COCO Masks & YOLO11s-Seg Baseline** | Kaggle GPU T4 | `yolo11s-seg` (15 epochs, full `2,272` val): **Box mAP@50 = `0.4248`** (`mAP@50-95 = 0.2641`), **Mask mAP@50 = `0.3857`** (`mAP@50-95 = 0.2039`); `shattered_glass` = `0.7729 / 0.7117`. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/vehide-v2-complete-eda-coco-masks-yolo11-seg-b) |
-| **Name That LLM — Forensic Stylometry EDA, Prior-Shift Proof & CPU OOF** | Kaggle CPU (`415.4s`) | 5-fold `GroupKFold(prompt_id)` CPU Orthogonal Blend (Char/Word TF-IDF + 132 Forensic Features LGBM): **Balanced Acc = `0.3671`**, calibrated LogLoss `1.9460 → 1.8087` (`T = 0.585`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/name-that-llm-stylometry-eda-prior-shift-oof) |
+| **Name That LLM \| Open Pool Audit & Drop-In OOF Diagnostic Kit (v2)** | Kaggle CPU (`440.7s`) | Open Pool v22 risk audit + 5-fold `GroupKFold(prompt_id)` CPU Orthogonal Blend (`125` inline forensic features + TF-IDF) + drop-in `USER_OOF_PATH` **5-way textbook decoder benchmark**: Raw/Temp/Bayes BAcc **`0.3671`**, LogLoss `1.9460 → 1.8096` (`T = 0.585`), Saerens (2002) EM **`0.3507`** *(prior collapse `[0.0026, 0.0884]`)*, Hungarian Panel Assignment **`0.4745`** (`+0.1074`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/name-that-llm-stylometry-eda-prior-shift-oof) |
 | **Santa 2026 — Algebraic Anatomy & Verified C++20 Baseline Solver** | Kaggle CPU (`24.8s`) | **91.0%** 5-fold CV family accuracy, **`0.07`-step** lower-bound MAE, and compiled `g++ -O3 -std=c++20` referee-verified **`320,224` ops** (`4.65×` shorter than `1,490,379` sample submission). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/santa-2026-algebraic-anatomy-c-20-solver) |
 | **Google QCC — Verifier Anatomy, Cost Mechanics & Salt Sensitivity EDA** | Kaggle CPU (Offline) | Exact analytical profiling of Clopper-Pearson upper-tail risk `R(ε⁺)` for DQI, `Q·C` precision cliffs for InvSqrt, and `FeMoCo76o113e` `λ_eff` sensitivity for DFTHC-SOS. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/qcc-verifier-anatomy-cost-salt-eda) |
 | **PLE & GGA — Agent Harness Systems EDA & Latency Budget Benchmark** | Kaggle CPU (Offline) | Quantifies the `G = 0` hard-gate ceiling (`0.40` max score) across all 29 PLE dev tasks and characterizes 20 fps / 200 ms action-delay sensitivity for Generalist Gaming Agents. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/ple-gga-agent-harness-eda-benchmark) |
@@ -36,7 +36,8 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 
 ## Real Execution Visualizations
 
-### 1. Name That LLM — 18-Model Typography Fingerprints & GroupKFold Confusion
+### 1. Name That LLM — Open Pool v22 Risk Audit, Typography Fingerprints & Confusion
+![Open Pool v22 Metadata Quality and Leakage Audit](assets/ntl_open_pool_v22_audit.png)
 ![18-Model Forensic Typography Fingerprints](assets/ntl_forensic_fingerprints.png)
 ![18x18 GroupKFold Confusion Matrix and Per-Model Recall](assets/ntl_confusion_and_recall.png)
 
@@ -53,15 +54,31 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 
 ---
 
-## Reproducing Locally
+## Reproducing & Auditing Locally
 
 ```bash
-# 1. Name That LLM — build 132-feature forensic stylometry suite & prompt-disjoint folds
-python3 name-that-llm/build_stylometry_suite.py
+# 0. Pre-push sanitization & leakage gate (blocks private paths, tokens, >5 MB files)
+make audit
 
-# 2. Santa 2026 — build 1,000-puzzle Pollard-Rho algebraic atlas & compile C++20 baseline
-python3 santa-2026/build_atlas.py
+# 1. Name That LLM — stylometry features, Open Pool v22 metadata audit, Notebook v2
+python3 name-that-llm/build_stylometry_suite.py --data-dir <ntl_data_dir> --out-dir <out_dir>
+python3 name-that-llm/build_open_pool_audit.py --pool-parquet <open_pool.parquet> --out-dir name-that-llm --fig-out assets/ntl_open_pool_v22_audit.png
+make build-ntl-nb
+
+# 2. Santa 2026 — 1,000-puzzle Pollard-Rho algebraic atlas & C++20 baseline
+python3 santa-2026/build_atlas.py --data-dir <santa_data_dir> --out-dir <out_dir>
 g++ -O3 -std=c++20 santa-2026/santa_baseline.cpp -o santa_baseline
+
+# 3. Google QCC — verifier-cost surfaces & companion notebook
+python3 google-qcc/build_qcc_atlas.py
+python3 google-qcc/build_qcc_notebook4.py
+
+# 4. PLE & GGA — harness metadata catalogue, latency grid & companion notebook
+python3 ple-gga/build_ple_gga_atlas.py
+python3 ple-gga/build_notebook5.py
+
+# 5. VehiDE v2 — see vehide-v2/README.md and companion repo:
+#    https://github.com/christopherohit/CarInspectionDamage
 ```
 
 ## Author

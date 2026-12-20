@@ -3,13 +3,17 @@ Build 'Santa 2026: 1,000-Puzzle Structural & Algebraic Complexity Atlas'
 Zero solution leakage — pure mathematical & structural features for all 200 practice + 1,000 scored puzzles,
 plus 5-fold CV family & lower-bound prediction models trained on practice_puzzles.csv.
 """
-import csv, json, math, random, time
+import argparse, csv, json, math, random, time
 from collections import Counter
 from pathlib import Path
 
 t0 = time.time()
-DATA_DIR = Path("/Users/nhanhuynh/.gemini/antigravity/scratch/kaggle_gm/santa_2026/data")
-OUT_DIR = Path("/Users/nhanhuynh/.gemini/antigravity/scratch/kaggle_gm/santa_2026/atlas_dataset")
+_ap = argparse.ArgumentParser(description="Build Santa 2026 algebraic complexity atlas.")
+_ap.add_argument("--data-dir", type=Path, default=Path("data"), help="Directory containing Santa 2026 CSVs.")
+_ap.add_argument("--out-dir", type=Path, default=Path("atlas_dataset"), help="Output directory for atlas artifacts.")
+_args = _ap.parse_args()
+DATA_DIR = _args.data_dir
+OUT_DIR = _args.out_dir
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Fast deterministic Miller-Rabin + Pollard-Rho for 64-bit integers (up to 10^18)

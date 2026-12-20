@@ -1,0 +1,35 @@
+{
+  "dataset_slug": "hendrichscullen/ple-gga-agent-harness-benchmark-atlas",
+  "built_utc": "2026-12-15T17:53:32.933642+00:00",
+  "ple_kit_commit": "8320f0402fdca9f42476607f72bcfd5271cd50c9",
+  "ple_dev_task_count": 29,
+  "gga_public_game_allowlist": [
+    "asteroid_capitalist",
+    "blarglike",
+    "cavebots",
+    "off_line"
+  ],
+  "row_counts": {
+    "ple_29_dev_task_catalogue": 29,
+    "ple_paper_score_surface": 882,
+    "gga_latency_action_budget": 41
+  },
+  "gga_reference_constants": {
+    "fps": 20,
+    "decision_ms": 200,
+    "ACT_SECONDS": 0.25,
+    "COMMIT_MAX_S": 1.5,
+    "TURN_SETTLE_S": 0.8,
+    "per_decision_wall_s": 90.0
+  },
+  "artifact_sha256": {
+    "ple_29_dev_task_catalogue.csv": "bdecfcf19b9bcfee335027e3262491f165122238258cbdee73b69575a0588c6f",
+    "ple_paper_score_surface.csv": "cd93c6b5ebfd64fb78fae2a49741196487d6728ce07a3ae387b06077e4cf9ea3",
+    "gga_latency_action_budget.csv": "3c2017498449782ce8eebcce1b35a46725a98bde976293e47232043d93d7c371",
+    "ple_gga_cover.png": "38fef6b0212ac1feab7a3296e01c581e54a590fa5c485e6f634610285301b616",
+    "figures/diag_ple_paper_score_G0_cliff.png": "aec66ba83b68feb3fe7256f2ed950fa664550c5db0199474ef4b10030c6459e1",
+    "figures/diag_gga_delay_sensitivity.png": "7fac20071e92708a662380f08da10094f254f4c82dbc6ed7fefe3c632085e30e"
+  },
+  "build_seconds": 0.72,
+  "leakage_posture": "public_metadata_and_synthetic_grids_only"
+}

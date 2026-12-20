@@ -1,0 +1,18 @@
+{
+  "id": "hendrichscullen/name-that-llm-stylometry-eda-prior-shift-oof",
+  "title": "Name That LLM | Open Pool Audit & Drop-In OOF Diagnostic Kit",
+  "code_file": "name-that-llm-stylometry-eda-prior-shift-oof.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hendrichscullen/name-that-llm-18-model-forensic-stylometry-suite"
+  ],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "kernel_sources": []
+}

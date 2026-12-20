@@ -1,0 +1,1015 @@
+{
+  "title": "Name That LLM: 18-Model Forensic Stylometry Suite",
+  "id": "hendrichscullen/name-that-llm-18-model-forensic-stylometry-suite",
+  "subtitle": "132 stylometry features, 5-fold splits & Open Pool v22 leakage/strata audit",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0"
+    }
+  ],
+  "keywords": [
+    "nlp",
+    "feature engineering",
+    "text",
+    "classification"
+  ],
+  "collaborators": [],
+  "isPrivate": false,
+  "description": "# Name That LLM: 18-Model Forensic Stylometry, 5-Fold Splits & Open Pool v22 Audit Suite\n\nA leak-free, reproducible forensic stylometry, Unicode typography, prompt-disjoint cross-validation feature suite, and **Open Pool v22 metadata quality/leakage audit** built for the [**Name That LLM**](https://www.kaggle.com/competitions/name-that-llm) competition (`18` frontier models across `6` labs, `2,699` passages, `150` prompts).\n\n- **Companion Notebook (CPU, Drop-In OOF Diagnostic Kit):** [Name That LLM | Open Pool Audit & Drop-In OOF Diagnostic Kit](https://www.kaggle.com/code/hendrichscullen/name-that-llm-stylometry-eda-prior-shift-oof)\n- **Open-Source Scripts & Mirror:** [christopherohit/kaggle-grandmaster-lab/name-that-llm](https://github.com/christopherohit/kaggle-grandmaster-lab/tree/main/name-that-llm)\n\n## Version 2 Changelog\n- Added **`open_pool_v22_18model_audit.csv`** (`18` rows × `17` columns): aggregate per-model metadata audit of public `crtproduction/name-that-llm-open-pool` (`478,404` rows across `84` sources), reporting `flag_kb_proxy` (`94,352` = `19.72%`), `flag_kb_proxy_after_ruling` (`22,941` = `4.80%`), `flag_near_train_prompt` (`2,309` = `0.48%`), `flag_train_prompt_regen` (`0`), and `match_weight`/`w_both`/`w` summary statistics. **Zero raw prompt or completion text is included.**\n- Added **`open_pool_kimi_k3_reasoning_strata.csv`** (`7` rows × `12` columns): stratified breakdown of `kimi-k3` (`20,941` rows) by `gen_reasoning` mode, spotlighting the **3.8× median `w` cliff** between `high` (`1.000`, `17.5%`) and `off` (`0.262`, `8.1%`).\n- Corrected the v1 Anthropic sibling-split model label in the dataset description to `claude-opus-5`.\n- Preserved all 3 v1 CSVs unchanged for backward compatibility.\n\n## Key Highlights\n- **Zero-Leakage 5-Fold `GroupKFold(prompt_id)`** (`prompt_group_folds.csv`): 30 unseen prompts (539–540 passages) per fold, matching the unseen-prompt test evaluation setup.\n- **132 Pure Forensic Stylometry & Typography Features** (`train_forensic_features_5fold.csv`):\n  - **Unicode & ASCII Typography**: em-dash rate (`—`), **spaced vs. unspaced em-dash ratio** (`\" — \"` vs `\"—\"`), en-dash (`–`), curly vs. straight double/single quote ratios (`“”`/`’` vs `\"`/`'`), Unicode vs. ASCII ellipsis, non-breaking spaces.\n  - **Punctuation & Sentence Rhythm**: comma, semicolon, colon, exclamation, question, parenthesis, slash, hyphen rates per 1k chars; sentence length mean/std/CV/min/max; opening & closing sentence lengths; paragraph density.\n  - **Markdown & Orthography**: bold/italic/bullet (`-` vs `*` vs `1.`)/heading/code-span counts, contraction rate per 100 words, capitalization ratios, British vs. American spelling indicators.\n  - **Lexical Diversity & Discourse Markers**: Type-Token Ratio (TTR), hapax legomena ratio, Yule's K, character entropy, and 59 curated LLM discourse/hedging markers.\n- **18-Model Fingerprint Summary** (`model_fingerprint_summary.csv`): per-model means revealing crisp structural separators across all 6 labs and same-lab siblings (e.g., `0.00` em-dashes across Google Gemini, `25–27%` spaced em-dashes separating `claude-opus-4-6`/`claude-opus-5` from `claude-opus-4-8`/`fable`/`sonnet`, `0.00` curly quotes on Anthropic/GLM vs `0.42–0.53` on OpenAI and `0.32` on `kimi-k3`).\n\n## Provenance & Update Frequency\n- **v1 features (`train_forensic_features_5fold.csv`, `model_fingerprint_summary.csv`, `prompt_group_folds.csv`):** computed strictly from competition `train.csv` metadata/stylometry without raw text redistribution.\n- **v2 Open Pool audit (`open_pool_v22_18model_audit.csv`, `open_pool_kimi_k3_reasoning_strata.csv`):** aggregate non-text metadata derived from the public community pool [`crtproduction/name-that-llm-open-pool`](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool) (`478,404` rows, `84` sources).\n- **Update frequency:** updated as material community audits or methodology revisions are verified before the competition deadline.\n\n## Files\n- `train_forensic_features_5fold.csv` (`2,699` rows × `137` columns): `id`, `prompt_id`, `fold`, `model`, `lab`, + 132 forensic features.\n- `model_fingerprint_summary.csv` (`18` rows × `22` columns): per-model stylistic signature table.\n- `prompt_group_folds.csv` (`150` rows × `2` columns): deterministic prompt-disjoint fold assignments.\n- `open_pool_v22_18model_audit.csv` (`18` rows × `17` columns): per-model Open Pool v22 counts, contamination/leakage flags, and sample-weight quantiles.\n- `open_pool_kimi_k3_reasoning_strata.csv` (`7` rows × `12` columns): `kimi-k3` `gen_reasoning` stratum audit and weight cliff.\n",
+  "resources": [
+    {
+      "path": "train_forensic_features_5fold.csv",
+      "description": "132 pure forensic stylometry, Unicode typography, punctuation, markdown, lexical-diversity, and discourse-marker features for all 2,699 competition passages with deterministic 5-fold GroupKFold(prompt_id) assignments. Zero raw passage text is included.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique passage identifier matching competition train.csv (no raw text)."
+          },
+          {
+            "name": "prompt_id",
+            "type": "string",
+            "description": "Prompt group identifier used for leak-free GroupKFold splitting (150 unique prompts)."
+          },
+          {
+            "name": "fold",
+            "type": "integer",
+            "description": "Deterministic prompt-disjoint 5-fold GroupKFold index (0 through 4)."
+          },
+          {
+            "name": "model",
+            "type": "string",
+            "description": "Canonical LLM model label among the 18 competition classes."
+          },
+          {
+            "name": "lab",
+            "type": "string",
+            "description": "Provider organization/lab grouping (openai, google, anthropic, qwen, zai, moonshot)."
+          },
+          {
+            "name": "n_chars",
+            "type": "integer",
+            "description": "Total character length of the passage."
+          },
+          {
+            "name": "n_words",
+            "type": "integer",
+            "description": "Total regex-tokenized word count of the passage."
+          },
+          {
+            "name": "n_sents",
+            "type": "integer",
+            "description": "Estimated sentence count."
+          },
+          {
+            "name": "n_paras",
+            "type": "integer",
+            "description": "Number of blank-line-separated paragraphs."
+          },
+          {
+            "name": "n_lines",
+            "type": "integer",
+            "description": "Total line count including blank lines."
+          },
+          {
+            "name": "n_nonempty_lines",
+            "type": "integer",
+            "description": "Count of lines containing non-whitespace characters."
+          },
+          {
+            "name": "blank_line_ratio",
+            "type": "number",
+            "description": "Fraction of lines that are blank."
+          },
+          {
+            "name": "mean_word_len",
+            "type": "number",
+            "description": "Mean character length per word."
+          },
+          {
+            "name": "std_word_len",
+            "type": "number",
+            "description": "Standard deviation of character length per word."
+          },
+          {
+            "name": "mean_sent_words",
+            "type": "number",
+            "description": "Mean word count per sentence."
+          },
+          {
+            "name": "std_sent_words",
+            "type": "number",
+            "description": "Standard deviation of word count per sentence."
+          },
+          {
+            "name": "sent_len_cv",
+            "type": "number",
+            "description": "Coefficient of variation of sentence length (std / mean)."
+          },
+          {
+            "name": "min_sent_words",
+            "type": "integer",
+            "description": "Minimum word count across sentences in the passage."
+          },
+          {
+            "name": "max_sent_words",
+            "type": "integer",
+            "description": "Maximum word count across sentences in the passage."
+          },
+          {
+            "name": "first_sent_words",
+            "type": "integer",
+            "description": "Word count of the opening sentence."
+          },
+          {
+            "name": "last_sent_words",
+            "type": "integer",
+            "description": "Word count of the closing sentence."
+          },
+          {
+            "name": "first_para_word_frac",
+            "type": "number",
+            "description": "Fraction of total words occurring in the first paragraph."
+          },
+          {
+            "name": "words_per_para",
+            "type": "number",
+            "description": "Average number of words per paragraph."
+          },
+          {
+            "name": "ttr",
+            "type": "number",
+            "description": "Type-Token Ratio (unique lowercased words divided by total words)."
+          },
+          {
+            "name": "hapax_ratio",
+            "type": "number",
+            "description": "Fraction of words appearing exactly once (hapax legomena)."
+          },
+          {
+            "name": "yules_k",
+            "type": "number",
+            "description": "Yule's K lexical repetitiveness statistic."
+          },
+          {
+            "name": "char_entropy",
+            "type": "number",
+            "description": "Shannon character-level entropy in bits."
+          },
+          {
+            "name": "em_dash",
+            "type": "integer",
+            "description": "Raw count of Unicode em-dash characters (U+2014)."
+          },
+          {
+            "name": "em_dash_per1k",
+            "type": "number",
+            "description": "Em-dash count normalized per 1,000 characters."
+          },
+          {
+            "name": "spaced_em_dash",
+            "type": "integer",
+            "description": "Count of spaced em-dashes (' — ')."
+          },
+          {
+            "name": "unspaced_em_dash",
+            "type": "integer",
+            "description": "Count of unspaced em-dashes (total minus spaced)."
+          },
+          {
+            "name": "spaced_em_dash_ratio",
+            "type": "number",
+            "description": "Share of em-dashes formatted with surrounding spaces."
+          },
+          {
+            "name": "en_dash",
+            "type": "integer",
+            "description": "Raw count of Unicode en-dash characters (U+2013)."
+          },
+          {
+            "name": "double_hyphen",
+            "type": "integer",
+            "description": "Raw count of ASCII double-hyphen sequences ('--')."
+          },
+          {
+            "name": "curly_dq",
+            "type": "integer",
+            "description": "Count of curly double quotation marks (U+201C, U+201D)."
+          },
+          {
+            "name": "straight_dq",
+            "type": "integer",
+            "description": "Count of straight ASCII double quotation marks."
+          },
+          {
+            "name": "curly_dq_ratio",
+            "type": "number",
+            "description": "Curly double quotes divided by all double quotes."
+          },
+          {
+            "name": "curly_sq",
+            "type": "integer",
+            "description": "Count of curly single quotes/apostrophes (U+2018, U+2019)."
+          },
+          {
+            "name": "straight_sq",
+            "type": "integer",
+            "description": "Count of straight ASCII single quotes/apostrophes."
+          },
+          {
+            "name": "curly_sq_ratio",
+            "type": "number",
+            "description": "Curly single quotes divided by all single quotes."
+          },
+          {
+            "name": "unicode_ellipsis",
+            "type": "integer",
+            "description": "Count of Unicode ellipsis characters (U+2026)."
+          },
+          {
+            "name": "ascii_ellipsis",
+            "type": "integer",
+            "description": "Count of ASCII three-dot sequences ('...')."
+          },
+          {
+            "name": "nbsp_count",
+            "type": "integer",
+            "description": "Count of non-breaking spaces (U+00A0)."
+          },
+          {
+            "name": "non_ascii_per1k",
+            "type": "number",
+            "description": "Non-ASCII characters (ord > 127) per 1,000 characters."
+          },
+          {
+            "name": "comma_per1k",
+            "type": "number",
+            "description": "Commas per 1,000 characters."
+          },
+          {
+            "name": "period_per1k",
+            "type": "number",
+            "description": "Periods per 1,000 characters."
+          },
+          {
+            "name": "semicolon_per1k",
+            "type": "number",
+            "description": "Semicolons per 1,000 characters."
+          },
+          {
+            "name": "colon_per1k",
+            "type": "number",
+            "description": "Colons per 1,000 characters."
+          },
+          {
+            "name": "exclam_per1k",
+            "type": "number",
+            "description": "Exclamation marks per 1,000 characters."
+          },
+          {
+            "name": "quest_per1k",
+            "type": "number",
+            "description": "Question marks per 1,000 characters."
+          },
+          {
+            "name": "paren_per1k",
+            "type": "number",
+            "description": "Opening parentheses per 1,000 characters."
+          },
+          {
+            "name": "bracket_per1k",
+            "type": "number",
+            "description": "Opening square brackets per 1,000 characters."
+          },
+          {
+            "name": "slash_per1k",
+            "type": "number",
+            "description": "Forward slashes per 1,000 characters."
+          },
+          {
+            "name": "hyphen_per1k",
+            "type": "number",
+            "description": "ASCII hyphens per 1,000 characters."
+          },
+          {
+            "name": "comma_per_sent",
+            "type": "number",
+            "description": "Average number of commas per sentence."
+          },
+          {
+            "name": "bold_cnt",
+            "type": "integer",
+            "description": "Count of Markdown bold spans (**text**)."
+          },
+          {
+            "name": "italic_cnt",
+            "type": "integer",
+            "description": "Count of Markdown italic spans (*text*)."
+          },
+          {
+            "name": "bullet_dash_cnt",
+            "type": "integer",
+            "description": "Count of Markdown dash bullet lines."
+          },
+          {
+            "name": "bullet_star_cnt",
+            "type": "integer",
+            "description": "Count of Markdown asterisk bullet lines."
+          },
+          {
+            "name": "bullet_num_cnt",
+            "type": "integer",
+            "description": "Count of numbered list item lines."
+          },
+          {
+            "name": "heading_cnt",
+            "type": "integer",
+            "description": "Count of Markdown heading lines (# through ######)."
+          },
+          {
+            "name": "code_tick_cnt",
+            "type": "integer",
+            "description": "Count of inline backtick code spans."
+          },
+          {
+            "name": "has_markdown",
+            "type": "integer",
+            "description": "Binary indicator (1 if any Markdown formatting marker appears, else 0)."
+          },
+          {
+            "name": "contraction_per100w",
+            "type": "number",
+            "description": "English contractions per 100 words."
+          },
+          {
+            "name": "digit_per1k",
+            "type": "number",
+            "description": "ASCII numeric digits per 1,000 characters."
+          },
+          {
+            "name": "upper_per1k",
+            "type": "number",
+            "description": "Uppercase letters per 1,000 characters."
+          },
+          {
+            "name": "all_caps_per100w",
+            "type": "number",
+            "description": "All-caps words (length >= 2) per 100 words."
+          },
+          {
+            "name": "title_words_per100w",
+            "type": "number",
+            "description": "Title-cased words (length >= 2) per 100 words."
+          },
+          {
+            "name": "long_w_ge7_pct",
+            "type": "number",
+            "description": "Percentage of words with length >= 7 characters."
+          },
+          {
+            "name": "long_w_ge10_pct",
+            "type": "number",
+            "description": "Percentage of words with length >= 10 characters."
+          },
+          {
+            "name": "short_w_le3_pct",
+            "type": "number",
+            "description": "Percentage of words with length <= 3 characters."
+          },
+          {
+            "name": "starts_quote",
+            "type": "integer",
+            "description": "Binary indicator (1 if passage begins with a quotation mark)."
+          },
+          {
+            "name": "ends_period",
+            "type": "integer",
+            "description": "Binary indicator (1 if passage ends with a period)."
+          },
+          {
+            "name": "ends_quest",
+            "type": "integer",
+            "description": "Binary indicator (1 if passage ends with a question mark)."
+          },
+          {
+            "name": "ends_exclam",
+            "type": "integer",
+            "description": "Binary indicator (1 if passage ends with an exclamation mark)."
+          },
+          {
+            "name": "br_spell_cnt",
+            "type": "integer",
+            "description": "Count of British English spelling variants matched."
+          },
+          {
+            "name": "us_spell_cnt",
+            "type": "integer",
+            "description": "Count of American English spelling variants matched."
+          },
+          {
+            "name": "dm_however",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'however'."
+          },
+          {
+            "name": "dm_moreover",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'moreover'."
+          },
+          {
+            "name": "dm_furthermore",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'furthermore'."
+          },
+          {
+            "name": "dm_additionally",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'additionally'."
+          },
+          {
+            "name": "dm_therefore",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'therefore'."
+          },
+          {
+            "name": "dm_consequently",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'consequently'."
+          },
+          {
+            "name": "dm_nonetheless",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'nonetheless'."
+          },
+          {
+            "name": "dm_nevertheless",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'nevertheless'."
+          },
+          {
+            "name": "dm_meanwhile",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'meanwhile'."
+          },
+          {
+            "name": "dm_instead",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'instead'."
+          },
+          {
+            "name": "dm_otherwise",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'otherwise'."
+          },
+          {
+            "name": "dm_ultimately",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'ultimately'."
+          },
+          {
+            "name": "dm_essentially",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'essentially'."
+          },
+          {
+            "name": "dm_fundamentally",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'fundamentally'."
+          },
+          {
+            "name": "dm_notably",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'notably'."
+          },
+          {
+            "name": "dm_crucially",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'crucially'."
+          },
+          {
+            "name": "dm_importantly",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'importantly'."
+          },
+          {
+            "name": "dm_interestingly",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'interestingly'."
+          },
+          {
+            "name": "dm_specifically",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'specifically'."
+          },
+          {
+            "name": "dm_particularly",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'particularly'."
+          },
+          {
+            "name": "dm_typically",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'typically'."
+          },
+          {
+            "name": "dm_generally",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'generally'."
+          },
+          {
+            "name": "dm_often",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'often'."
+          },
+          {
+            "name": "dm_rather",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'rather'."
+          },
+          {
+            "name": "dm_indeed",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'indeed'."
+          },
+          {
+            "name": "dm_perhaps",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'perhaps'."
+          },
+          {
+            "name": "dm_actually",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'actually'."
+          },
+          {
+            "name": "dm_simply",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'simply'."
+          },
+          {
+            "name": "dm_clearly",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'clearly'."
+          },
+          {
+            "name": "dm_likely",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'likely'."
+          },
+          {
+            "name": "dm_delve",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'delve'."
+          },
+          {
+            "name": "dm_nuanced",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'nuanced'."
+          },
+          {
+            "name": "dm_tapestry",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'tapestry'."
+          },
+          {
+            "name": "dm_landscape",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'landscape'."
+          },
+          {
+            "name": "dm_realm",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'realm'."
+          },
+          {
+            "name": "dm_robust",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'robust'."
+          },
+          {
+            "name": "dm_seamless",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'seamless'."
+          },
+          {
+            "name": "dm_comprehensive",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'comprehensive'."
+          },
+          {
+            "name": "dm_pivotal",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'pivotal'."
+          },
+          {
+            "name": "dm_vibrant",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'vibrant'."
+          },
+          {
+            "name": "dm_intricate",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'intricate'."
+          },
+          {
+            "name": "dm_multifaceted",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'multifaceted'."
+          },
+          {
+            "name": "dm_foster",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'foster'."
+          },
+          {
+            "name": "dm_underscore",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'underscore'."
+          },
+          {
+            "name": "dm_testament",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'testament'."
+          },
+          {
+            "name": "dm_leverage",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'leverage'."
+          },
+          {
+            "name": "dm_streamline",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'streamline'."
+          },
+          {
+            "name": "dm_harness",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'harness'."
+          },
+          {
+            "name": "dm_elevate",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'elevate'."
+          },
+          {
+            "name": "dm_worth_noting",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'worth noting'."
+          },
+          {
+            "name": "dm_in_practice",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'in practice'."
+          },
+          {
+            "name": "dm_in_short",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'in short'."
+          },
+          {
+            "name": "dm_in_essence",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'in essence'."
+          },
+          {
+            "name": "dm_for_instance",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'for instance'."
+          },
+          {
+            "name": "dm_for_example",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'for example'."
+          },
+          {
+            "name": "dm_in_contrast",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'in contrast'."
+          },
+          {
+            "name": "dm_on_the_other_hand",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'on the other hand'."
+          },
+          {
+            "name": "dm_at_the_same_time",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'at the same time'."
+          },
+          {
+            "name": "dm_as_a_result",
+            "type": "integer",
+            "description": "Exact whole-phrase occurrence count of discourse/hedging marker 'as a result'."
+          },
+          {
+            "name": "dm_total_per100w",
+            "type": "number",
+            "description": "Total matched discourse/hedging markers per 100 words."
+          }
+        ]
+      }
+    },
+    {
+      "path": "model_fingerprint_summary.csv",
+      "description": "Per-model mean stylistic and typographic signature table across all 18 frontier LLMs, highlighting lab-level and same-lab sibling separators.",
+      "schema": {
+        "fields": [
+          {
+            "name": "model",
+            "type": "string",
+            "description": "Canonical LLM model label among the 18 competition classes."
+          },
+          {
+            "name": "lab",
+            "type": "string",
+            "description": "Provider organization/lab grouping (openai, google, anthropic, qwen, zai, moonshot)."
+          },
+          {
+            "name": "n_samples",
+            "type": "integer",
+            "description": "Number of competition training passages for this model."
+          },
+          {
+            "name": "mean_n_words",
+            "type": "number",
+            "description": "Per-model mean of 'n_words': Total regex-tokenized word count of the passage."
+          },
+          {
+            "name": "mean_mean_word_len",
+            "type": "number",
+            "description": "Per-model mean of 'mean_word_len': Mean character length per word."
+          },
+          {
+            "name": "mean_mean_sent_words",
+            "type": "number",
+            "description": "Per-model mean of 'mean_sent_words': Mean word count per sentence."
+          },
+          {
+            "name": "mean_sent_len_cv",
+            "type": "number",
+            "description": "Per-model mean of 'sent_len_cv': Coefficient of variation of sentence length (std / mean)."
+          },
+          {
+            "name": "mean_ttr",
+            "type": "number",
+            "description": "Per-model mean of 'ttr': Type-Token Ratio (unique lowercased words divided by total words)."
+          },
+          {
+            "name": "mean_yules_k",
+            "type": "number",
+            "description": "Per-model mean of 'yules_k': Yule's K lexical repetitiveness statistic."
+          },
+          {
+            "name": "mean_em_dash_per1k",
+            "type": "number",
+            "description": "Per-model mean of 'em_dash_per1k': Em-dash count normalized per 1,000 characters."
+          },
+          {
+            "name": "mean_spaced_em_dash_ratio",
+            "type": "number",
+            "description": "Per-model mean of 'spaced_em_dash_ratio': Share of em-dashes formatted with surrounding spaces."
+          },
+          {
+            "name": "mean_curly_dq_ratio",
+            "type": "number",
+            "description": "Per-model mean of 'curly_dq_ratio': Curly double quotes divided by all double quotes."
+          },
+          {
+            "name": "mean_curly_sq_ratio",
+            "type": "number",
+            "description": "Per-model mean of 'curly_sq_ratio': Curly single quotes divided by all single quotes."
+          },
+          {
+            "name": "mean_semicolon_per1k",
+            "type": "number",
+            "description": "Per-model mean of 'semicolon_per1k': Semicolons per 1,000 characters."
+          },
+          {
+            "name": "mean_colon_per1k",
+            "type": "number",
+            "description": "Per-model mean of 'colon_per1k': Colons per 1,000 characters."
+          },
+          {
+            "name": "mean_paren_per1k",
+            "type": "number",
+            "description": "Per-model mean of 'paren_per1k': Opening parentheses per 1,000 characters."
+          },
+          {
+            "name": "mean_exclam_per1k",
+            "type": "number",
+            "description": "Per-model mean of 'exclam_per1k': Exclamation marks per 1,000 characters."
+          },
+          {
+            "name": "mean_contraction_per100w",
+            "type": "number",
+            "description": "Per-model mean of 'contraction_per100w': English contractions per 100 words."
+          },
+          {
+            "name": "mean_has_markdown",
+            "type": "number",
+            "description": "Per-model mean of 'has_markdown': Binary indicator (1 if any Markdown formatting marker appears, else 0)."
+          },
+          {
+            "name": "mean_bold_cnt",
+            "type": "number",
+            "description": "Per-model mean of 'bold_cnt': Count of Markdown bold spans (**text**)."
+          },
+          {
+            "name": "mean_bullet_dash_cnt",
+            "type": "number",
+            "description": "Per-model mean of 'bullet_dash_cnt': Count of Markdown dash bullet lines."
+          },
+          {
+            "name": "mean_dm_total_per100w",
+            "type": "number",
+            "description": "Per-model mean of 'dm_total_per100w': Total matched discourse/hedging markers per 100 words."
+          }
+        ]
+      }
+    },
+    {
+      "path": "prompt_group_folds.csv",
+      "description": "Deterministic prompt-disjoint 5-fold GroupKFold(prompt_id) split mapping across all 150 competition prompt groups (30 unseen prompts per fold).",
+      "schema": {
+        "fields": [
+          {
+            "name": "prompt_id",
+            "type": "string",
+            "description": "Prompt group identifier used for leak-free GroupKFold splitting (150 unique prompts)."
+          },
+          {
+            "name": "fold",
+            "type": "integer",
+            "description": "Deterministic prompt-disjoint 5-fold GroupKFold index (0 through 4)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "open_pool_v22_18model_audit.csv",
+      "description": "Per-model aggregate metadata audit of public Open Pool v22 (crtproduction/name-that-llm-open-pool, 478,404 rows, 84 sources) across all 18 frontier LLMs, reporting source counts, contamination/leakage flags, and match_weight/w_both/w quantiles. Zero raw prompt or completion text is included.",
+      "schema": {
+        "fields": [
+          {
+            "name": "model",
+            "type": "string",
+            "description": "Canonical LLM model label among the 18 competition classes."
+          },
+          {
+            "name": "lab",
+            "type": "string",
+            "description": "Provider organization/lab grouping (openai, google, anthropic, qwen, zai, moonshot)."
+          },
+          {
+            "name": "n_rows",
+            "type": "integer",
+            "description": "Total Open Pool v22 rows in this group."
+          },
+          {
+            "name": "n_sources",
+            "type": "integer",
+            "description": "Distinct upstream source_dataset values contributing rows for this model."
+          },
+          {
+            "name": "flag_kb_proxy_count",
+            "type": "integer",
+            "description": "Count of rows flagged as knowledge-base proxy matches (flag_kb_proxy=True)."
+          },
+          {
+            "name": "flag_kb_proxy_pct",
+            "type": "number",
+            "description": "Percentage of this model's Open Pool v22 rows with flag_kb_proxy=True."
+          },
+          {
+            "name": "flag_kb_proxy_after_ruling_count",
+            "type": "integer",
+            "description": "Count of KB proxy rows remaining flagged after ruling (flag_kb_proxy_after_ruling=True)."
+          },
+          {
+            "name": "flag_near_train_prompt_count",
+            "type": "integer",
+            "description": "Count of rows flagged for near-duplicate overlap with competition train prompts."
+          },
+          {
+            "name": "flag_train_prompt_regen_count",
+            "type": "integer",
+            "description": "Count of rows flagged as regenerated competition train prompts."
+          },
+          {
+            "name": "match_weight_mean",
+            "type": "number",
+            "description": "Arithmetic mean of Open Pool v22 match_weight."
+          },
+          {
+            "name": "match_weight_median",
+            "type": "number",
+            "description": "Median (50th percentile) of Open Pool v22 match_weight."
+          },
+          {
+            "name": "w_both_mean",
+            "type": "number",
+            "description": "Arithmetic mean of Open Pool v22 combined match weight w_both."
+          },
+          {
+            "name": "w_both_median",
+            "type": "number",
+            "description": "Median (50th percentile) of Open Pool v22 combined match weight w_both."
+          },
+          {
+            "name": "w_mean",
+            "type": "number",
+            "description": "Arithmetic mean of Open Pool v22 final sample weight w."
+          },
+          {
+            "name": "w_p25",
+            "type": "number",
+            "description": "25th percentile of Open Pool v22 final sample weight w."
+          },
+          {
+            "name": "w_median",
+            "type": "number",
+            "description": "Median (50th percentile) of Open Pool v22 final sample weight w."
+          },
+          {
+            "name": "w_p75",
+            "type": "number",
+            "description": "75th percentile of Open Pool v22 final sample weight w."
+          }
+        ]
+      }
+    },
+    {
+      "path": "open_pool_kimi_k3_reasoning_strata.csv",
+      "description": "Stratified aggregate metadata audit of kimi-k3 (20,941 Open Pool v22 rows) grouped by gen_reasoning mode, quantifying row shares, flags, and the 3.8x median weight drop from high (1.000) to off (0.262). Zero raw prompt or completion text is included.",
+      "schema": {
+        "fields": [
+          {
+            "name": "gen_reasoning",
+            "type": "string",
+            "description": "kimi-k3 reasoning mode stratum (high, low, unknown, default, empty, off, other)."
+          },
+          {
+            "name": "n_rows",
+            "type": "integer",
+            "description": "Total Open Pool v22 rows in this group."
+          },
+          {
+            "name": "share_pct",
+            "type": "number",
+            "description": "Percentage share of all 20,941 kimi-k3 Open Pool v22 rows belonging to this stratum."
+          },
+          {
+            "name": "flag_kb_proxy_count",
+            "type": "integer",
+            "description": "Count of rows flagged as knowledge-base proxy matches (flag_kb_proxy=True)."
+          },
+          {
+            "name": "flag_near_train_prompt_count",
+            "type": "integer",
+            "description": "Count of rows flagged for near-duplicate overlap with competition train prompts."
+          },
+          {
+            "name": "match_weight_mean",
+            "type": "number",
+            "description": "Arithmetic mean of Open Pool v22 match_weight."
+          },
+          {
+            "name": "match_weight_median",
+            "type": "number",
+            "description": "Median (50th percentile) of Open Pool v22 match_weight."
+          },
+          {
+            "name": "w_both_mean",
+            "type": "number",
+            "description": "Arithmetic mean of Open Pool v22 combined match weight w_both."
+          },
+          {
+            "name": "w_mean",
+            "type": "number",
+            "description": "Arithmetic mean of Open Pool v22 final sample weight w."
+          },
+          {
+            "name": "w_p25",
+            "type": "number",
+            "description": "25th percentile of Open Pool v22 final sample weight w."
+          },
+          {
+            "name": "w_median",
+            "type": "number",
+            "description": "Median (50th percentile) of Open Pool v22 final sample weight w."
+          },
+          {
+            "name": "w_p75",
+            "type": "number",
+            "description": "75th percentile of Open Pool v22 final sample weight w."
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "description": "Dataset overview, Version 2 changelog, Open Pool v22 provenance, and reproduction instructions."
+    }
+  ]
+}

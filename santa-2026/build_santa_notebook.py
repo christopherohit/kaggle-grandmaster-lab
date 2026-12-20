@@ -1,7 +1,11 @@
-import json
+import argparse, json
 from pathlib import Path
 
-cpp_src = Path("/Users/nhanhuynh/.gemini/antigravity/scratch/kaggle_gm/santa_2026/santa_baseline.cpp").read_text(encoding="utf-8")
+_ap = argparse.ArgumentParser(description="Build Santa 2026 companion notebook.")
+_ap.add_argument("--cpp", type=Path, default=Path(__file__).resolve().parent / "santa_baseline.cpp")
+_ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "santa_2026_algebraic_anatomy_cpp_solver.ipynb")
+_args = _ap.parse_args()
+cpp_src = _args.cpp.read_text(encoding="utf-8")
 
 cells = []
 
@@ -312,6 +316,7 @@ nb = {
     "nbformat_minor": 4
 }
 
-out = Path("/Users/nhanhuynh/.gemini/antigravity/scratch/kaggle_gm/santa_2026/santa_2026_algebraic_anatomy_cpp_solver.ipynb")
+out = _args.out
+out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
 print("Wrote:", out, "size:", out.stat().st_size, "bytes")

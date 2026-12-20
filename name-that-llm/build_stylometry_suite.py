@@ -5,13 +5,17 @@ Build 'Name That LLM: 18-Model Forensic Stylometry, Typography & 5-Fold GroupKFo
   sentence-rhythm, and discourse-marker features for all 2,699 train passages
 - Per-model forensic fingerprint summary + same-lab sibling divergence table
 """
-import csv, json, math, re, time
+import argparse, csv, json, math, re, time
 from collections import Counter, defaultdict
 from pathlib import Path
 
 t0 = time.time()
-DATA_DIR = Path("/Users/nhanhuynh/.gemini/antigravity/scratch/kaggle_gm/name_that_llm/data")
-OUT_DIR = Path("/Users/nhanhuynh/.gemini/antigravity/scratch/kaggle_gm/name_that_llm/stylometry_dataset")
+_ap = argparse.ArgumentParser(description="Build Name That LLM forensic stylometry suite.")
+_ap.add_argument("--data-dir", type=Path, default=Path("data"), help="Directory containing train.csv.")
+_ap.add_argument("--out-dir", type=Path, default=Path("stylometry_dataset"), help="Output directory for CSVs.")
+_args = _ap.parse_args()
+DATA_DIR = _args.data_dir
+OUT_DIR = _args.out_dir
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MODEL_TO_LAB = {

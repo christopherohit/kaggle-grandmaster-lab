@@ -1,0 +1,125 @@
+{
+  "title": "Google QCC — Verifier Atlas & Salt Ledger",
+  "id": "hendrichscullen/google-qcc-verifier-atlas-salt-ledger",
+  "subtitle": "Verifier cost curves, precision bounds & salt-robustness tables for QCC",
+  "licenses": [
+    {
+      "name": "Apache-2.0"
+    }
+  ],
+  "keywords": [
+    "computer science",
+    "physics",
+    "mathematics",
+    "algorithms",
+    "education"
+  ],
+  "collaborators": [],
+  "isPrivate": false,
+  "description": "# Google QCC Verifier Atlas & Salt-Robustness Ledger\n\nLeak-free educational tables for the [Google Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) competition. Every numeric series is computed from **official verifier source** under `quantum_qcc/verifiers/` (formulas in `verify.py`, `verify_submission_invsqrt.py`, `verify_submission_dqi.py`, and `SCORING_README.md`).\n\n## What you get\n\n- **task_reference_baselines.csv** — Reference verified costs and score formulas for `dfthcsos`, `invsqrt`, `dqi`, plus a pedagogical combined geometric-mean row.\n- **invsqrt_precision_frontier.csv** — `tol(x)` and target phases from the verifier's `reference_values()` over the full benchmark domain.\n- **dqi_clopper_pearson_sensitivity.csv** — How `eps_plus` and `R(eps_plus)` grow with failed shots at `num_shots=102400`, `log2_delta=-128`.\n- **dfthc_lambda_eff_surface.csv** — Grid of `lambda_eff = sqrt(E_gap(2Λ−E_gap))` with competition acceptance floors flagged.\n- **Matplotlib figures** — Cover banner (`qcc_atlas_cover.png`) and three diagnostics under `figures/`.\n\n## Hero load (attach this dataset)\n\n```python\nimport pandas as pd\nfrom pathlib import Path\nATLAS = Path(\"/kaggle/input/google-qcc-verifier-atlas-salt-ledger\")\nbaselines = pd.read_csv(ATLAS / \"task_reference_baselines.csv\")\ninvsqrt = pd.read_csv(ATLAS / \"invsqrt_precision_frontier.csv\")\ndqi = pd.read_csv(ATLAS / \"dqi_clopper_pearson_sensitivity.csv\")\ndfthc = pd.read_csv(ATLAS / \"dfthc_lambda_eff_surface.csv\")\n```\n\n## Leakage & fair-play\n\n| Included | Excluded |\n| --- | --- |\n| Verifier formulas, gates, and acceptance thresholds | Private leaderboard `--salt` values |\n| Reference sample-submission **costs** (public kit) | Ready-to-submit `.kmb` / `.npz` bundles |\n| SHA-256 provenance in `atlas_summary.json` | Unpublished optimized circuits |\n\nPair with **Public Notebook #4** (`qcc_verifier_anatomy_eda.ipynb`) — CPU, Internet OFF.\n\n## Regenerate locally\n\n```bash\npython build_qcc_atlas.py\npython build_qcc_notebook4.py\n```\n\n**Author:** Nhan Huynh (`hendrichscullen`). Not affiliated with Google or Kaggle beyond published competition rules.",
+  "resources": [
+    {
+      "path": "task_reference_baselines.csv",
+      "description": "One row per competition task plus a combined geometric-mean pedagogy row. Reference verified costs match the official sample submission at empty salt.",
+      "schema": {
+        "fields": [
+          {"name": "task_id", "type": "string", "description": "Stable id: dfthcsos, invsqrt, dqi, or leaderboard_combined."},
+          {"name": "task_display_name", "type": "string", "description": "Human-readable task label from competition documentation."},
+          {"name": "score_formula", "type": "string", "description": "Verifier score definition as documented in official verify modules."},
+          {"name": "score_direction", "type": "string", "description": "Per-task raw score direction: lower_better for all three tasks; combined row is higher_better."},
+          {"name": "reference_verified_cost", "type": "float", "description": "Official reference submission verified cost (empty salt) or 1.0 for the combined pedagogy row."},
+          {"name": "reference_lambda_eff", "type": "float", "description": "DFTHC-only effective normalization lambda_eff at reference words; blank for other tasks."},
+          {"name": "reference_Lambda", "type": "float", "description": "DFTHC-only raw LCU normalization Lambda at sample baseline; blank for other tasks."},
+          {"name": "reference_E_gap_ha", "type": "float", "description": "DFTHC-only SOS energy gap E_upper - E_SOS in Hartree; blank for other tasks."},
+          {"name": "reference_T_metric", "type": "float", "description": "DFTHC T_total at sample baseline; blank for other tasks."},
+          {"name": "reference_Q_metric", "type": "float", "description": "DFTHC Q_total shared workspace qubits at sample baseline; blank for other tasks."},
+          {"name": "default_num_shots", "type": "float", "description": "Verifier default shot count for simulation (DFTHC per-address shots scaled; invsqrt full domain; DQI 102400)."},
+          {"name": "verifier_entrypoint", "type": "string", "description": "Relative path to official verify script inside competition verifiers/ tree."},
+          {"name": "seed_digest_policy", "type": "string", "description": "How circuit bytes and optional --salt seed HMR/R draws."},
+          {"name": "fail_policy", "type": "string", "description": "Competition consequence when any task verifier returns FAIL."},
+          {"name": "source_doc", "type": "string", "description": "Repository-relative path to authoritative documentation used by the builder."},
+          {"name": "notes", "type": "string", "description": "Free-text maintainer notes; acceptance thresholds and pedagogy flags."}
+        ]
+      }
+    },
+    {
+      "path": "invsqrt_precision_frontier.csv",
+      "description": "Benchmark I phase tolerance budget tol(x) and exact target phases from verify_submission_invsqrt.reference_values for n_p=10.",
+      "schema": {
+        "fields": [
+          {"name": "x", "type": "integer", "description": "Input register value in [1, max_x] for Benchmark I."},
+          {"name": "log10_x", "type": "float", "description": "Base-10 logarithm of x for log-scale plotting."},
+          {"name": "sqrt_x", "type": "float", "description": "Square root of x; tolerance scales as beta/sqrt(x)."},
+          {"name": "target_phase_turns", "type": "float", "description": "Required global phase beta/sqrt(x) modulo 1 turn (converted from 2^-64 fixed point)."},
+          {"name": "tolerance_turns", "type": "float", "description": "Verifier pass tolerance tol(x)=2^-precision_bits*beta/sqrt(x) in turns."},
+          {"name": "tol_over_target", "type": "float", "description": "Ratio tolerance_turns / abs(target_phase_turns); diagnostic for relative slack."},
+          {"name": "beta", "type": "float", "description": "Rational phase numerator beta in beta/sqrt(x); default 1."},
+          {"name": "precision_bits", "type": "integer", "description": "Verifier precision_bits (24) used in tol(x)."},
+          {"name": "max_x", "type": "integer", "description": "Domain upper bound 3*(2^n_p-2)^2 for n_p=10."},
+          {"name": "shots_per_x", "type": "integer", "description": "Default independent shots per address (64)."},
+          {"name": "n_p", "type": "integer", "description": "Momentum bits per component in benchmark instance (10)."},
+          {"name": "register_width_qubits", "type": "integer", "description": "Width of quantum register x: 2*n_p+2 qubits."}
+        ]
+      }
+    },
+    {
+      "path": "dqi_clopper_pearson_sensitivity.csv",
+      "description": "Benchmark II one-sided Clopper-Pearson upper bound eps_plus and repetition factor R(eps) vs failed-shot count at default competition parameters.",
+      "schema": {
+        "fields": [
+          {"name": "num_shots", "type": "integer", "description": "Verifier shot budget N (default 102400)."},
+          {"name": "log2_delta", "type": "float", "description": "log2(delta) for confidence 1-2^log2_delta; default -128."},
+          {"name": "k_failures", "type": "integer", "description": "Assumed total failed shots (value plus phase errors) out of num_shots."},
+          {"name": "empirical_fail_rate", "type": "float", "description": "k_failures / num_shots."},
+          {"name": "eps_plus_clopper_pearson", "type": "float", "description": "One-sided Clopper-Pearson upper bound on failure probability at stated confidence."},
+          {"name": "repetition_factor_R", "type": "float", "description": "R(eps_plus)=ln(2)/-ln(1/2+2*sqrt(eps_plus)); score multiplier holding Q and T fixed."},
+          {"name": "passes_eps_gate", "type": "integer", "description": "1 if eps_plus < 1/16 as required by DQI verifier; else 0."},
+          {"name": "score_multiplier_vs_clean", "type": "float", "description": "R(eps_plus) relative to zero-failure case (R(0)=1)."},
+          {"name": "illustrative_cost_at_ref_Q2T", "type": "float", "description": "Pedagogical scaling REF_DQI * R(eps) assuming reference Q^2*T; NaN after gate failure."},
+          {"name": "m_codeword_positions", "type": "integer", "description": "DQI codeword length m (4095)."},
+          {"name": "n_syndromes", "type": "integer", "description": "Syndrome count n (70)."},
+          {"name": "gf2_degree", "type": "integer", "description": "GF(2^b) degree b (12)."},
+          {"name": "r_accepted_values", "type": "integer", "description": "Bent-function support size r (2016 default)."}
+        ]
+      }
+    },
+    {
+      "path": "dfthc_lambda_eff_surface.csv",
+      "description": "DFTHC verifier metric lambda_eff over a (Lambda, E_gap) grid with sample-baseline marker and strict acceptance floors.",
+      "schema": {
+        "fields": [
+          {"name": "Lambda", "type": "float", "description": "Raw LCU normalization Lambda from DF-THC metrics."},
+          {"name": "E_gap_ha", "type": "float", "description": "SOS gap E_upper - E_SOS in Hartree."},
+          {"name": "E_upper_ha", "type": "float", "description": "Fixed active-space upper bound E_upper (-22140.27335 Ha)."},
+          {"name": "E_SOS_implied_ha", "type": "float", "description": "Implied E_SOS = E_upper - E_gap."},
+          {"name": "lambda_eff", "type": "float", "description": "sqrt(E_gap*(2*Lambda-E_gap)) when 0<E_gap<2*Lambda; else NaN."},
+          {"name": "gap_in_domain", "type": "integer", "description": "1 if SOS domain condition 0<E_gap<2*Lambda holds."},
+          {"name": "passes_Lambda_floor", "type": "integer", "description": "1 if Lambda > 49.0 (strict verifier gate)."},
+          {"name": "passes_E_gap_floor", "type": "integer", "description": "1 if E_gap > 3.914898 Ha (strict verifier gate)."},
+          {"name": "on_sample_baseline", "type": "integer", "description": "1 on the official sample-submission (Lambda, E_gap) point."},
+          {"name": "lambda_eff_at_Egap_equals_Lambda", "type": "float", "description": "Ridge reference: lambda_eff when E_gap=Lambda (equals Lambda at maximum)."}
+        ]
+      }
+    },
+    {
+      "path": "qcc_atlas_cover.png",
+      "description": "1280x640 matplotlib title banner for the dataset card (no AI-generated imagery)."
+    },
+    {
+      "path": "figures/diag_invsqrt_tolerance_frontier.png",
+      "description": "Log-log plot of invsqrt tol(x) exported by build_qcc_atlas.py."
+    },
+    {
+      "path": "figures/diag_dqi_clopper_pearson_sensitivity.png",
+      "description": "DQI repetition factor R vs failed-shot count."
+    },
+    {
+      "path": "figures/diag_dfthc_lambda_eff_surface.png",
+      "description": "Contour of DFTHC lambda_eff with sample baseline marker."
+    },
+    {
+      "path": "atlas_summary.json",
+      "description": "Build provenance: UTC timestamp, row counts, SHA-256 of artifacts, verifier root path."
+    }
+  ]
+}

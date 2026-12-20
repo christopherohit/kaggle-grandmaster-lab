@@ -1,0 +1,31 @@
+{
+  "dataset_slug": "hendrichscullen/google-qcc-verifier-atlas-salt-ledger",
+  "built_utc": "2026-12-15T17:45:18.241656+00:00",
+  "system": "FeMoCo76o113e",
+  "orbitals": 76,
+  "electrons": 113,
+  "row_counts": {
+    "task_reference_baselines": 4,
+    "invsqrt_precision_frontier": 224,
+    "dqi_clopper_pearson_sensitivity": 2550,
+    "dfthc_lambda_eff_surface": 4500
+  },
+  "reference_costs": {
+    "dfthcsos": 3355599588.3155365,
+    "invsqrt": 2076774.233715282,
+    "dqi": 24439463583672.93
+  },
+  "verifier_root": "quantum_qcc/verifiers/verifiers",
+  "artifact_sha256": {
+    "task_reference_baselines.csv": "739083c46c84d662743bc17df015ae4282b779a9c4acba36cace83ca9d44e9ab",
+    "invsqrt_precision_frontier.csv": "270de828c507562fa206283914b8b1508c3678fbee6529e592c93861a6357c43",
+    "dqi_clopper_pearson_sensitivity.csv": "7d96e7f95b08d98e329882782170a23cbcb839bf01e4591b8761530db9e31a86",
+    "dfthc_lambda_eff_surface.csv": "7150197293c6fc267efb78e0966867fa092d436804ed089d59db89373492f07e",
+    "qcc_atlas_cover.png": "27d3bbd12bf8518cdc9fc6aa4bf35c4eef85b9f30417780b946f9d9397625911",
+    "figures/diag_invsqrt_tolerance_frontier.png": "c2f18332bcc48c61e0cc3b8aabb438da8d35d1cefb7a6ecd445292055dfa9b0f",
+    "figures/diag_dqi_clopper_pearson_sensitivity.png": "e49486c478cc09ff28ad90b8496137910765d0a78fcd672549d3fa01f27ab086",
+    "figures/diag_dfthc_lambda_eff_surface.png": "750f9892fb8862b0b57a71f913339df591369eb01ebb55328cd5f3cbaa7d2659"
+  },
+  "build_seconds": 4.34,
+  "leakage_posture": "schemas_and_verifier_math_only"
+}

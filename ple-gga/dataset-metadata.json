@@ -1,0 +1,95 @@
+{
+  "title": "PLE & GGA Agent Harness Benchmark Atlas",
+  "id": "hendrichscullen/ple-gga-agent-harness-benchmark-atlas",
+  "subtitle": "29-task PLE engineering catalogue, paper-score cliff & GGA latency tables",
+  "licenses": [
+    {
+      "name": "Apache-2.0"
+    }
+  ],
+  "keywords": [
+    "computer science",
+    "education",
+    "engineering",
+    "data visualization"
+  ],
+  "collaborators": [],
+  "isPrivate": false,
+  "description": "# PLE & GGA Agent Harness Benchmark Atlas\n\nLeak-free educational tables for [Physical Engineering's Last Exam (PLE)](https://www.kaggle.com/competitions/physical-engineerings-last-exam) and [Generalist Gaming Agent (GGA)](https://www.kaggle.com/competitions/generalist-gaming-agent). **No** Hugging Face task blobs, **no** committed `artifacts/`, **no** hidden GGA game IDs, **no** private dev scores.\n\n## Files\n\n- **ple_29_dev_task_catalogue.csv** — All **29** public PLE dev task IDs with discipline, grader type, deliverable family, MCP flag, and harness risk labels (pinned kit `8320f040`).\n- **ple_paper_score_surface.csv** — Grid for **s = 0.4·p + 0.6·G·O′** showing the **G=0** cliff across p,O′ ∈ [0,1].\n- **gga_latency_action_budget.csv** — **20 fps / 200 ms** decision grid, effective Hz, delay sensitivity, turn-settle vs live duty cycles.\n- **ple_gga_cover.png** + **figures/** diagnostics (matplotlib only).\n\n## Hero load\n\n```python\nimport pandas as pd\nfrom pathlib import Path\nATLAS = Path(\"/kaggle/input/ple-gga-agent-harness-benchmark-atlas\")\ncatalogue = pd.read_csv(ATLAS / \"ple_29_dev_task_catalogue.csv\")\npaper = pd.read_csv(ATLAS / \"ple_paper_score_surface.csv\")\nlatency = pd.read_csv(ATLAS / \"gga_latency_action_budget.csv\")\n```\n\nPair with **Public Notebook #5** (`ple_gga_harness_eda.ipynb`) — CPU, Internet OFF.\n\n## Regenerate\n\n```bash\npython build_ple_gga_atlas.py\npython build_notebook5.py\n```\n\n**Author:** Nhan Huynh (`hendrichscullen`). Educational; not an official Google/Kaggle endorsement.",
+  "resources": [
+    {
+      "path": "ple_29_dev_task_catalogue.csv",
+      "description": "Complete public PLE dev-set metadata catalogue (29 rows). Sourced from official competition documentation; no task workspace files.",
+      "schema": {
+        "fields": [
+          {"name": "task_id", "type": "string", "description": "Official PLE dev task slug (kebab-case), stable across kit releases at pinned commit."},
+          {"name": "discipline", "type": "string", "description": "Engineering discipline bucket: civil, electrical, mechanical, or structural."},
+          {"name": "grading_type", "type": "string", "description": "Grader class: checks (deterministic tests), rubric (LLM judge), or checks-judge (both)."},
+          {"name": "requires_final_message", "type": "integer", "description": "1 if graders read artifacts/final_message.md; 0 if deliverable files alone suffice."},
+          {"name": "has_mcp_candidate", "type": "integer", "description": "1 when protocol may expose in-container MCP tools (e.g. estimate/RFI tasks); else 0."},
+          {"name": "deliverable_family", "type": "string", "description": "Pedagogical deliverable archetype (IFC BIM, MEP routing script, memo, zip bundle, etc.)."},
+          {"name": "paper_score_gate_applicable", "type": "integer", "description": "1 for tasks where deterministic paper-score hard gate G is relevant; 0 for pure rubric memos."},
+          {"name": "primary_failure_risk", "type": "string", "description": "Field-lab-style primary trace-review risk label for harness design (not measured scores)."},
+          {"name": "time_limit_min", "type": "integer", "description": "Per-task agent wall clock budget in minutes (360 = 6 h per official dev_set.yaml)."},
+          {"name": "ple_kit_commit", "type": "string", "description": "40-char git SHA of google-research/ple kit used for metadata snapshot."}
+        ]
+      }
+    },
+    {
+      "path": "ple_paper_score_surface.csv",
+      "description": "Dense grid for official paper-score formula on deterministic checks tasks; illustrates G=0 score ceiling.",
+      "schema": {
+        "fields": [
+          {"name": "p_process_fraction", "type": "float", "description": "Soft constraint satisfaction fraction p in [0,1]."},
+          {"name": "O_prime_objective_normalized", "type": "float", "description": "Normalized objective O′ vs certified bound and naive baseline in [0,1]."},
+          {"name": "G_hard_gate", "type": "integer", "description": "Hard feasibility gate G: 1 pass, 0 fail (one critical miss forces 0)."},
+          {"name": "paper_score_s", "type": "float", "description": "Composite score s = 0.4*p + 0.6*G*O′."},
+          {"name": "process_term", "type": "float", "description": "Decomposed term 0.4*p."},
+          {"name": "objective_term", "type": "float", "description": "Decomposed term 0.6*G*O′ (zero when G=0)."},
+          {"name": "G0_score_ceiling_at_p", "type": "float", "description": "Maximum s at given p when G=0 (equals 0.4*p)."},
+          {"name": "cliff_lift_if_G1", "type": "float", "description": "s(G=1) - s(G=0) at same p,O′ — visualizes objective lift when gate passes."},
+          {"name": "formula", "type": "string", "description": "Literal formula string from public tests/paper_score.py documentation."}
+        ]
+      }
+    },
+    {
+      "path": "gga_latency_action_budget.csv",
+      "description": "Real-time GGA harness latency pedagogy: 20fps canvas, 200ms agent callback grid, mode duty cycles.",
+      "schema": {
+        "fields": [
+          {"name": "row_id", "type": "integer", "description": "Stable row identifier within the budget table."},
+          {"name": "harness_fps", "type": "integer", "description": "Browser game frame rate (20 fps in public kit)."},
+          {"name": "decision_grid_ms", "type": "integer", "description": "Milliseconds between Agent.step calls (200 ms)."},
+          {"name": "grid_index_per_second", "type": "integer", "description": "Decision opportunities per second (= fps at nominal cadence)."},
+          {"name": "actor_slot_s", "type": "float", "description": "Reference actor pacing slot ACT_SECONDS (~0.25 s in public Qwen stacks)."},
+          {"name": "additional_delay_s", "type": "float", "description": "Synthetic inference/network delay added to the actor path for sensitivity sweeps."},
+          {"name": "effective_period_s", "type": "float", "description": "max(decision_grid, actor_slot, additional_delay) — bottleneck period per decision."},
+          {"name": "effective_decision_hz", "type": "float", "description": "Reciprocal of effective_period_s — achievable decision rate under bottleneck."},
+          {"name": "delay_sensitivity_progress_mult", "type": "float", "description": "Pedagogical capped-progress multiplier vs delay; anchors public off_line ablation endpoints."},
+          {"name": "control_mode", "type": "string", "description": "Harness control policy label: live_actor, turn_settle, controller_5hz, coach_plan_spike, or grid_tick_reference."},
+          {"name": "actor_vlm_duty_cycle", "type": "float", "description": "Fraction of grid points using vision-language actor calls in this mode (0–1 pedagogy)."},
+          {"name": "turn_settle_duty_cycle", "type": "float", "description": "Fraction of grid points waiting for turn/board settle (Turn Mode v2)."},
+          {"name": "controller_5hz_duty_cycle", "type": "float", "description": "Fraction under closed-loop Python controller tick (0.2 s / 5 Hz)."},
+          {"name": "commit_skip_fraction", "type": "float", "description": "Estimated fraction of steps in sequence commit skip window (up to COMMIT_MAX_S)."},
+          {"name": "notes", "type": "string", "description": "Free-text provenance; cites public architecture constants only."}
+        ]
+      }
+    },
+    {
+      "path": "ple_gga_cover.png",
+      "description": "1280×640 matplotlib cover banner (no AI imagery)."
+    },
+    {
+      "path": "figures/diag_ple_paper_score_G0_cliff.png",
+      "description": "Diagnostic: paper-score G=0 cliff slice at O′=1."
+    },
+    {
+      "path": "figures/diag_gga_delay_sensitivity.png",
+      "description": "Diagnostic: live-actor delay vs progress multiplier and effective Hz."
+    },
+    {
+      "path": "atlas_summary.json",
+      "description": "Build provenance: row counts, kit SHA, SHA-256 of artifacts, leakage posture."
+    }
+  ]
+}

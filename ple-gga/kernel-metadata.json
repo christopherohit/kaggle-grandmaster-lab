@@ -1,0 +1,15 @@
+{
+  "id": "hendrichscullen/ple-gga-agent-harness-eda-benchmark",
+  "title": "PLE GGA Agent Harness EDA Benchmark",
+  "code_file": "ple_gga_harness_eda.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["hendrichscullen/ple-gga-agent-harness-benchmark-atlas"],
+  "competition_sources": ["physical-engineerings-last-exam", "generalist-gaming-agent"],
+  "kernel_sources": [],
+  "model_sources": []
+}

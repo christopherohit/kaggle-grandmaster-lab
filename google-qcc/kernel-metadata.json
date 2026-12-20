@@ -1,0 +1,15 @@
+{
+  "id": "hendrichscullen/qcc-verifier-anatomy-cost-salt-eda",
+  "title": "QCC Verifier Anatomy Cost Salt EDA",
+  "code_file": "qcc_verifier_anatomy_eda.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["hendrichscullen/google-qcc-verifier-atlas-salt-ledger"],
+  "competition_sources": ["google-verifiable-quantum-circuit-compilation"],
+  "kernel_sources": [],
+  "model_sources": []
+}
