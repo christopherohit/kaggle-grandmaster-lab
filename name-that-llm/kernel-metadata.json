@@ -1,7 +1,7 @@
 {
-  "id": "hendrichscullen/name-that-llm-stylometry-eda-prior-shift-oof",
-  "title": "Name That LLM | Open Pool Audit & Drop-In OOF Diagnostic Kit",
-  "code_file": "name-that-llm-stylometry-eda-prior-shift-oof.ipynb",
+  "id": "hendrichscullen/name-that-llm-open-pool-audit-drop-in-oof-kit",
+  "title": "Name That LLM | Open Pool Audit & Drop-In OOF Kit",
+  "code_file": "name-that-llm-open-pool-audit-drop-in-oof-kit.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": false,

@@ -802,7 +802,7 @@ def main() -> int:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("name-that-llm-stylometry-eda-prior-shift-oof.ipynb"),
+        default=Path("name-that-llm-open-pool-audit-drop-in-oof-kit.ipynb"),
         help="Output .ipynb file path.",
     )
     args = parser.parse_args()

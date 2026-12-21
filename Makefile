@@ -16,7 +16,7 @@ build-ntl-audit:
 
 build-ntl-nb:
 	$(PYTHON) name-that-llm/build_ntl_notebook.py \
-		--out $(NTL_NB_BUILD)/name-that-llm-stylometry-eda-prior-shift-oof.ipynb
+		--out $(NTL_NB_BUILD)/name-that-llm-open-pool-audit-drop-in-oof-kit.ipynb
 	cp name-that-llm/kernel-metadata.json $(NTL_NB_BUILD)/kernel-metadata.json
 
 push-ntl-dataset: audit

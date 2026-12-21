@@ -2,7 +2,7 @@
 
 A leak-free, reproducible forensic stylometry, Unicode typography, prompt-disjoint cross-validation feature suite, and **Open Pool v22 metadata quality/leakage audit** built for the [**Name That LLM**](https://www.kaggle.com/competitions/name-that-llm) competition (`18` frontier models across `6` labs, `2,699` passages, `150` prompts).
 
-- **Companion Notebook (CPU, Drop-In OOF Diagnostic Kit):** [Name That LLM | Open Pool Audit & Drop-In OOF Diagnostic Kit](https://www.kaggle.com/code/hendrichscullen/name-that-llm-stylometry-eda-prior-shift-oof)
+- **Companion Notebook (CPU, Drop-In OOF Kit):** [Name That LLM | Open Pool Audit & Drop-In OOF Kit](https://www.kaggle.com/code/hendrichscullen/name-that-llm-open-pool-audit-drop-in-oof-kit)
 - **Open-Source Scripts & Mirror:** [christopherohit/kaggle-grandmaster-lab/name-that-llm](https://github.com/christopherohit/kaggle-grandmaster-lab/tree/main/name-that-llm)
 
 ## Version 2 Changelog
