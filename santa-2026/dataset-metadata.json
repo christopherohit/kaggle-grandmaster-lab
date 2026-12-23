@@ -1,0 +1,665 @@
+{
+  "title": "Santa 2026: 1,000-Puzzle Algebraic Complexity Atlas",
+  "id": "hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas",
+  "subtitle": "Prime factorizations, 5-fold CV labels, Phase-0 H_rand & 48-reg wall audit",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0"
+    }
+  ],
+  "keywords": [
+    "mathematics",
+    "computer science",
+    "optimization"
+  ],
+  "collaborators": [],
+  "isPrivate": false,
+  "description": "# Santa 2026: 1,000-Puzzle Algebraic Complexity, Phase-0 `H_rand` & 48-Register Wall Audit\n\nA zero-leakage mathematical & structural complexity atlas for [**Santa 2026 — The Elf Calculator**](https://www.kaggle.com/competitions/santa-2026), covering all **200 practice puzzles** (`practice_puzzles.csv`), all **1,000 scored puzzles** (`puzzles.csv`), and **Version 2 statistical negative-result audits** across 30 hard/medium benchmark puzzles.\n\n- **Companion Notebook (CPU, < 1 min, Drop-In Strict Spec Verifier):** [Santa 2026 | 5 C++20 Solvers (0 Gain) & Verifier](https://www.kaggle.com/code/hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier)\n- **Open-Source Mirror & Reproducible Scripts:** [christopherohit/kaggle-grandmaster-lab/santa-2026](https://github.com/christopherohit/kaggle-grandmaster-lab/tree/main/santa-2026)\n\n> **Zero Solution Leakage**: Contains strictly algebraic properties of puzzle inputs, aggregate statistical test results, and register-pressure profiles — zero solver programs, zero private search code, and zero hidden solutions.\n\n## Version 2 Changelog\n- Added **`santa_2026_phase0_t1_t5_audit.csv`** (`30` rows × `16` columns): per-puzzle Phase-0 `T1–T5` statistical audit across `shared_big30` (`27` hard 60-bit puzzles + `3` medium puzzles). All `27` hard 60-bit puzzles show **`0` 4-target MITM hits `< 2^36` (`T2`)**, **`0` continued-fraction anomalies `< 2^32` (`T4`)**, and residue-vote z-scores **`-0.849 / +0.584` (`T3`)** — consistent with pseudorandom `H_rand` on the 60-bit half (no planted divisor / LLL shortcut).\n- Added **`santa_2026_30puzzle_engine_benchmark.csv`** (`30` rows × `9` columns): honest negative-result benchmark of 5 small-cone CPU C++20 engines (`7,196 → 7,196` ops, `saved = 0` on `0/30` puzzles), quantifying how **`27 / 30` puzzles lock directly at the `48`-register ceiling** while 0-op repacking recovers register headroom on 3 medium puzzles (`scored_0382`: `43 → 38`, `scored_0436`: `38 → 34`, `scored_0757`: `35 → 34`).\n- Preserved all 3 v1 files unchanged (`scored_puzzles_atlas.csv`, `practice_puzzles_atlas.csv`, `atlas_summary.json`).\n\n## What's Inside (v1 Core Atlas)\n- **Exact Prime Factorization Profile** (64-bit Miller-Rabin + Pollard-Rho): prime target fraction, `10^3`-smooth & `10^6`-smooth fractions, mean prime factor count, largest/smallest prime factor bit-lengths, shared prime factors (`>100`) across targets.\n- **Pairwise GCD, Divisibility & Difference Graphs**: mean/max pairwise GCD bit-length, fraction of target pairs with `gcd > 100` or `gcd > 10^4`, exact divisibility pairs, small-difference pairs (`<= 10^4`, `<= 10^6`), small-quotient close-multiple pairs, adjacent sorted target gap bit-lengths.\n- **Bit-Width, Value-Limit Headroom & Register Pressure**: target bit min/median/mean/max/span, NAF Hamming weight, `value_limit` headroom bits, and `n_targets / (registers - n_starts)` register pressure index.\n- **5-Fold CV Family & Lower-Bound Predictor** (trained on `practice_puzzles.csv`): **86.5%–91.0% 5-fold CV accuracy** classifying the 5 puzzle families (`multiplicative`, `shared`, `mixed`, `independent`, `tiny`) and applied to all 1,000 scored puzzles.\n\n## Provenance & Update Frequency\n- **v1 core atlas:** derived purely from public competition input tables (`practice_puzzles.csv`, `puzzles.csv`, `sample_submission.csv`).\n- **v2 statistical audits:** aggregate non-program metrics computed locally from reproducible Phase-0 hypothesis tests and 30-puzzle CPU benchmark runs.\n- **Update frequency:** updated when material public diagnostics or verified benchmarks are completed prior to the competition deadline.\n\n## Files\n- `scored_puzzles_atlas.csv` (`1,000` rows × `48` columns): structural features, predicted family/confidence, estimated lower bound, and `sample_submission.csv` step count.\n- `practice_puzzles_atlas.csv` (`200` rows × `48` columns): same features plus ground-truth `true_family`, `true_design_tier`, `true_lower_bound`, and OOF predictions.\n- `santa_2026_phase0_t1_t5_audit.csv` (`30` rows × `16` columns): Phase-0 `T1–T5` statistical `H_rand` audit across `shared_big30`.\n- `santa_2026_30puzzle_engine_benchmark.csv` (`30` rows × `9` columns): 5-engine C++20 `7,196 → 7,196` negative-result benchmark & 48-register wall measurements.\n- `atlas_summary.json`: summary metadata and family distribution statistics.\n",
+  "resources": [
+    {
+      "path": "scored_puzzles_atlas.csv",
+      "description": "Exact 64-bit prime factorization, pairwise GCD/difference graph, bit-width, register-pressure, and 5-fold CV family/lower-bound estimates for all 1,000 scored puzzles. Zero solution programs.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique puzzle identifier matching competition puzzles.csv or practice_puzzles.csv."
+          },
+          {
+            "name": "split",
+            "type": "string",
+            "description": "Dataset split label ('practice' or 'scored')."
+          },
+          {
+            "name": "n_starts",
+            "type": "integer",
+            "description": "Number of initial starting register values provided by the puzzle."
+          },
+          {
+            "name": "n_targets",
+            "type": "integer",
+            "description": "Number of distinct target integers required by the puzzle."
+          },
+          {
+            "name": "registers",
+            "type": "integer",
+            "description": "Maximum allowed live registers (register budget)."
+          },
+          {
+            "name": "value_limit_bits",
+            "type": "integer",
+            "description": "Bit length of the puzzle's maximum allowed intermediate value_limit."
+          },
+          {
+            "name": "vlim_headroom_bits",
+            "type": "integer",
+            "description": "Headroom in bits between value_limit and the largest target value."
+          },
+          {
+            "name": "min_start",
+            "type": "integer",
+            "description": "Smallest integer in starting_values."
+          },
+          {
+            "name": "max_start",
+            "type": "integer",
+            "description": "Largest integer in starting_values."
+          },
+          {
+            "name": "min_target_bits",
+            "type": "integer",
+            "description": "Bit length of the smallest target integer."
+          },
+          {
+            "name": "median_target_bits",
+            "type": "integer",
+            "description": "Median bit length across all target integers."
+          },
+          {
+            "name": "mean_target_bits",
+            "type": "number",
+            "description": "Mean bit length across all target integers."
+          },
+          {
+            "name": "max_target_bits",
+            "type": "integer",
+            "description": "Bit length of the largest target integer."
+          },
+          {
+            "name": "target_bit_span",
+            "type": "integer",
+            "description": "Difference between max_target_bits and min_target_bits."
+          },
+          {
+            "name": "mean_popcount",
+            "type": "number",
+            "description": "Mean binary Hamming weight (set bits) across target integers."
+          },
+          {
+            "name": "mean_naf_weight",
+            "type": "number",
+            "description": "Mean non-adjacent form (NAF) signed-digit weight across targets."
+          },
+          {
+            "name": "n_prime_targets",
+            "type": "integer",
+            "description": "Count of target integers that are prime."
+          },
+          {
+            "name": "frac_prime_targets",
+            "type": "number",
+            "description": "Fraction of target integers that are prime."
+          },
+          {
+            "name": "frac_smooth_1k",
+            "type": "number",
+            "description": "Fraction of targets whose largest prime factor is <= 1,000."
+          },
+          {
+            "name": "frac_smooth_1m",
+            "type": "number",
+            "description": "Fraction of targets whose largest prime factor is <= 1,000,000."
+          },
+          {
+            "name": "mean_n_prime_factors",
+            "type": "number",
+            "description": "Mean count of prime factors (with multiplicity) per target."
+          },
+          {
+            "name": "mean_max_pf_bits",
+            "type": "number",
+            "description": "Mean bit length of each target's largest prime factor."
+          },
+          {
+            "name": "mean_min_pf_bits",
+            "type": "number",
+            "description": "Mean bit length of each target's smallest prime factor."
+          },
+          {
+            "name": "n_distinct_primes",
+            "type": "integer",
+            "description": "Total distinct prime factors observed across the puzzle's targets."
+          },
+          {
+            "name": "shared_big_primes_gt100",
+            "type": "integer",
+            "description": "Count of prime factors > 100 shared by at least two targets."
+          },
+          {
+            "name": "max_big_pf_share",
+            "type": "integer",
+            "description": "Maximum fraction of targets sharing any single prime factor > 100."
+          },
+          {
+            "name": "frac_targets_sharing_big_pf",
+            "type": "number",
+            "description": "Fraction of targets sharing at least one prime factor > 100 with another target."
+          },
+          {
+            "name": "mean_pair_gcd_bits",
+            "type": "number",
+            "description": "Mean bit length of pairwise GCDs across all target pairs."
+          },
+          {
+            "name": "max_pair_gcd_bits",
+            "type": "integer",
+            "description": "Maximum bit length of pairwise GCD across all target pairs."
+          },
+          {
+            "name": "frac_pairs_gcd_gt100",
+            "type": "number",
+            "description": "Fraction of target pairs with gcd > 100."
+          },
+          {
+            "name": "frac_pairs_gcd_gt1e4",
+            "type": "number",
+            "description": "Fraction of target pairs with gcd > 10,000."
+          },
+          {
+            "name": "exact_div_pairs",
+            "type": "integer",
+            "description": "Count of target pairs where one integer evenly divides the other."
+          },
+          {
+            "name": "small_diff_1e4_pairs",
+            "type": "integer",
+            "description": "Count of target pairs whose absolute difference is <= 10,000."
+          },
+          {
+            "name": "small_diff_1e6_pairs",
+            "type": "integer",
+            "description": "Count of target pairs whose absolute difference is <= 1,000,000."
+          },
+          {
+            "name": "small_ratio_close_pairs",
+            "type": "integer",
+            "description": "Count of target pairs close to a small integer multiple ratio."
+          },
+          {
+            "name": "min_adj_diff_bits",
+            "type": "integer",
+            "description": "Bit length of the smallest gap between sorted adjacent targets."
+          },
+          {
+            "name": "median_adj_diff_bits",
+            "type": "integer",
+            "description": "Median bit length of gaps between sorted adjacent targets."
+          },
+          {
+            "name": "frac_div_by_start",
+            "type": "number",
+            "description": "Fraction of targets evenly divisible by at least one starting value."
+          },
+          {
+            "name": "reg_pressure_ratio",
+            "type": "number",
+            "description": "Register pressure index computed as n_targets / (registers - n_starts)."
+          },
+          {
+            "name": "est_indep_naf_steps",
+            "type": "integer",
+            "description": "Estimated instruction count synthesizing all targets independently via NAF."
+          },
+          {
+            "name": "doubling_lower_bound",
+            "type": "integer",
+            "description": "Information-theoretic doubling lower bound in steps."
+          },
+          {
+            "name": "true_family",
+            "type": "string",
+            "description": "Ground-truth puzzle family label (populated on practice puzzles; blank on scored)."
+          },
+          {
+            "name": "true_design_tier",
+            "type": "string",
+            "description": "Ground-truth design tier (populated on practice puzzles; blank on scored)."
+          },
+          {
+            "name": "true_lower_bound",
+            "type": "integer",
+            "description": "Ground-truth step lower bound (populated on practice puzzles; blank on scored)."
+          },
+          {
+            "name": "sample_sub_steps",
+            "type": "integer",
+            "description": "Instruction count of the competition sample submission for this puzzle."
+          },
+          {
+            "name": "pred_family",
+            "type": "string",
+            "description": "5-fold CV predicted puzzle family label."
+          },
+          {
+            "name": "pred_family_conf",
+            "type": "number",
+            "description": "Maximum predicted class probability for pred_family."
+          },
+          {
+            "name": "est_lower_bound",
+            "type": "number",
+            "description": "5-fold CV estimated lower bound in steps."
+          }
+        ]
+      }
+    },
+    {
+      "path": "practice_puzzles_atlas.csv",
+      "description": "Same 48 algebraic and structural columns for all 200 practice puzzles, including ground-truth true_family, true_design_tier, true_lower_bound, and out-of-fold predictions.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique puzzle identifier matching competition puzzles.csv or practice_puzzles.csv."
+          },
+          {
+            "name": "split",
+            "type": "string",
+            "description": "Dataset split label ('practice' or 'scored')."
+          },
+          {
+            "name": "n_starts",
+            "type": "integer",
+            "description": "Number of initial starting register values provided by the puzzle."
+          },
+          {
+            "name": "n_targets",
+            "type": "integer",
+            "description": "Number of distinct target integers required by the puzzle."
+          },
+          {
+            "name": "registers",
+            "type": "integer",
+            "description": "Maximum allowed live registers (register budget)."
+          },
+          {
+            "name": "value_limit_bits",
+            "type": "integer",
+            "description": "Bit length of the puzzle's maximum allowed intermediate value_limit."
+          },
+          {
+            "name": "vlim_headroom_bits",
+            "type": "integer",
+            "description": "Headroom in bits between value_limit and the largest target value."
+          },
+          {
+            "name": "min_start",
+            "type": "integer",
+            "description": "Smallest integer in starting_values."
+          },
+          {
+            "name": "max_start",
+            "type": "integer",
+            "description": "Largest integer in starting_values."
+          },
+          {
+            "name": "min_target_bits",
+            "type": "integer",
+            "description": "Bit length of the smallest target integer."
+          },
+          {
+            "name": "median_target_bits",
+            "type": "integer",
+            "description": "Median bit length across all target integers."
+          },
+          {
+            "name": "mean_target_bits",
+            "type": "number",
+            "description": "Mean bit length across all target integers."
+          },
+          {
+            "name": "max_target_bits",
+            "type": "integer",
+            "description": "Bit length of the largest target integer."
+          },
+          {
+            "name": "target_bit_span",
+            "type": "integer",
+            "description": "Difference between max_target_bits and min_target_bits."
+          },
+          {
+            "name": "mean_popcount",
+            "type": "number",
+            "description": "Mean binary Hamming weight (set bits) across target integers."
+          },
+          {
+            "name": "mean_naf_weight",
+            "type": "number",
+            "description": "Mean non-adjacent form (NAF) signed-digit weight across targets."
+          },
+          {
+            "name": "n_prime_targets",
+            "type": "integer",
+            "description": "Count of target integers that are prime."
+          },
+          {
+            "name": "frac_prime_targets",
+            "type": "number",
+            "description": "Fraction of target integers that are prime."
+          },
+          {
+            "name": "frac_smooth_1k",
+            "type": "number",
+            "description": "Fraction of targets whose largest prime factor is <= 1,000."
+          },
+          {
+            "name": "frac_smooth_1m",
+            "type": "number",
+            "description": "Fraction of targets whose largest prime factor is <= 1,000,000."
+          },
+          {
+            "name": "mean_n_prime_factors",
+            "type": "number",
+            "description": "Mean count of prime factors (with multiplicity) per target."
+          },
+          {
+            "name": "mean_max_pf_bits",
+            "type": "number",
+            "description": "Mean bit length of each target's largest prime factor."
+          },
+          {
+            "name": "mean_min_pf_bits",
+            "type": "number",
+            "description": "Mean bit length of each target's smallest prime factor."
+          },
+          {
+            "name": "n_distinct_primes",
+            "type": "integer",
+            "description": "Total distinct prime factors observed across the puzzle's targets."
+          },
+          {
+            "name": "shared_big_primes_gt100",
+            "type": "integer",
+            "description": "Count of prime factors > 100 shared by at least two targets."
+          },
+          {
+            "name": "max_big_pf_share",
+            "type": "integer",
+            "description": "Maximum fraction of targets sharing any single prime factor > 100."
+          },
+          {
+            "name": "frac_targets_sharing_big_pf",
+            "type": "number",
+            "description": "Fraction of targets sharing at least one prime factor > 100 with another target."
+          },
+          {
+            "name": "mean_pair_gcd_bits",
+            "type": "number",
+            "description": "Mean bit length of pairwise GCDs across all target pairs."
+          },
+          {
+            "name": "max_pair_gcd_bits",
+            "type": "integer",
+            "description": "Maximum bit length of pairwise GCD across all target pairs."
+          },
+          {
+            "name": "frac_pairs_gcd_gt100",
+            "type": "number",
+            "description": "Fraction of target pairs with gcd > 100."
+          },
+          {
+            "name": "frac_pairs_gcd_gt1e4",
+            "type": "number",
+            "description": "Fraction of target pairs with gcd > 10,000."
+          },
+          {
+            "name": "exact_div_pairs",
+            "type": "integer",
+            "description": "Count of target pairs where one integer evenly divides the other."
+          },
+          {
+            "name": "small_diff_1e4_pairs",
+            "type": "integer",
+            "description": "Count of target pairs whose absolute difference is <= 10,000."
+          },
+          {
+            "name": "small_diff_1e6_pairs",
+            "type": "integer",
+            "description": "Count of target pairs whose absolute difference is <= 1,000,000."
+          },
+          {
+            "name": "small_ratio_close_pairs",
+            "type": "integer",
+            "description": "Count of target pairs close to a small integer multiple ratio."
+          },
+          {
+            "name": "min_adj_diff_bits",
+            "type": "integer",
+            "description": "Bit length of the smallest gap between sorted adjacent targets."
+          },
+          {
+            "name": "median_adj_diff_bits",
+            "type": "integer",
+            "description": "Median bit length of gaps between sorted adjacent targets."
+          },
+          {
+            "name": "frac_div_by_start",
+            "type": "number",
+            "description": "Fraction of targets evenly divisible by at least one starting value."
+          },
+          {
+            "name": "reg_pressure_ratio",
+            "type": "number",
+            "description": "Register pressure index computed as n_targets / (registers - n_starts)."
+          },
+          {
+            "name": "est_indep_naf_steps",
+            "type": "integer",
+            "description": "Estimated instruction count synthesizing all targets independently via NAF."
+          },
+          {
+            "name": "doubling_lower_bound",
+            "type": "integer",
+            "description": "Information-theoretic doubling lower bound in steps."
+          },
+          {
+            "name": "true_family",
+            "type": "string",
+            "description": "Ground-truth puzzle family label (populated on practice puzzles; blank on scored)."
+          },
+          {
+            "name": "true_design_tier",
+            "type": "string",
+            "description": "Ground-truth design tier (populated on practice puzzles; blank on scored)."
+          },
+          {
+            "name": "true_lower_bound",
+            "type": "integer",
+            "description": "Ground-truth step lower bound (populated on practice puzzles; blank on scored)."
+          },
+          {
+            "name": "sample_sub_steps",
+            "type": "integer",
+            "description": "Instruction count of the competition sample submission for this puzzle."
+          },
+          {
+            "name": "pred_family",
+            "type": "string",
+            "description": "5-fold CV predicted puzzle family label."
+          },
+          {
+            "name": "pred_family_conf",
+            "type": "number",
+            "description": "Maximum predicted class probability for pred_family."
+          },
+          {
+            "name": "est_lower_bound",
+            "type": "number",
+            "description": "5-fold CV estimated lower bound in steps."
+          }
+        ]
+      }
+    },
+    {
+      "path": "santa_2026_phase0_t1_t5_audit.csv",
+      "description": "Per-puzzle Phase-0 T1-T5 statistical audit across 30 shared_big30 puzzles (27 hard 60-bit + 3 medium), testing 4-target MITM, residue voting, GCD/CF, and LLL gap statistics against H_rand.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique puzzle identifier matching competition puzzles.csv or practice_puzzles.csv."
+          },
+          {
+            "name": "open_rank",
+            "type": "integer",
+            "description": "Ordering index within the 30-puzzle shared_big30 benchmark cohort."
+          },
+          {
+            "name": "max_bits",
+            "type": "integer",
+            "description": "Maximum target bit width for this puzzle."
+          },
+          {
+            "name": "n_big",
+            "type": "integer",
+            "description": "Count of targets in the large-bit half analyzed by Phase-0 tests."
+          },
+          {
+            "name": "n_small",
+            "type": "integer",
+            "description": "Count of targets in the smaller-bit half of the puzzle."
+          },
+          {
+            "name": "t2_min_4t_log2",
+            "type": "number",
+            "description": "Observed minimum log2 residual in the T2 4-target additive MITM test."
+          },
+          {
+            "name": "t2_exp_min_4t_log2",
+            "type": "number",
+            "description": "Expected minimum log2 residual under random H_rand baseline."
+          },
+          {
+            "name": "t2_hits_4t_lt_2p36",
+            "type": "integer",
+            "description": "Observed T2 4-target MITM hits strictly below 2^36."
+          },
+          {
+            "name": "t3_fixed16_ge3_obs",
+            "type": "integer",
+            "description": "Observed T3 fixed-16 residue collisions with multiplicity >= 3."
+          },
+          {
+            "name": "t3_prop_ge3_obs",
+            "type": "integer",
+            "description": "Observed T3 proportional residue collisions with multiplicity >= 3."
+          },
+          {
+            "name": "t4_gcd_max_bits",
+            "type": "integer",
+            "description": "Maximum pairwise GCD bit length in the T4 big-half analysis."
+          },
+          {
+            "name": "t4_cf_min_res_log2",
+            "type": "number",
+            "description": "Minimum log2 residual from T4 continued-fraction scan (bound 1,000)."
+          },
+          {
+            "name": "t4_cf_cnt_lt_2p32",
+            "type": "integer",
+            "description": "Count of T4 continued-fraction residuals strictly below 2^32."
+          },
+          {
+            "name": "t4_lll_min_gap_bits",
+            "type": "number",
+            "description": "Minimum LLL lattice gap in bits observed during T4 ACD trials."
+          },
+          {
+            "name": "t5_overall_ops_per_target",
+            "type": "number",
+            "description": "Reference frontier operations per target across all targets."
+          },
+          {
+            "name": "t5_big_only_ops_per_target",
+            "type": "number",
+            "description": "Reference frontier operations per target exclusive to big-half cones."
+          }
+        ]
+      }
+    },
+    {
+      "path": "santa_2026_30puzzle_engine_benchmark.csv",
+      "description": "Honest negative-result benchmark across 30 hard/medium puzzles comparing baseline ops against 5 small-cone C++20 engines (7,196 -> 7,196, saved=0) plus peak live register counts vs the 48-reg ceiling.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique puzzle identifier matching competition puzzles.csv or practice_puzzles.csv."
+          },
+          {
+            "name": "cohort",
+            "type": "string",
+            "description": "Benchmark subset label ('medium_cited' or 'hard_60b')."
+          },
+          {
+            "name": "baseline_ops",
+            "type": "integer",
+            "description": "Verified instruction count prior to running the 5 small-cone C++20 engines."
+          },
+          {
+            "name": "after_5engines_ops",
+            "type": "integer",
+            "description": "Verified instruction count after all 5 small-cone C++20 engines."
+          },
+          {
+            "name": "verified_saved_ops",
+            "type": "integer",
+            "description": "Net verified instruction reduction (baseline_ops - after_5engines_ops)."
+          },
+          {
+            "name": "baseline_peak_live_regs",
+            "type": "integer",
+            "description": "Peak live registers used in the baseline valid program."
+          },
+          {
+            "name": "repacked_peak_live_regs",
+            "type": "integer",
+            "description": "Peak live registers after 0-op register-pressure repacking."
+          },
+          {
+            "name": "reg_headroom_gained",
+            "type": "integer",
+            "description": "Reduction in peak live registers achieved by 0-op repacking."
+          },
+          {
+            "name": "hits_48reg_wall",
+            "type": "integer",
+            "description": "Binary flag (1 if baseline_peak_live_regs >= 48, else 0)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "atlas_summary.json",
+      "description": "Build summary JSON with puzzle counts and predicted family distribution statistics."
+    },
+    {
+      "path": "README.md",
+      "description": "Dataset overview, Version 2 changelog, H_rand and 48-register wall summary, and provenance."
+    }
+  ]
+}

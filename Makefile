@@ -1,9 +1,13 @@
-.PHONY: audit build-ntl-audit build-ntl-nb push-ntl-dataset push-ntl-notebook
+.PHONY: audit build-ntl-audit build-ntl-nb push-ntl-dataset push-ntl-notebook build-santa-audit build-santa-nb push-santa-dataset push-santa-notebook
 
 PYTHON ?= python3
 NTL_POOL ?= data/ntl_open_pool.parquet
 NTL_BUILD ?= build/ntl_dataset_v2
 NTL_NB_BUILD ?= build/ntl_notebook_v2
+SANTA_P0 ?= data/phase0_gate_results.json
+SANTA_BENCH ?= data/improved_30.json
+SANTA_BUILD ?= build/santa_dataset_v2
+SANTA_NB_BUILD ?= build/santa_notebook_v2
 
 audit:
 	$(PYTHON) scripts/sanitize_check.py
@@ -28,3 +32,26 @@ push-ntl-dataset: audit
 
 push-ntl-notebook: audit build-ntl-nb
 	kaggle kernels push -p $(NTL_NB_BUILD)
+
+build-santa-audit:
+	$(PYTHON) santa-2026/build_phase0_benchmark_audit.py \
+		--phase0-json $(SANTA_P0) \
+		--bench-json $(SANTA_BENCH) \
+		--out-dir santa-2026 \
+		--fig-out assets/santa_2026_phase0_and_regwall.png
+
+build-santa-nb:
+	$(PYTHON) santa-2026/build_santa_notebook.py \
+		--cpp santa-2026/santa_baseline.cpp \
+		--out $(SANTA_NB_BUILD)/santa_2026_algebraic_anatomy_cpp_solver.ipynb
+	cp santa-2026/kernel-metadata.json $(SANTA_NB_BUILD)/kernel-metadata.json
+
+push-santa-dataset: audit
+	@test -d $(SANTA_BUILD) || (echo "Stage all 4 CSVs + atlas_summary.json + README.md in $(SANTA_BUILD) first"; exit 1)
+	$(PYTHON) santa-2026/build_dataset_metadata.py --dataset-dir $(SANTA_BUILD)
+	kaggle datasets version -p $(SANTA_BUILD) \
+		-m "v2: add Phase-0 T1-T5 H_rand audit and 30-puzzle 5-engine benchmark CSVs" \
+		--dir-mode zip
+
+push-santa-notebook: audit build-santa-nb
+	kaggle kernels push -p $(SANTA_NB_BUILD)

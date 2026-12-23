@@ -1,67 +1,199 @@
-import argparse, json
+#!/usr/bin/env python3
+"""Build Santa 2026 Notebook v2: Phase-0 H_rand, 48-Reg Wall Audit & Drop-In Verifier."""
+
+from __future__ import annotations
+
+import argparse
+import json
 from pathlib import Path
 
-_ap = argparse.ArgumentParser(description="Build Santa 2026 companion notebook.")
+_ap = argparse.ArgumentParser(description="Build Santa 2026 companion notebook v2.")
 _ap.add_argument("--cpp", type=Path, default=Path(__file__).resolve().parent / "santa_baseline.cpp")
 _ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "santa_2026_algebraic_anatomy_cpp_solver.ipynb")
 _args = _ap.parse_args()
 cpp_src = _args.cpp.read_text(encoding="utf-8")
 
-cells = []
+cells: list[dict] = []
 
-def md(text):
-    cells.append({
-        "cell_type": "markdown",
-        "metadata": {},
-        "source": [line + "\n" for line in text.strip("\n").splitlines()]
-    })
 
-def code(text):
-    cells.append({
-        "cell_type": "code",
-        "execution_count": None,
-        "metadata": {},
-        "outputs": [],
-        "source": [line + "\n" for line in text.strip("\n").splitlines()]
-    })
+def md(text: str) -> None:
+    cells.append(
+        {
+            "cell_type": "markdown",
+            "metadata": {},
+            "source": [line + "\n" for line in text.strip("\n").splitlines()],
+        }
+    )
 
-md("""# Santa 2026: Algebraic Anatomy of All 1,000 Puzzles & Fast C++20 Verified Multi-Family Solver
 
-Every puzzle in **Santa 2026 — The Elf Calculator** has hidden algebraic structure. While `practice_puzzles.csv` (`200` puzzles) labels each puzzle's `family` (`multiplicative`, `shared`, `mixed`, `independent`, `tiny`), `design_tier`, and `lower_bound`, the `1,000` scored puzzles in `puzzles.csv` hide those labels.
+def code(text: str) -> None:
+    cells.append(
+        {
+            "cell_type": "code",
+            "execution_count": None,
+            "metadata": {},
+            "outputs": [],
+            "source": [line + "\n" for line in text.strip("\n").splitlines()],
+        }
+    )
 
-This fast CPU notebook (`< 1 minute`, zero GPU wait) delivers:
-1. **Exact 64-Bit Prime Factorization (Miller-Rabin + Pollard-Rho) & Pairwise GCD/Difference Graph Analysis** across all `200` practice + `1,000` scored puzzles.
-2. **5-Fold Cross-Validated Family & Lower-Bound Classifier** (`86.5%+` CV accuracy on `practice_puzzles.csv`), revealing the exact structural mix of the `1,000` scored puzzles (`~299` mixed, `~249` shared, `~228` independent, `~204` multiplicative, `~20` tiny).
-3. **Blazing-Fast Compiled C++20 (`g++ -O3`) Multi-Family Baseline Solver + Strict Spec Verifier** (`48` registers, `value_limit <= 10^18`, exact integer division, `<= 4,096` instructions): cuts `sample_submission.csv` from **`1,490,379` → `~320,224` (`4.65×` shorter)** across `1,000 / 1,000` verified puzzles in **< 2 seconds**, and breaks down exactly which puzzle families hold the remaining headroom toward `< 124,000`!""")
 
-code("""# Cell 1: Imports, Auto-Locate Santa 2026 Data & Exact 64-Bit Algebraic Analyzer
-import os, sys, csv, json, math, time, random, subprocess, warnings
+md(
+    """# Santa 2026 | 5 C++20 Solvers (0 Gain) & Verifier
+
+A fast, **100% CPU-only** (`< 1 min`, zero GPU queue wait, Internet OFF) diagnostic, negative-result postmortem, and **drop-in strict spec verifier + 48-register liveness profiler** for **Santa 2026 — The Elf Calculator**.
+
+**What this notebook delivers (`Copy & Edit`):**
+1. **Above-the-Fold Negative-Result Audit (Dataset v2):** Documents why **5 small-cone CPU C++20 engines stalled at `7,196 → 7,196` (`saved = 0` on `0/30` hard/medium puzzles)**, why **`27/30` lock directly at the `48`-register ceiling**, and why **Phase-0 `T1–T5` tests** show the 60-bit half behaves like pseudorandom **`H_rand`** (no planted-divisor / LLL / continued-fraction shortcut).
+2. **Compiled C++20 (`g++ -O3 -std=c++20`) Multi-Family Baseline:** Runs all `1,000` scored puzzles in `< 2s`, cutting `sample_submission.csv` from **`1,490,379` → `320,224` (`4.65×` shorter)** and outputting `/kaggle/working/submission.csv`.
+3. **Drop-In `verify_and_profile_submission(sub_df, puzzles_df)`:** Set **`USER_SUBMISSION_PATH`** in Cell 1 to **any** competitor `submission.csv` to validate all `1,000` programs (`registers`, `value_limit`, exact division, `<= 4,096` ops, all targets hit) AND profile SSA `peak_live_regs`, shared-hub counts (`out_deg >= 2`), and per-puzzle register headroom!
+
+**Companion Dataset v2 (Usability `10.00 / 10`, zero solver programs):** [`hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas`](https://www.kaggle.com/datasets/hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas)  
+**Open-Source Mirror:** [`christopherohit/kaggle-grandmaster-lab/santa-2026`](https://github.com/christopherohit/kaggle-grandmaster-lab/tree/main/santa-2026)"""
+)
+
+code(
+    """# Cell 1: Config (Drop-In Your Own submission.csv Here!) & Auto-Locate Data
+import csv
+import json
+import math
+import subprocess
+import time
+import warnings
+from collections import Counter, defaultdict
 from pathlib import Path
-from collections import Counter
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
+
+# ==============================================================================
+# DROP-IN CONFIG: Point to your own Santa 2026 submission.csv to run strict
+# spec verification + 48-register SSA liveness & shared-hub profiling.
+# Leave None to verify & profile the compiled C++20 baseline generated below.
+# ==============================================================================
+USER_SUBMISSION_PATH = None
 
 warnings.filterwarnings("ignore")
 t0_all = time.time()
 
 plt.rcParams.update({
     "figure.facecolor": "white",
-    "axes.facecolor": "#fafafa",
-    "axes.edgecolor": "#d0d7de",
+    "axes.facecolor": "#f8fafc",
+    "axes.edgecolor": "#cbd5e1",
     "axes.grid": True,
-    "grid.alpha": 0.3,
-    "font.size": 10,
+    "grid.alpha": 0.35,
+    "font.size": 9.5,
 })
 
 cands = list(Path("/kaggle/input").rglob("puzzles.csv"))
-assert cands, f"santa-2026 puzzles.csv not found under /kaggle/input!"
+assert cands, "santa-2026 puzzles.csv not found under /kaggle/input!"
 DATA_DIR = cands[0].parent
-print("DATA_DIR:", DATA_DIR)
 
-# Deterministic 64-bit Miller-Rabin + Pollard-Rho exact factorization
+def _find_dataset_file(filename: str) -> Path | None:
+    direct = Path("/kaggle/input/santa-2026-1000-puzzle-algebraic-complexity-atlas") / filename
+    if direct.is_file():
+        return direct
+    matches = list(Path("/kaggle/input").rglob(filename))
+    return matches[0] if matches else None
+
+print(f"DATA_DIR             : {DATA_DIR}")
+print(f"USER_SUBMISSION_PATH : {USER_SUBMISSION_PATH}")
+"""
+)
+
+code(
+    """# Cell 2: Above-the-Fold Phase-0 T1-T5 H_rand Audit & 30-Puzzle 48-Register Wall Postmortem
+p_phase0 = _find_dataset_file("santa_2026_phase0_t1_t5_audit.csv")
+p_bench = _find_dataset_file("santa_2026_30puzzle_engine_benchmark.csv")
+
+if p_phase0 and p_bench:
+    phase0_df = pd.read_csv(p_phase0)
+    bench_df = pd.read_csv(p_bench)
+    tot_before = int(bench_df["baseline_ops"].sum())
+    tot_after = int(bench_df["after_5engines_ops"].sum())
+    tot_saved = int(bench_df["verified_saved_ops"].sum())
+    n_wall = int(bench_df["hits_48reg_wall"].sum())
+    hard_p0 = phase0_df[phase0_df["max_bits"] >= 60]
+
+    print("=== Santa 2026 Negative-Result Summary (Zero Solver Programs Leaked) ===")
+    print(f"  30-puzzle 5-engine benchmark : {tot_before:,} -> {tot_after:,} ops (saved = {tot_saved})")
+    print(f"  Puzzles locked at 48-reg wall: {n_wall} / {len(bench_df)}")
+    print(f"  27 hard 60-bit Phase-0 audit : T2 hits < 2^36 = {int(hard_p0['t2_hits_4t_lt_2p36'].sum())}, T4 CF hits < 2^32 = {int(hard_p0['t4_cf_cnt_lt_2p32'].sum())}")
+
+    fig, axes = plt.subplots(1, 2, figsize=(16.2, 6.8), gridspec_kw={"width_ratios": [1.18, 1.0]})
+    bd = bench_df.sort_values(["baseline_peak_live_regs", "baseline_ops"], ascending=[True, True]).reset_index(drop=True)
+    y_pos = np.arange(len(bd))
+    axes[0].scatter(bd["baseline_peak_live_regs"], y_pos, color="#dc2626", s=46, label="Baseline peak live regs", zorder=4)
+    axes[0].scatter(bd["repacked_peak_live_regs"], y_pos, color="#0f766e", s=34, marker="D", label="Repacked peak live regs (0-op)", zorder=5)
+    for idx, row in bd.iterrows():
+        if row["baseline_peak_live_regs"] != row["repacked_peak_live_regs"]:
+            axes[0].plot([row["repacked_peak_live_regs"], row["baseline_peak_live_regs"]], [idx, idx], color="#0f766e", lw=1.8, zorder=3)
+    axes[0].axvline(48, color="#7f1d1d", linestyle="--", lw=1.4, label="48-register ceiling")
+    axes[0].set_xlim(30, 51)
+    axes[0].set_yticks(y_pos)
+    axes[0].set_yticklabels([f"{r['id']} ({int(r['baseline_ops'])})" for _, r in bd.iterrows()], fontsize=7.0)
+    axes[0].set_xlabel("Peak Live Registers")
+    axes[0].set_title(f"A. 30-Puzzle 5-Engine Benchmark: {tot_before:,} → {tot_after:,} Ops (saved = {tot_saved})", fontweight="bold", pad=10)
+    axes[0].text(
+        31.0, 24.0,
+        f"{n_wall}/30 puzzles locked at\\n48-register ceiling\\n(0-op relief on 3 medium)",
+        fontsize=8.3, fontweight="bold", color="#7f1d1d",
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#fef2f2", "edgecolor": "#dc2626", "alpha": 0.95},
+    )
+    axes[0].legend(loc="lower right", frameon=True, fontsize=8.0)
+
+    pd_s = phase0_df.sort_values("max_bits").reset_index(drop=True)
+    hard_m = pd_s["max_bits"] >= 60
+    axes[1].scatter(pd_s.loc[hard_m, "t2_exp_min_4t_log2"], pd_s.loc[hard_m, "t2_min_4t_log2"], color="#2563eb", s=58, edgecolor="#0f172a", lw=0.5, label=f"60-bit hard ({int(hard_m.sum())})", zorder=4)
+    axes[1].scatter(pd_s.loc[~hard_m, "t2_exp_min_4t_log2"], pd_s.loc[~hard_m, "t2_min_4t_log2"], color="#f59e0b", s=66, marker="^", edgecolor="#78350f", lw=0.6, label=f"<60-bit medium ({int((~hard_m).sum())})", zorder=5)
+    lo = min(float(pd_s["t2_exp_min_4t_log2"].min()), float(pd_s["t2_min_4t_log2"].min())) - 1.5
+    hi = max(float(pd_s["t2_exp_min_4t_log2"].max()), float(pd_s["t2_min_4t_log2"].max())) + 1.5
+    axes[1].plot([lo, hi], [lo, hi], color="#475569", linestyle="--", lw=1.2, label="y = x (H_rand expectation)")
+    axes[1].set_xlim(lo, hi); axes[1].set_ylim(lo, hi)
+    axes[1].set_xlabel("Expected Random H_rand min log2(4-Target MITM)")
+    axes[1].set_ylabel("Observed min log2(4-Target MITM)")
+    axes[1].set_title("B. Phase-0 T2 Test vs. Random H_rand Expectation", fontweight="bold", pad=10)
+    axes[1].text(
+        lo + 0.6, hi - 3.6,
+        "27 hard 60-bit puzzles:\\n• 0 hits < 2^36 (T2 MITM)\\n• cf_cnt < 2^32 = 0 (T4 CF)\\n• T3 z = −0.849 / +0.584\\n→ Consistent with H_rand",
+        fontsize=8.2, fontweight="bold", color="#1e3a8a",
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#eff6ff", "edgecolor": "#2563eb", "alpha": 0.95},
+    )
+    axes[1].legend(loc="lower right", frameon=True, fontsize=8.0)
+
+    fig.suptitle("Santa 2026 — Phase-0 T1–T5 Statistical Audit (H_rand) & 48-Register Wall Postmortem", fontsize=12.5, fontweight="bold", y=0.985)
+    plt.tight_layout(rect=[0, 0, 1, 0.955])
+    plt.savefig("/kaggle/working/santa_2026_phase0_and_regwall.png", dpi=140)
+    plt.show()
+
+    print("\\nTable 1 — 30-Puzzle Benchmark Cohort Summary:")
+    display(bench_df.groupby("cohort").agg(
+        puzzles=("id", "count"),
+        baseline_ops=("baseline_ops", "sum"),
+        after_ops=("after_5engines_ops", "sum"),
+        saved=("verified_saved_ops", "sum"),
+        at_48_wall=("hits_48reg_wall", "sum"),
+        mean_headroom_gained=("reg_headroom_gained", "mean"),
+    ).round(2))
+    print("\\nTable 2 — Medium Cited Puzzles (0-Op Register Headroom Recovery):")
+    display(bench_df[bench_df["cohort"] == "medium_cited"].reset_index(drop=True))
+    print("\\nTable 3 — Phase-0 T1-T5 Summary by Cohort (60-bit hard vs <60-bit medium):")
+    phase0_tbl = phase0_df.assign(cohort=np.where(phase0_df["max_bits"] >= 60, "hard_60b", "medium"))
+    display(phase0_tbl.groupby("cohort")[["t2_min_4t_log2", "t2_exp_min_4t_log2", "t2_hits_4t_lt_2p36", "t4_cf_cnt_lt_2p32", "t4_gcd_max_bits", "t5_overall_ops_per_target"]].agg(["count", "mean", "sum"]).round(3))
+else:
+    print("NOTE: Attach hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas (v2) to display the Phase-0 & 48-reg wall audit.")
+"""
+)
+
+md(
+    """## 1. Exact 64-Bit Algebraic Anatomy & Compiled C++20 Multi-Family Baseline
+
+Next we run Miller-Rabin + Pollard-Rho factorization across all `200` practice + `1,000` scored puzzles, train a 5-fold CV family & lower-bound classifier, and compile a self-contained **C++20 (`g++ -O3`)** baseline solver (`< 2s` for all `1,000 / 1,000` verified puzzles, `4.65×` shorter than `sample_submission.csv`)."""
+)
+
+code(
+    """# Cell 3: Algebraic Anatomy (1,200 Puzzles), 5-Fold CV Family Predictor & C++20 Baseline Solver
 def is_prime(n: int) -> bool:
     if n < 2: return False
     for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
@@ -129,39 +261,35 @@ def analyze_puzzle(row, split_name):
     bits = [t.bit_length() for t in targets]
     nafs = [wnaf_weight(t) for t in targets]
     factors_list = [factorize(t) for t in targets]
-
     n_smooth_1m = sum(1 for fs in factors_list if fs and fs[-1] <= 1_000_000)
     big_pfs = Counter()
     for fs in factors_list:
         for p in set(fs):
             if p > 100: big_pfs[p] += 1
     frac_share_pf = sum(1 for fs in factors_list if any(big_pfs[p] >= 2 for p in set(fs))) / max(1, n_t)
-
     pair_cnt = max(1, n_t * (n_t - 1) // 2)
-    gcd_gt1e4 = 0
-    sdiff_1e6 = 0
+    gcd_gt1e4 = sdiff_1e6 = 0
     adj_bits = []
     for i in range(n_t):
         ti = targets[i]
         if i + 1 < n_t:
-            adj_bits.append((targets[i+1] - ti).bit_length() if targets[i+1] > ti else 0)
+            adj_bits.append((targets[i + 1] - ti).bit_length() if targets[i + 1] > ti else 0)
         for j in range(i + 1, n_t):
             tj = targets[j]
             if math.gcd(ti, tj) > 10_000: gcd_gt1e4 += 1
             if tj - ti <= 1_000_000: sdiff_1e6 += 1
-
     return {
         "id": row["id"], "split": split_name, "n_starts": len(starts), "n_targets": n_t,
         "registers": regs, "vlim_bits": vlim.bit_length(), "max_start": max(starts),
-        "min_target_bits": min(bits), "mean_target_bits": sum(bits)/n_t, "max_target_bits": max(bits),
-        "mean_naf_weight": sum(nafs)/n_t, "frac_smooth_1m": n_smooth_1m / n_t,
+        "min_target_bits": min(bits), "mean_target_bits": sum(bits) / n_t, "max_target_bits": max(bits),
+        "mean_naf_weight": sum(nafs) / n_t, "frac_smooth_1m": n_smooth_1m / n_t,
         "mean_n_prime_factors": sum(len(fs) for fs in factors_list) / n_t,
         "mean_max_pf_bits": sum((fs[-1].bit_length() if fs else 0) for fs in factors_list) / n_t,
         "frac_targets_sharing_big_pf": frac_share_pf,
         "frac_pairs_gcd_gt1e4": gcd_gt1e4 / pair_cnt,
         "small_diff_1e6_pairs": sdiff_1e6,
         "min_adj_diff_bits": min(adj_bits) if adj_bits else 0,
-        "median_adj_diff_bits": sorted(adj_bits)[len(adj_bits)//2] if adj_bits else 0,
+        "median_adj_diff_bits": sorted(adj_bits)[len(adj_bits) // 2] if adj_bits else 0,
         "true_family": row.get("family", ""),
         "true_lower_bound": int(row["lower_bound"]) if row.get("lower_bound") else -1,
     }
@@ -171,13 +299,11 @@ prac_raw = list(csv.DictReader(open(DATA_DIR / "practice_puzzles.csv")))
 scored_raw = list(csv.DictReader(open(DATA_DIR / "puzzles.csv")))
 prac_df = pd.DataFrame([analyze_puzzle(r, "practice") for r in prac_raw])
 scored_df = pd.DataFrame([analyze_puzzle(r, "scored") for r in scored_raw])
-print(f"Factorized & analyzed {len(prac_df)} practice + {len(scored_df)} scored puzzles in {time.time()-t0:.1f}s!")
-""")
+print(f"Factorized 200 practice + 1,000 scored puzzles in {time.time() - t0:.1f}s")
 
-code("""# Cell 2: Train 5-Fold Family & Lower-Bound Classifier on Practice Puzzles & Visualize All 1,000 Scored Puzzles
-from sklearn.ensemble import RandomForestClassifier, GradientBoostingRegressor
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestClassifier
 from sklearn.metrics import accuracy_score, mean_absolute_error
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
 feat_cols = [
     "n_starts", "n_targets", "vlim_bits", "max_start", "min_target_bits", "mean_target_bits",
@@ -185,138 +311,246 @@ feat_cols = [
     "mean_max_pf_bits", "frac_targets_sharing_big_pf", "frac_pairs_gcd_gt1e4",
     "small_diff_1e6_pairs", "min_adj_diff_bits", "median_adj_diff_bits",
 ]
-
 skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 rf = RandomForestClassifier(n_estimators=400, max_depth=10, random_state=42, n_jobs=-1)
-oof_fam = cross_val_predict(rf, prac_df[feat_cols], prac_df["true_family"], cv=skf)
-fam_acc = accuracy_score(prac_df["true_family"], oof_fam)
-
+fam_acc = accuracy_score(prac_df["true_family"], cross_val_predict(rf, prac_df[feat_cols], prac_df["true_family"], cv=skf))
 gbr = GradientBoostingRegressor(n_estimators=200, max_depth=3, random_state=42)
-oof_lb = cross_val_predict(gbr, prac_df[feat_cols], prac_df["true_lower_bound"], cv=skf)
-lb_mae = mean_absolute_error(prac_df["true_lower_bound"], oof_lb)
-
-print(f"5-Fold CV on 200 Practice Puzzles: Family Accuracy = {fam_acc*100:.1f}% | Lower-Bound MAE = {lb_mae:.2f} steps")
+lb_mae = mean_absolute_error(prac_df["true_lower_bound"], cross_val_predict(gbr, prac_df[feat_cols], prac_df["true_lower_bound"], cv=skf))
+print(f"5-Fold CV (200 practice): Family Acc = {fam_acc * 100:.1f}% | Lower-Bound MAE = {lb_mae:.2f} steps")
 
 rf.fit(prac_df[feat_cols], prac_df["true_family"])
 gbr.fit(prac_df[feat_cols], prac_df["true_lower_bound"])
 scored_df["pred_family"] = rf.predict(scored_df[feat_cols])
-scored_df["pred_family_conf"] = rf.predict_proba(scored_df[feat_cols]).max(axis=1)
 scored_df["est_lower_bound"] = np.clip(np.round(gbr.predict(scored_df[feat_cols]), 1), 1.0, None)
 
-print("\\nPredicted Family Breakdown across 1,000 Scored Puzzles:")
-display(scored_df.groupby("pred_family")[["n_targets", "max_target_bits", "frac_smooth_1m", "min_adj_diff_bits", "est_lower_bound"]].agg(["count", "mean"]).round(2))
+# Compile & run fast C++20 baseline solver
+cpp_code = r'''""" + cpp_src + """'''
+Path("/tmp/santa_baseline.cpp").write_text(cpp_code, encoding="utf-8")
+subprocess.check_call(["g++", "-O3", "-std=c++20", "/tmp/santa_baseline.cpp", "-o", "/tmp/santa_baseline"])
+t1 = time.time()
+res = subprocess.run(["/tmp/santa_baseline", str(DATA_DIR / "puzzles.csv"), "/kaggle/working/submission.csv"], capture_output=True, text=True, check=True)
+print(res.stdout.strip())
+print(f"C++20 solve finished in {time.time() - t1:.2f}s")
 
-# Publication-grade 3-panel structural EDA plot
 PAL = {"multiplicative": "#2563eb", "shared": "#10b981", "mixed": "#f59e0b", "independent": "#ef4444", "tiny": "#8b5cf6"}
-fig, axes = plt.subplots(1, 3, figsize=(17, 5.2))
-
-# A. Smoothness vs Adjacent Gap (Practice Ground Truth)
+fig, axes = plt.subplots(1, 3, figsize=(16.8, 5.0))
 for fam, col in PAL.items():
     sub = prac_df[prac_df["true_family"] == fam]
-    axes[0].scatter(sub["frac_smooth_1m"], sub["min_adj_diff_bits"], label=f"{fam} ({len(sub)})", color=col, alpha=0.8, s=42, edgecolor="white", linewidth=0.4)
-axes[0].set_xlabel("Fraction of 10⁶-Smooth Targets (Pollard-Rho)")
-axes[0].set_ylabel("Min Adjacent Target Gap (bits)")
-axes[0].set_title("A. Practice Puzzles (True Algebraic Families)", fontweight="bold")
-axes[0].legend(frameon=True, fontsize=8.5)
+    axes[0].scatter(sub["frac_smooth_1m"], sub["min_adj_diff_bits"], label=f"{fam} ({len(sub)})", color=col, alpha=0.82, s=40, edgecolor="white", lw=0.4)
+axes[0].set_title("A. Practice Puzzles (Ground Truth)", fontweight="bold")
+axes[0].set_xlabel("Fraction 10^6-Smooth Targets"); axes[0].set_ylabel("Min Adjacent Gap (bits)")
+axes[0].legend(frameon=True, fontsize=8.0)
 
-# B. Same projection for all 1,000 Scored Puzzles
 for fam, col in PAL.items():
     sub = scored_df[scored_df["pred_family"] == fam]
-    axes[1].scatter(sub["frac_smooth_1m"], sub["min_adj_diff_bits"], label=f"{fam} ({len(sub)})", color=col, alpha=0.55, s=26)
-axes[1].set_xlabel("Fraction of 10⁶-Smooth Targets (Pollard-Rho)")
-axes[1].set_ylabel("Min Adjacent Target Gap (bits)")
-axes[1].set_title(f"B. 1,000 Scored Puzzles (Predicted, CV={fam_acc*100:.1f}%)", fontweight="bold")
-axes[1].legend(frameon=True, fontsize=8.5)
+    axes[1].scatter(sub["frac_smooth_1m"], sub["min_adj_diff_bits"], label=f"{fam} ({len(sub)})", color=col, alpha=0.55, s=24)
+axes[1].set_title(f"B. 1,000 Scored Puzzles (CV = {fam_acc * 100:.1f}%)", fontweight="bold")
+axes[1].set_xlabel("Fraction 10^6-Smooth Targets"); axes[1].set_ylabel("Min Adjacent Gap (bits)")
+axes[1].legend(frameon=True, fontsize=8.0)
 
-# C. Target Bit-Width Distribution by Family
 order = ["tiny", "multiplicative", "shared", "mixed", "independent"]
-data_bits = [scored_df[scored_df["pred_family"] == f]["max_target_bits"].values for f in order]
-bp = axes[2].boxplot(data_bits, patch_artist=True, labels=order, showfliers=False)
+bp = axes[2].boxplot([scored_df[scored_df["pred_family"] == f]["max_target_bits"].values for f in order], patch_artist=True, labels=order, showfliers=False)
 for patch, f in zip(bp["boxes"], order):
     patch.set_facecolor(PAL[f]); patch.set_alpha(0.75)
-axes[2].set_ylabel("Max Target Bit-Length")
-axes[2].set_title("C. Max Target Bit-Width by Predicted Family", fontweight="bold")
-axes[2].tick_params(axis="x", rotation=20)
-
-plt.suptitle("Santa 2026 — Algebraic Anatomy of All 1,200 Puzzles", fontsize=13.5, fontweight="bold", y=1.01)
+axes[2].set_title("C. Max Target Bits by Family", fontweight="bold")
+axes[2].set_ylabel("Max Target Bit-Length"); axes[2].tick_params(axis="x", rotation=20)
+plt.suptitle("Santa 2026 — Algebraic Anatomy of All 1,200 Puzzles", fontsize=13, fontweight="bold", y=1.01)
 plt.tight_layout()
 plt.savefig("/kaggle/working/santa_2026_algebraic_anatomy.png", dpi=130)
 plt.show()
-""")
+"""
+)
 
-md("""## 2. Compiled C++20 (`g++ -O3`) Multi-Family Verified Baseline Solver
+md(
+    """## 2. Drop-In Strict Spec Verifier & 48-Register SSA Liveness Profiler
 
-Next we compile a clean, self-contained **C++20** solver right inside Kaggle that runs a strict 48-register / `value_limit` / exact-division verifier on every single puzzle and selects the shortest valid program across:
-- **Exact Greedy Small-Target Synthesis** (`tiny` puzzles & tight `value_limit` cases),
-- **Windowed w-NAF (`w ∈ {3, 4, 5, 6, 7}`)** with precomputed odd digits & power-of-2 shift multipliers + cached target difference/multiple chaining,
-- **Balanced Signed-Digit Base-`B` (`B ∈ {16, 32, 64}`)** with cached target difference/multiple reuse.
+Drop any `submission.csv` path into **`USER_SUBMISSION_PATH`** (Cell 1) to run exact verification (`registers`, `value_limit`, exact division, `<= 4,096` ops, all targets hit) AND measure **SSA `peak_live_regs`**, **`distinct_regs_used`**, and **shared hubs (`out_deg >= 2`)** across all `1,000` puzzles — highlighting exactly which puzzles hit the `48`-register ceiling!"""
+)
 
-This runs across all **1,000 scored puzzles in ~2 seconds** (`~4.65×` shorter than `sample_submission.csv`) and reveals exactly where advanced **Voronenko-Püschel MCM**, **Factor-DAG synthesis**, and **Register-Constrained LNS/Beam Search** extract the remaining ~200k steps down toward `< 124,000`!""")
+code(
+    """# Cell 4: Reusable Strict Spec Verifier & SSA Liveness / Shared-Hub Profiler
+def verify_and_profile_submission(sub_df: pd.DataFrame, puzzles_df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    \"\"\"Strictly verify Santa 2026 submission programs and profile SSA register pressure & shared hubs.\"\"\"
+    puz_map = {str(r["id"]): r for _, r in puzzles_df.iterrows()}
+    rows = []
+    valid_cnt = 0
+    total_ops = 0
 
-code("# Cell 3: Write, Compile (`g++ -O3 -std=c++20`) and Run Verified Solver Across All 1,000 Scored Puzzles\n"
-     "cpp_code = r'''" + cpp_src + "'''\n"
-     """Path("/tmp/santa_baseline.cpp").write_text(cpp_code, encoding="utf-8")
+    for _, srow in sub_df.iterrows():
+        pid = str(srow["id"])
+        if pid not in puz_map:
+            rows.append({"id": pid, "valid": False, "error": "unknown_puzzle_id", "ops": -1, "ops_per_target": np.nan, "peak_live_regs": -1, "distinct_regs_used": -1, "n_shared_hubs": -1, "hits_reg_ceiling": False})
+            continue
+        prow = puz_map[pid]
+        starts = [int(x) for x in json.loads(prow["starting_values"])]
+        targets = [int(x) for x in json.loads(prow["targets"])]
+        vlim = int(prow["value_limit"])
+        nreg = int(prow["registers"])
+        try:
+            prog = json.loads(srow["program"]) if isinstance(srow["program"], str) else list(srow["program"])
+        except Exception as exc:
+            rows.append({"id": pid, "valid": False, "error": f"bad_json:{exc}", "ops": -1, "ops_per_target": np.nan, "peak_live_regs": -1, "distinct_regs_used": -1, "n_shared_hubs": -1, "hits_reg_ceiling": False})
+            continue
 
-t0 = time.time()
-subprocess.check_call(["g++", "-O3", "-std=c++20", "/tmp/santa_baseline.cpp", "-o", "/tmp/santa_baseline"])
-print(f"Compiled /tmp/santa_baseline in {time.time()-t0:.2f}s")
+        if len(prog) > 4096:
+            rows.append({"id": pid, "valid": False, "error": "too_long", "ops": len(prog), "ops_per_target": np.nan, "peak_live_regs": -1, "distinct_regs_used": -1, "n_shared_hubs": -1, "hits_reg_ceiling": False})
+            continue
 
-t1 = time.time()
-res = subprocess.run(["/tmp/santa_baseline", str(DATA_DIR / "puzzles.csv"), "/kaggle/working/submission.csv"],
-                     capture_output=True, text=True, check=True)
-print(res.stdout.strip())
-print(f"End-to-end C++20 solve + 1,000/1,000 strict verification took {time.time()-t1:.2f}s!")""")
+        regs = [0] * nreg
+        owners = [-1] * nreg
+        need = set(targets)
+        for i, val in enumerate(starts):
+            if i >= nreg:
+                break
+            regs[i] = val
+            owners[i] = i
+            need.discard(val)
 
-code("""# Cell 4: Per-Family Cost Breakdown vs. Sample Baseline & Headroom Analysis
-sub_df = pd.read_csv("/kaggle/working/submission.csv")
+        used_regs = set(range(min(len(starts), nreg)))
+        uses_count = defaultdict(int)
+        last_use = {}
+        err = ""
+        n_starts = len(starts)
+        step_inputs = []
+
+        for s, ins in enumerate(prog):
+            if not isinstance(ins, (list, tuple)) or len(ins) != 4:
+                err = f"bad_ins_shape@{s}"; break
+            op, a, b, dst = ins[0], int(ins[1]), int(ins[2]), int(ins[3])
+            if not (0 <= a < nreg and 0 <= b < nreg and 0 <= dst < nreg):
+                err = f"bad_reg@{s}"; break
+            va, vb = regs[a], regs[b]
+            if op == "+":
+                val = va + vb
+            elif op == "-":
+                val = va - vb
+            elif op == "*":
+                val = va * vb
+            elif op == "/":
+                if vb == 0 or (va % vb) != 0:
+                    err = f"bad_div@{s}"; break
+                val = va // vb
+            else:
+                err = f"bad_op@{s}"; break
+            if val < -vlim or val > vlim:
+                err = f"overflow@{s}"; break
+
+            oa, ob = owners[a], owners[b]
+            step_inputs.append((oa, ob))
+            if oa >= 0:
+                uses_count[oa] += 1
+                last_use[oa] = s
+            if ob >= 0 and ob != oa:
+                uses_count[ob] += 1
+                last_use[ob] = s
+
+            regs[dst] = val
+            owners[dst] = n_starts + s
+            used_regs.add(a); used_regs.add(b); used_regs.add(dst)
+            need.discard(val)
+
+        if not err and need:
+            err = f"missing_targets({len(need)})"
+
+        if err:
+            rows.append({"id": pid, "valid": False, "error": err, "ops": len(prog), "ops_per_target": round(len(prog) / max(1, len(targets)), 3), "peak_live_regs": -1, "distinct_regs_used": len(used_regs), "n_shared_hubs": -1, "hits_reg_ceiling": False})
+            continue
+
+        # Exact SSA liveness along schedule
+        alive = {i for i in range(n_starts) if i in last_use}
+        peak_live = len(alive)
+        for s in range(len(prog)):
+            oa, ob = step_inputs[s]
+            nid = n_starts + s
+            alive.add(nid)
+            if len(alive) > peak_live:
+                peak_live = len(alive)
+            if oa >= 0 and last_use.get(oa, -1) == s:
+                alive.discard(oa)
+            if ob >= 0 and last_use.get(ob, -1) == s:
+                alive.discard(ob)
+            if nid not in last_use:
+                alive.discard(nid)
+
+        n_hubs = sum(1 for nid in range(n_starts, n_starts + len(prog)) if uses_count.get(nid, 0) >= 2)
+        valid_cnt += 1
+        total_ops += len(prog)
+        rows.append({
+            "id": pid,
+            "valid": True,
+            "error": "",
+            "ops": len(prog),
+            "ops_per_target": round(len(prog) / max(1, len(targets)), 3),
+            "peak_live_regs": peak_live,
+            "distinct_regs_used": len(used_regs),
+            "n_shared_hubs": n_hubs,
+            "hits_reg_ceiling": bool(peak_live >= nreg),
+        })
+
+    prof_df = pd.DataFrame(rows)
+    summary = {
+        "n_puzzles": int(len(prof_df)),
+        "valid_count": int(valid_cnt),
+        "total_ops": int(total_ops),
+        "mean_peak_live_regs": round(float(prof_df.loc[prof_df["valid"], "peak_live_regs"].mean()), 2) if valid_cnt else -1.0,
+        "max_peak_live_regs": int(prof_df.loc[prof_df["valid"], "peak_live_regs"].max()) if valid_cnt else -1,
+        "puzzles_at_ceiling": int(prof_df.loc[prof_df["valid"], "hits_reg_ceiling"].sum()) if valid_cnt else 0,
+        "mean_shared_hubs": round(float(prof_df.loc[prof_df["valid"], "n_shared_hubs"].mean()), 2) if valid_cnt else -1.0,
+    }
+    return prof_df, summary
+
+target_sub_path = Path(USER_SUBMISSION_PATH) if USER_SUBMISSION_PATH else Path("/kaggle/working/submission.csv")
+sub_to_check = pd.read_csv(target_sub_path)
+puzzles_df = pd.read_csv(DATA_DIR / "puzzles.csv")
 samp_df = pd.read_csv(DATA_DIR / "sample_submission.csv")
-scored_df["cpp_steps"] = [len(json.loads(p)) for p in sub_df["program"]]
-scored_df["sample_steps"] = [len(json.loads(p)) for p in samp_df["program"]]
-scored_df["reduction_x"] = scored_df["sample_steps"] / scored_df["cpp_steps"].clip(lower=1)
+sample_total = sum(len(json.loads(p)) for p in samp_df["program"])
 
-print(f"Sample Submission Total : {scored_df['sample_steps'].sum():,} instructions")
-print(f"C++20 Multi-Family Total: {scored_df['cpp_steps'].sum():,} instructions ({scored_df['sample_steps'].sum()/scored_df['cpp_steps'].sum():.2f}x reduction)")
-print("\\nPer-Family Breakdown (where to focus next-stage MCM / Factor-DAG / LNS solvers):")
-fam_tbl = scored_df.groupby("pred_family").agg(
+t_v = time.time()
+prof_df, prof_summary = verify_and_profile_submission(sub_to_check, puzzles_df)
+merged = prof_df.merge(scored_df[["id", "pred_family", "est_lower_bound", "max_target_bits"]], on="id", how="left")
+merged.to_csv("/kaggle/working/submission_liveness_profile.csv", index=False)
+
+print(f"=== Strict Spec Verifier & Liveness Profile ({target_sub_path.name}) in {time.time() - t_v:.2f}s ===")
+print(f"  Valid       : {prof_summary['valid_count']} / {prof_summary['n_puzzles']}")
+print(f"  Total ops   : {prof_summary['total_ops']:,} vs sample {sample_total:,} ({sample_total / max(1, prof_summary['total_ops']):.2f}x reduction)")
+print(f"  Peak live   : mean={prof_summary['mean_peak_live_regs']} | max={prof_summary['max_peak_live_regs']} | at_ceiling={prof_summary['puzzles_at_ceiling']}")
+print(f"  Shared hubs : mean={prof_summary['mean_shared_hubs']} (out_deg >= 2)")
+
+print("\\nPer-Family Headroom & Register Pressure:")
+display(merged[merged["valid"]].groupby("pred_family").agg(
     puzzles=("id", "count"),
-    sample_total=("sample_steps", "sum"),
-    cpp_total=("cpp_steps", "sum"),
-    mean_cpp=("cpp_steps", "mean"),
+    total_ops=("ops", "sum"),
+    mean_ops=("ops", "mean"),
     mean_est_lb=("est_lower_bound", "mean"),
-).round(1)
-fam_tbl["pct_of_total_cost"] = (100.0 * fam_tbl["cpp_total"] / fam_tbl["cpp_total"].sum()).round(1)
-display(fam_tbl.sort_values("cpp_total", ascending=False))
+    mean_peak_live=("peak_live_regs", "mean"),
+    mean_shared_hubs=("n_shared_hubs", "mean"),
+).round(2).sort_values("total_ops", ascending=False))
 
-fig, ax = plt.subplots(figsize=(10.5, 4.8))
-order_f = fam_tbl.sort_values("cpp_total", ascending=True).index.tolist()
-y = np.arange(len(order_f))
-ax.barh(y, fam_tbl.loc[order_f, "cpp_total"], color=[PAL[f] for f in order_f], alpha=0.88)
-ax.set_yticks(y); ax.set_yticklabels(order_f, fontsize=10.5)
-ax.set_xlabel("Total Instructions Across Family (C++20 Verified Baseline)")
-ax.set_title("Where the Remaining Steps Live by Predicted Puzzle Family", fontweight="bold")
-for idx, f in enumerate(order_f):
-    v = int(fam_tbl.loc[f, "cpp_total"])
-    pct = fam_tbl.loc[f, "pct_of_total_cost"]
-    ax.text(v + 1200, idx - 0.12, f"{v:,} ({pct}%)", fontsize=9.5, fontweight="bold")
-plt.tight_layout()
-plt.savefig("/kaggle/working/santa_2026_family_headroom.png", dpi=130)
-plt.show()
+print("\\nTop-15 Highest Register-Pressure Puzzles:")
+display(merged[merged["valid"]].sort_values(["peak_live_regs", "ops"], ascending=[False, False]).head(15)[
+    ["id", "pred_family", "max_target_bits", "ops", "ops_per_target", "peak_live_regs", "distinct_regs_used", "n_shared_hubs", "hits_reg_ceiling"]
+].reset_index(drop=True))
+print(f"Saved /kaggle/working/submission_liveness_profile.csv | Total runtime: {time.time() - t0_all:.1f}s")
+"""
+)
 
-scored_df.to_csv("/kaggle/working/scored_puzzles_diagnostics.csv", index=False)
-print(f"Saved /kaggle/working/submission.csv ({len(sub_df)} rows) + diagnostics! Total runtime: {time.time()-t0_all:.1f}s")
-""")
 
-nb = {
-    "cells": cells,
-    "metadata": {
-        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-        "language_info": {"name": "python", "version": "3.10.12"}
-    },
-    "nbformat": 4,
-    "nbformat_minor": 4
-}
+def main() -> int:
+    nb = {
+        "cells": cells,
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "language_info": {"name": "python", "version": "3.10.12"},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 4,
+    }
+    out = _args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {out} ({out.stat().st_size:,} bytes, {len(cells)} cells)")
+    return 0
 
-out = _args.out
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
-print("Wrote:", out, "size:", out.stat().st_size, "bytes")
+
+if __name__ == "__main__":
+    raise SystemExit(main())

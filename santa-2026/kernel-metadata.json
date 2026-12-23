@@ -1,0 +1,18 @@
+{
+  "id": "hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier",
+  "title": "Santa 2026 | 5 C++20 Solvers (0 Gain) & Verifier",
+  "code_file": "santa_2026_algebraic_anatomy_cpp_solver.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas"
+  ],
+  "competition_sources": [
+    "santa-2026"
+  ],
+  "kernel_sources": []
+}

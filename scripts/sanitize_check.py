@@ -32,6 +32,11 @@ FORBIDDEN_LITERALS = (
     "qwen3_rerank4b_" + "w4_headtail",
     "ple-vpfd-" + "harness",
     "gga_v4_realtime_" + "core",
+    "sup" + "edgx",
+    "fa-" + "server",
+    "ext_" + "lineages",
+    "U_" + "mid",
+    "santa_" + "v15",
 )
 
 
