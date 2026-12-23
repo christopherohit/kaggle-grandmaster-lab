@@ -17,7 +17,7 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 | **VehiDE Dataset v2.0** | `10.00 / 10` | Computer Vision · Insurance AI | `13,622` clean RGB JPEGs (`11,350` train / `2,272` val), `35,487` `pycocotools`-verified masks across `7` damage classes, `0` corrupt/RGBA thumbnails, `0` train↔val leakage. *IEEE KSE 2023 & JIT 2024*. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) · [Details](vehide-v2/README.md) · [CarInspectionDamage](https://github.com/christopherohit/CarInspectionDamage) |
 | **Name That LLM — Forensic Stylometry Suite (v2)** | `10.00 / 10` | LLM Forensics · NLP | `132` pure Unicode typography, punctuation & discourse features across `2,699` passages (`18` frontier LLMs), 5-fold `GroupKFold(prompt_id)`, **plus Open Pool v22 metadata audit CSVs** (`478,404` rows, `84` sources, zero raw text) and `kimi-k3` `gen_reasoning` strata (`3.8×` median `w` cliff). | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/name-that-llm-18-model-forensic-stylometry-suite) · [Code](name-that-llm/) |
 | **Santa 2026 — 1,000-Puzzle Algebraic Complexity Atlas (v2)** | `10.00 / 10` | Combinatorial Optimization | Exact 64-bit Miller-Rabin + Pollard-Rho prime factorizations, pairwise GCD/difference graphs, 5-fold CV labels across `1,000` scored + `200` practice puzzles, **plus Phase-0 `T1–T5` `H_rand` audit & 30-puzzle 5-engine `7,196 → 7,196` / `48`-reg wall CSVs**. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas) · [Code](santa-2026/) |
-| **Google QCC — Quantum Verifier Atlas & Salt Ledger** | `10.00 / 10` | Fault-Tolerant Quantum Compilation | `7,278` exact verifier-derived analytical rows across DQI (`R(ε⁺)·Q²·T`), InvSqrt (`Q·C` tolerance frontier), and `FeMoCo76o113e` DFTHC-SOS (`λ_eff·T·Q`). Zero circuit leakage. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/google-qcc-verifier-atlas-salt-ledger) · [Code](google-qcc/) |
+| **Google QCC — Verifier Atlas & Salt Ledger (v2)** | `10.00 / 10` | Fault-Tolerant Quantum Compilation | `7,294` analytical & audit rows across 6 CSVs: **plus 3.13M `invsqrt` false-positive verifier-trap & tightness audit**, `FeMoCo76o113e` DFTHC-SOS truncation cliffs (`C=44` `99.76%` trace FAIL, `B'=95` 7-bit quant cliff), and fixed DQI `k=0` floor (`R(0)=1.191260465`). Zero circuit leakage. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/google-qcc-verifier-atlas-salt-ledger) · [Code](google-qcc/) |
 | **PLE & GGA — Agent Harness Benchmark Atlas** | `10.00 / 10` | Agent Systems · Multimodal Engineering | Structured 29-task Physical-Engineering Last Exam catalog + `0.4p + 0.6·G·O'` cliff surface (`882` grid rows) + 20 fps / 200 ms Generalist Gaming Agent latency-action budgets. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/ple-gga-agent-harness-benchmark-atlas) · [Code](ple-gga/) |
 
 ---
@@ -29,7 +29,7 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 | **VehiDE v2 — Complete EDA, COCO Masks & YOLO11s-Seg Baseline** | Kaggle GPU T4 | `yolo11s-seg` (15 epochs, full `2,272` val): **Box mAP@50 = `0.4248`** (`mAP@50-95 = 0.2641`), **Mask mAP@50 = `0.3857`** (`mAP@50-95 = 0.2039`); `shattered_glass` = `0.7729 / 0.7117`. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/vehide-v2-complete-eda-coco-masks-yolo11-seg-b) |
 | **Name That LLM \| Open Pool Audit & Drop-In OOF Kit (v2)** | Kaggle CPU (`440.7s`) | Open Pool v22 risk audit + 5-fold `GroupKFold(prompt_id)` CPU Orthogonal Blend (`125` inline forensic features + TF-IDF) + drop-in `USER_OOF_PATH` **5-way textbook decoder benchmark**: Raw/Temp/Bayes BAcc **`0.3671`**, LogLoss `1.9460 → 1.8096` (`T = 0.585`), Saerens (2002) EM **`0.3507`** *(prior collapse `[0.0026, 0.0884]`)*, Hungarian Panel Assignment **`0.4745`** (`+0.1074`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/name-that-llm-open-pool-audit-drop-in-oof-kit) |
 | **Santa 2026 \| 5 C++20 Solvers (0 Gain) & Verifier (v2)** | Kaggle CPU (`37.2s`) | Phase-0 `T1–T5` `H_rand` audit + 30-puzzle 5-engine negative result (`7,196 → 7,196`, `27/30` at `48`-reg ceiling) + compiled `g++ -O3 -std=c++20` baseline (**`320,224` ops**, `4.65×` shorter) + drop-in `USER_SUBMISSION_PATH` strict spec verifier (`0.94s`, `1000/1000` valid, `Peak live: mean=33.61, max=42`, `Shared hubs: mean=32.11`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier) |
-| **Google QCC — Verifier Anatomy, Cost Mechanics & Salt Sensitivity EDA** | Kaggle CPU (Offline) | Exact analytical profiling of Clopper-Pearson upper-tail risk `R(ε⁺)` for DQI, `Q·C` precision cliffs for InvSqrt, and `FeMoCo76o113e` `λ_eff` sensitivity for DFTHC-SOS. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/qcc-verifier-anatomy-cost-salt-eda) |
+| **QCC Verifier Trap: 3.13M Audit & Cost Checker (v2)** | Kaggle CPU (Offline) | 3.13M `invsqrt` false-positive trap & 7 tightness audits (`0` valid 0-T edits) + DFTHC `C=44` / `B'=95` cliffs (`6/6` gate parity, `max \|d(λ_eff)\| = 2.390e-06`) + DQI Clopper–Pearson exact `R(0)=1.191260465` (`+0.459%` at `k=1`, parity `9.259e-17 / 2.220e-16`) + exported `910` deterministic stress vectors (`654` in-domain + `256` edge `[0x300000..0x3000ff]`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/qcc-verifier-trap-3-13m-audit-cost-checker) |
 | **PLE & GGA — Agent Harness Systems EDA & Latency Budget Benchmark** | Kaggle CPU (Offline) | Quantifies the `G = 0` hard-gate ceiling (`0.40` max score) across all 29 PLE dev tasks and characterizes 20 fps / 200 ms action-delay sensitivity for Generalist Gaming Agents. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/ple-gga-agent-harness-eda-benchmark) |
 
 ---
@@ -45,7 +45,8 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 ![Santa 2026 Phase-0 H_rand Audit and 48-Register Wall](assets/santa_2026_phase0_and_regwall.png)
 ![Santa 2026 Algebraic Anatomy](assets/santa_2026_algebraic_anatomy.png)
 
-### 3. Google QCC — DQI Clopper-Pearson Sensitivity & DFTHC-SOS λ_eff Surface
+### 3. Google QCC — 3.13M InvSqrt Verifier Traps, DFTHC Cliffs & Verifier Surfaces
+![Google QCC InvSqrt 3.13M Audit and DFTHC Truncation Cliffs](assets/qcc_invsqrt_and_dfthc_audit.png)
 ![Google QCC DQI Clopper-Pearson Sensitivity](assets/diag_dqi_clopper_pearson_sensitivity.png)
 ![Google QCC DFTHC-SOS Lambda Surface](assets/diag_dfthc_lambda_eff_surface.png)
 
@@ -72,9 +73,10 @@ python3 santa-2026/build_phase0_benchmark_audit.py --phase0-json <phase0.json> -
 make build-santa-nb
 g++ -O3 -std=c++20 santa-2026/santa_baseline.cpp -o santa_baseline
 
-# 3. Google QCC — verifier-cost surfaces & companion notebook
+# 3. Google QCC — verifier-cost surfaces, v2 3.13M/DFTHC audit & forkable checker notebook
 python3 google-qcc/build_qcc_atlas.py
-python3 google-qcc/build_qcc_notebook4.py
+make build-qcc-audit
+make build-qcc-nb
 
 # 4. PLE & GGA — harness metadata catalogue, latency grid & companion notebook
 python3 ple-gga/build_ple_gga_atlas.py

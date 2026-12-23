@@ -242,14 +242,17 @@ def build_dqi_clopper_pearson_sensitivity() -> tuple[list[dict], list[str]]:
     ]
     rows = []
     ref_score_clean = REF_DQI
+    eps_zero = clopper_pearson_upper_bound(0, n, log2_delta=log2_delta)
+    r_zero = repetition_overhead(eps_zero)
     for k in range(0, 2501):
         eps = clopper_pearson_upper_bound(k, n, log2_delta=log2_delta)
         if eps >= 1 / 16:
             break
         try:
-            r_fac = repetition_overhead(eps) if k > 0 else 1.0
+            r_fac = repetition_overhead(eps)
         except ValueError:
             break
+        mult_vs_clean = r_fac / r_zero
         rows.append(
             {
                 "num_shots": n,
@@ -259,8 +262,8 @@ def build_dqi_clopper_pearson_sensitivity() -> tuple[list[dict], list[str]]:
                 "eps_plus_clopper_pearson": eps,
                 "repetition_factor_R": r_fac,
                 "passes_eps_gate": 1,
-                "score_multiplier_vs_clean": r_fac,
-                "illustrative_cost_at_ref_Q2T": ref_score_clean * r_fac,
+                "score_multiplier_vs_clean": mult_vs_clean,
+                "illustrative_cost_at_ref_Q2T": ref_score_clean * mult_vs_clean,
                 "m_codeword_positions": spec.m,
                 "n_syndromes": spec.n,
                 "gf2_degree": spec.degree,
@@ -276,6 +279,7 @@ def build_dqi_clopper_pearson_sensitivity() -> tuple[list[dict], list[str]]:
                 r_fac = repetition_overhead(eps)
             except ValueError:
                 pass
+        mult_vs_clean = (r_fac / r_zero) if math.isfinite(r_fac) else float("nan")
         rows.append(
             {
                 "num_shots": n,
@@ -285,7 +289,7 @@ def build_dqi_clopper_pearson_sensitivity() -> tuple[list[dict], list[str]]:
                 "eps_plus_clopper_pearson": eps,
                 "repetition_factor_R": r_fac,
                 "passes_eps_gate": int(eps < 1 / 16),
-                "score_multiplier_vs_clean": r_fac,
+                "score_multiplier_vs_clean": mult_vs_clean,
                 "illustrative_cost_at_ref_Q2T": float("nan"),
                 "m_codeword_positions": spec.m,
                 "n_syndromes": spec.n,

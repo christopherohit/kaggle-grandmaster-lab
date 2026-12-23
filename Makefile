@@ -1,4 +1,4 @@
-.PHONY: audit build-ntl-audit build-ntl-nb push-ntl-dataset push-ntl-notebook build-santa-audit build-santa-nb push-santa-dataset push-santa-notebook
+.PHONY: audit build-ntl-audit build-ntl-nb push-ntl-dataset push-ntl-notebook build-santa-audit build-santa-nb push-santa-dataset push-santa-notebook build-qcc-audit build-qcc-nb push-qcc-dataset push-qcc-notebook
 
 PYTHON ?= python3
 NTL_POOL ?= data/ntl_open_pool.parquet
@@ -8,6 +8,10 @@ SANTA_P0 ?= data/phase0_gate_results.json
 SANTA_BENCH ?= data/improved_30.json
 SANTA_BUILD ?= build/santa_dataset_v2
 SANTA_NB_BUILD ?= build/santa_notebook_v2
+QCC_INVSQRT_JSON ?= data/invsqrt_audit_summary.json
+QCC_DFTHC_RECEIPTS ?= data/submission_C45_receipt.json data/submission_C44_receipt.json data/submission_C43_receipt.json data/submission_C42_receipt.json data/submission_C40_receipt.json data/submission_B95_C45_receipt.json
+QCC_BUILD ?= build/qcc_dataset_v2
+QCC_NB_BUILD ?= build/qcc_notebook_v2
 
 audit:
 	$(PYTHON) scripts/sanitize_check.py
@@ -55,3 +59,25 @@ push-santa-dataset: audit
 
 push-santa-notebook: audit build-santa-nb
 	kaggle kernels push -p $(SANTA_NB_BUILD)
+
+build-qcc-audit:
+	$(PYTHON) google-qcc/build_qcc_v2_audit.py \
+		--invsqrt-json $(QCC_INVSQRT_JSON) \
+		--dfthc-receipts $(QCC_DFTHC_RECEIPTS) \
+		--out-dir google-qcc \
+		--fig-out assets/qcc_invsqrt_and_dfthc_audit.png
+
+build-qcc-nb:
+	$(PYTHON) google-qcc/build_qcc_notebook4.py \
+		--out $(QCC_NB_BUILD)/qcc_verifier_anatomy_eda.ipynb
+	cp google-qcc/kernel-metadata.json $(QCC_NB_BUILD)/kernel-metadata.json
+
+push-qcc-dataset: audit
+	@test -d $(QCC_BUILD) || (echo "Stage all 6 CSVs + figures + atlas_summary.json + README.md in $(QCC_BUILD) first"; exit 1)
+	$(PYTHON) google-qcc/build_dataset_metadata.py --dataset-dir $(QCC_BUILD)
+	kaggle datasets version -p $(QCC_BUILD) \
+		-m "v2: add 3.13M InvSqrt verifier-trap audit, DFTHC truncation cliffs & DQI k=0 R fix" \
+		--dir-mode zip
+
+push-qcc-notebook: audit build-qcc-nb
+	kaggle kernels push -p $(QCC_NB_BUILD)

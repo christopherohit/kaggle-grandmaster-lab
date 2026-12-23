@@ -1,6 +1,7 @@
 {
   "dataset_slug": "hendrichscullen/google-qcc-verifier-atlas-salt-ledger",
-  "built_utc": "2026-12-15T17:45:18.241656+00:00",
+  "version": 2,
+  "built_utc": "2026-12-23T10:04:01.523605+00:00",
   "system": "FeMoCo76o113e",
   "orbitals": 76,
   "electrons": 113,
@@ -8,7 +9,9 @@
     "task_reference_baselines": 4,
     "invsqrt_precision_frontier": 224,
     "dqi_clopper_pearson_sensitivity": 2550,
-    "dfthc_lambda_eff_surface": 4500
+    "dfthc_lambda_eff_surface": 4500,
+    "qcc_invsqrt_3m_audit": 10,
+    "qcc_dfthc_truncation_cliff": 6
   },
   "reference_costs": {
     "dfthcsos": 3355599588.3155365,
@@ -19,13 +22,14 @@
   "artifact_sha256": {
     "task_reference_baselines.csv": "739083c46c84d662743bc17df015ae4282b779a9c4acba36cace83ca9d44e9ab",
     "invsqrt_precision_frontier.csv": "270de828c507562fa206283914b8b1508c3678fbee6529e592c93861a6357c43",
-    "dqi_clopper_pearson_sensitivity.csv": "7d96e7f95b08d98e329882782170a23cbcb839bf01e4591b8761530db9e31a86",
+    "dqi_clopper_pearson_sensitivity.csv": "1aec681b2de6cc387c2f77357997cc900897fe2a853c2da27610d9458550ed82",
     "dfthc_lambda_eff_surface.csv": "7150197293c6fc267efb78e0966867fa092d436804ed089d59db89373492f07e",
+    "qcc_invsqrt_3m_audit.csv": "271b5814f6c4d642d562432667314e08d03cb92cfa8b366c3d99372dc740bc7c",
+    "qcc_dfthc_truncation_cliff.csv": "1feac04a92b00f446f99d19d56a19186152a8eb0c53bccfb95c64e2a56f8190a",
     "qcc_atlas_cover.png": "27d3bbd12bf8518cdc9fc6aa4bf35c4eef85b9f30417780b946f9d9397625911",
     "figures/diag_invsqrt_tolerance_frontier.png": "c2f18332bcc48c61e0cc3b8aabb438da8d35d1cefb7a6ecd445292055dfa9b0f",
     "figures/diag_dqi_clopper_pearson_sensitivity.png": "e49486c478cc09ff28ad90b8496137910765d0a78fcd672549d3fa01f27ab086",
     "figures/diag_dfthc_lambda_eff_surface.png": "750f9892fb8862b0b57a71f913339df591369eb01ebb55328cd5f3cbaa7d2659"
   },
-  "build_seconds": 4.34,
-  "leakage_posture": "schemas_and_verifier_math_only"
+  "leakage_posture": "schemas_verifier_math_and_derived_scalar_audits_only"
 }

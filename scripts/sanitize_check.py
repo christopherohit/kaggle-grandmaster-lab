@@ -37,6 +37,12 @@ FORBIDDEN_LITERALS = (
     "ext_" + "lineages",
     "U_" + "mid",
     "santa_" + "v15",
+    "dqi_" + "inplace",
+    "chem_" + "a2",
+    "frontier_" + "336389",
+    "eea0" + "b104",
+    "Q=88" + "4",
+    "Q=88" + "8",
 )
 
 

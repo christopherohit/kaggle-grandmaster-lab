@@ -1,0 +1,7 @@
+probe_id,source_family,R,B,C,brot,passes_official_gates,error_1,error_2,Lambda,E_gap_ha,lambda_eff,T_total,Q_total,trace_kept_mean,dominant_failure
+sample_C45_pass,sample_truncated,65,60,45,12,1,0.003203,0.018643,288.692148,3.965842,47.687387,11608.0,694,0.999979,none
+compact_R9_B127_C44_fail,compact_rank9_c_trunc,9,127,44,7,0,0.019978,0.02078,290.069253,4.241951,49.425952,12781.0,405,0.997596,error_2>=0.02
+compact_R9_B127_C43_fail,compact_rank9_c_trunc,9,127,43,7,0,0.020312,0.022541,291.369118,4.244249,49.550708,12702.0,405,0.994904,error_1>=0.02 & error_2>=0.02
+compact_R9_B127_C42_fail,compact_rank9_c_trunc,9,127,42,7,0,0.020419,0.024252,293.463345,4.248314,49.753399,12623.0,405,0.991959,error_1>=0.02 & error_2>=0.02
+compact_R9_B127_C40_fail,compact_rank9_c_trunc,9,127,40,7,0,0.020569,0.028651,294.869635,4.253101,49.901219,12464.0,405,0.985411,error_1>=0.02 & error_2>=0.02
+compact_R9_B95_C45_fail,compact_rank9_b_trunc,9,95,45,7,0,1.475933,0.319955,341.627117,6.504174,66.345309,10466.49,405,,b_rank_and_7bit_quant_blowup
