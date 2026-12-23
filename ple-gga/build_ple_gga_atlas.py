@@ -487,14 +487,14 @@ def build_gga_latency_budget() -> tuple[list[dict], list[str]]:
                 "actor_slot_s": GGA_ACT_SECONDS,
                 "additional_delay_s": 0.0,
                 "effective_period_s": GGA_DECISION_MS / 1000.0,
-                "effective_decision_hz": GGA_FPS,
+                "effective_decision_hz": 1000.0 / GGA_DECISION_MS,
                 "delay_sensitivity_progress_mult": OFFLINE_SCORE_AT_0S,
                 "control_mode": "grid_tick_reference",
                 "actor_vlm_duty_cycle": float(gi % 2),
                 "turn_settle_duty_cycle": 0.0,
                 "controller_5hz_duty_cycle": 0.0,
                 "commit_skip_fraction": 0.0,
-                "notes": f"Grid point {gi} at elapsed {t_s:.2f}s; game does not wait for model",
+                "notes": f"Grid point {gi} at elapsed {t_s:.2f}s (20fps canvas, 5.0Hz Agent.step grid); game does not wait",
             }
         )
     return rows, fields

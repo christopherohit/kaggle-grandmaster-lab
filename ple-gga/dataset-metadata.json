@@ -1,7 +1,7 @@
 {
   "title": "PLE & GGA Agent Harness Benchmark Atlas",
   "id": "hendrichscullen/ple-gga-agent-harness-benchmark-atlas",
-  "subtitle": "29-task PLE engineering catalogue, paper-score cliff & GGA latency tables",
+  "subtitle": "29 PLE task traps, 8-model API matrix, artifact limits & fixed 5Hz GGA grid",
   "licenses": [
     {
       "name": "Apache-2.0"
@@ -15,73 +15,335 @@
   ],
   "collaborators": [],
   "isPrivate": false,
-  "description": "# PLE & GGA Agent Harness Benchmark Atlas\n\nLeak-free educational tables for [Physical Engineering's Last Exam (PLE)](https://www.kaggle.com/competitions/physical-engineerings-last-exam) and [Generalist Gaming Agent (GGA)](https://www.kaggle.com/competitions/generalist-gaming-agent). **No** Hugging Face task blobs, **no** committed `artifacts/`, **no** hidden GGA game IDs, **no** private dev scores.\n\n## Files\n\n- **ple_29_dev_task_catalogue.csv** — All **29** public PLE dev task IDs with discipline, grader type, deliverable family, MCP flag, and harness risk labels (pinned kit `8320f040`).\n- **ple_paper_score_surface.csv** — Grid for **s = 0.4·p + 0.6·G·O′** showing the **G=0** cliff across p,O′ ∈ [0,1].\n- **gga_latency_action_budget.csv** — **20 fps / 200 ms** decision grid, effective Hz, delay sensitivity, turn-settle vs live duty cycles.\n- **ple_gga_cover.png** + **figures/** diagnostics (matplotlib only).\n\n## Hero load\n\n```python\nimport pandas as pd\nfrom pathlib import Path\nATLAS = Path(\"/kaggle/input/ple-gga-agent-harness-benchmark-atlas\")\ncatalogue = pd.read_csv(ATLAS / \"ple_29_dev_task_catalogue.csv\")\npaper = pd.read_csv(ATLAS / \"ple_paper_score_surface.csv\")\nlatency = pd.read_csv(ATLAS / \"gga_latency_action_budget.csv\")\n```\n\nPair with **Public Notebook #5** (`ple_gga_harness_eda.ipynb`) — CPU, Internet OFF.\n\n## Regenerate\n\n```bash\npython build_ple_gga_atlas.py\npython build_notebook5.py\n```\n\n**Author:** Nhan Huynh (`hendrichscullen`). Educational; not an official Google/Kaggle endorsement.",
+  "description": "# PLE & GGA — Agent Harness Benchmark Atlas (v2)\n\nLeak-free public metadata, official harness limits, HTTP `400` API footguns, and real-time latency tables for [Physical Engineering's Last Exam (PLE)](https://www.kaggle.com/competitions/physical-engineerings-last-exam) and [Generalist Gaming Agent (GGA)](https://www.kaggle.com/competitions/generalist-gaming-agent).\n\nCompanion Kaggle Dataset: [**hendrichscullen/ple-gga-agent-harness-benchmark-atlas**](https://www.kaggle.com/datasets/hendrichscullen/ple-gga-agent-harness-benchmark-atlas) (`Usability 10.00 / 10`).  \nCompanion Kaggle Notebook: [**hendrichscullen/ple-gga-harness-traps-gate-budget-checker**](https://www.kaggle.com/code/hendrichscullen/ple-gga-harness-traps-gate-budget-checker) (upgraded in v2 to a forkable CPU-only Gate, Artifact-Preflight & Latency Checker; auto-renamed from v1 `ple-gga-agent-harness-eda-benchmark`).\n\n---\n\n## Version 2 Changelog\n\n1. **Enriched `ple_29_dev_task_catalogue.csv` (`29` rows, `10 → 16` cols)** — Verified 29/29 parity against official `google-research/ple` `eval/dev_set.yaml` (commit `8320f040`, `tasks_revision: b3857a3fea39`), adding `official_title`, `deliverable_count`, `primary_deliverable_path`, `uses_double_filesystem_prefix` (`4` tasks accepting `/filesystem/filesystem/...`), `exports_apps_data_mcp` (**`12` rubric tasks** exporting `/app/tools/.apps_data/`), and `task_sha256_prefix`.\n2. **Added `ple_8_sponsored_models_matrix.csv` (`8` rows, `8` cols)** — Verbatim matrix of all 8 Google-sponsored `google-cloud/<id>` models from `docs/models.md`: supported APIs, default reasoning levels (`max`/`high`), prompt caching rules (`ephemeral` breakpoints for Claude), hosted-tool blocks (`HTTP 400`), and `HTTP 400` footguns (e.g., `gemini-4-argon` rejects `thinkingBudget`; `claude-opus-5-5` rejects `temperature`, `top_p`, `top_k`, `tool_choice=\"required\"`).\n3. **Added `ple_artifact_gate_limits.csv` (`14` rows, `8` cols)** — Exact submission artifact caps and failure tiers from `docs/artifacts.md` & `docs/models.md` (`95 MiB`/file, `256 MiB / 2,000 files` per task, `512 MiB / 10,000 files` total, `1 GiB` repo incl. `.git`, `64`-folder depth, `1,024 B` path, `255 B` filename, `30 min` egress idle timeout).\n4. **Fixed `gga_latency_action_budget.csv` `grid_tick_reference` Hz bug** — Rows 37–41 (`decision_grid_ms = 200`, `effective_period_s = 0.2`) previously reported `effective_decision_hz = 20` (conflating `20 fps` canvas rate with the `200 ms` `Agent.step` callback grid). Fixed to **`5.0 Hz`**.\n\n---\n\n## Tables (`974` Rows Across 5 CSVs)\n\n- `ple_29_dev_task_catalogue.csv` (`29` rows, `16` cols) — complete public PLE dev task metadata & deliverable traps.\n- `ple_paper_score_surface.csv` (`882` rows, `9` cols) — exact grid for `s = 0.4·p + 0.6·G·O′` showing the `G = 0` hard-gate ceiling (`0.40`).\n- `gga_latency_action_budget.csv` (`41` rows, `15` cols) — `20 fps` canvas / **`5.0 Hz` (`200 ms`)** decision grid, delay sensitivity anchored to public `off_line` (`0.825 @ 0s → 0.118 @ 1.25s`), and control-mode duty cycles.\n- `ple_8_sponsored_models_matrix.csv` (`8` rows, `8` cols) — official `google-cloud/<id>` API compatibility & `HTTP 400` footguns.\n- `ple_artifact_gate_limits.csv` (`14` rows, `8` cols) — official `artifacts/` size, count, path, and timeout enforcement gates.\n- Matplotlib diagnostics (`ple_gga_cover.png`, `figures/diag_*.png`) + provenance (`atlas_summary.json`).\n\n## Quick Load\n\n```python\nfrom pathlib import Path\nimport pandas as pd\n\nATLAS = Path(\"/kaggle/input/ple-gga-agent-harness-benchmark-atlas\")\ncatalogue = pd.read_csv(ATLAS / \"ple_29_dev_task_catalogue.csv\")\nmodels = pd.read_csv(ATLAS / \"ple_8_sponsored_models_matrix.csv\")\nlimits = pd.read_csv(ATLAS / \"ple_artifact_gate_limits.csv\")\nlatency = pd.read_csv(ATLAS / \"gga_latency_action_budget.csv\")\n```\n\n## Leakage & Fair-Play Posture\n\n| Included | Strictly Excluded |\n| --- | --- |\n| Public `google-research/ple` Apache-2.0 metadata & docs (`8320f040`) | Private harness code or task workspaces |\n| Synthetic `paper_score` & `200 ms` latency sensitivity grids | Private dev-set scores or committed `artifacts/` |\n| Public `off_line` ablation endpoints & SHA-256 provenance | Hidden GGA game IDs, traces, or agent weights |\n\n**Author:** Nhan Huynh (`hendrichscullen`). Educational; not an official Google/Kaggle endorsement.\n",
   "resources": [
     {
       "path": "ple_29_dev_task_catalogue.csv",
-      "description": "Complete public PLE dev-set metadata catalogue (29 rows). Sourced from official competition documentation; no task workspace files.",
+      "description": "Complete public PLE dev-set metadata catalogue (29 rows, 16 cols) verified against official eval/dev_set.yaml (commit 8320f040): deliverable paths, double-prefix flags, and /app/tools/.apps_data/ MCP export flags.",
       "schema": {
         "fields": [
-          {"name": "task_id", "type": "string", "description": "Official PLE dev task slug (kebab-case), stable across kit releases at pinned commit."},
-          {"name": "discipline", "type": "string", "description": "Engineering discipline bucket: civil, electrical, mechanical, or structural."},
-          {"name": "grading_type", "type": "string", "description": "Grader class: checks (deterministic tests), rubric (LLM judge), or checks-judge (both)."},
-          {"name": "requires_final_message", "type": "integer", "description": "1 if graders read artifacts/final_message.md; 0 if deliverable files alone suffice."},
-          {"name": "has_mcp_candidate", "type": "integer", "description": "1 when protocol may expose in-container MCP tools (e.g. estimate/RFI tasks); else 0."},
-          {"name": "deliverable_family", "type": "string", "description": "Pedagogical deliverable archetype (IFC BIM, MEP routing script, memo, zip bundle, etc.)."},
-          {"name": "paper_score_gate_applicable", "type": "integer", "description": "1 for tasks where deterministic paper-score hard gate G is relevant; 0 for pure rubric memos."},
-          {"name": "primary_failure_risk", "type": "string", "description": "Field-lab-style primary trace-review risk label for harness design (not measured scores)."},
-          {"name": "time_limit_min", "type": "integer", "description": "Per-task agent wall clock budget in minutes (360 = 6 h per official dev_set.yaml)."},
-          {"name": "ple_kit_commit", "type": "string", "description": "40-char git SHA of google-research/ple kit used for metadata snapshot."}
+          {
+            "name": "task_id",
+            "type": "string",
+            "description": "Official PLE dev task slug (kebab-case), stable at pinned commit."
+          },
+          {
+            "name": "discipline",
+            "type": "string",
+            "description": "Engineering discipline bucket: civil, electrical, mechanical, or structural."
+          },
+          {
+            "name": "grading_type",
+            "type": "string",
+            "description": "Grader class: checks (deterministic tests), rubric (LLM judge), or checks-judge (both)."
+          },
+          {
+            "name": "requires_final_message",
+            "type": "integer",
+            "description": "1 if graders read artifacts/final_message.md; 0 if deliverable files alone suffice."
+          },
+          {
+            "name": "has_mcp_candidate",
+            "type": "integer",
+            "description": "Legacy v1 MCP candidate flag; see exports_apps_data_mcp for exact dev_set.yaml coverage."
+          },
+          {
+            "name": "deliverable_family",
+            "type": "string",
+            "description": "Pedagogical deliverable archetype (IFC BIM, MEP routing script, memo, zip bundle, etc.)."
+          },
+          {
+            "name": "paper_score_gate_applicable",
+            "type": "integer",
+            "description": "1 for tasks where deterministic paper-score hard gate G applies; 0 for pure rubric."
+          },
+          {
+            "name": "primary_failure_risk",
+            "type": "string",
+            "description": "Primary trace-review risk label for harness design (not measured scores)."
+          },
+          {
+            "name": "time_limit_min",
+            "type": "integer",
+            "description": "Per-task agent wall clock budget in minutes (360 = 6 h per official dev_set.yaml)."
+          },
+          {
+            "name": "ple_kit_commit",
+            "type": "string",
+            "description": "40-char git SHA of google-research/ple kit used for metadata snapshot."
+          },
+          {
+            "name": "official_title",
+            "type": "string",
+            "description": "Verbatim task title from official eval/dev_set.yaml."
+          },
+          {
+            "name": "deliverable_count",
+            "type": "integer",
+            "description": "Number of container deliverable paths listed for this task in eval/dev_set.yaml."
+          },
+          {
+            "name": "primary_deliverable_path",
+            "type": "string",
+            "description": "First deliverable path listed in eval/dev_set.yaml."
+          },
+          {
+            "name": "uses_double_filesystem_prefix",
+            "type": "integer",
+            "description": "1 if task accepts fallback /filesystem/filesystem/.../output/submission.zip; else 0."
+          },
+          {
+            "name": "exports_apps_data_mcp",
+            "type": "integer",
+            "description": "1 if task deliverables export /app/tools/.apps_data/ MCP state; else 0."
+          },
+          {
+            "name": "task_sha256_prefix",
+            "type": "string",
+            "description": "First 12 hex characters of the task folder SHA-256 digest in eval/dev_set.yaml."
+          }
         ]
       }
     },
     {
       "path": "ple_paper_score_surface.csv",
-      "description": "Dense grid for official paper-score formula on deterministic checks tasks; illustrates G=0 score ceiling.",
+      "description": "Dense grid (882 rows) for official paper-score formula s = 0.4*p + 0.6*G*O_prime showing the G=0 hard-gate ceiling at 0.40.",
       "schema": {
         "fields": [
-          {"name": "p_process_fraction", "type": "float", "description": "Soft constraint satisfaction fraction p in [0,1]."},
-          {"name": "O_prime_objective_normalized", "type": "float", "description": "Normalized objective O′ vs certified bound and naive baseline in [0,1]."},
-          {"name": "G_hard_gate", "type": "integer", "description": "Hard feasibility gate G: 1 pass, 0 fail (one critical miss forces 0)."},
-          {"name": "paper_score_s", "type": "float", "description": "Composite score s = 0.4*p + 0.6*G*O′."},
-          {"name": "process_term", "type": "float", "description": "Decomposed term 0.4*p."},
-          {"name": "objective_term", "type": "float", "description": "Decomposed term 0.6*G*O′ (zero when G=0)."},
-          {"name": "G0_score_ceiling_at_p", "type": "float", "description": "Maximum s at given p when G=0 (equals 0.4*p)."},
-          {"name": "cliff_lift_if_G1", "type": "float", "description": "s(G=1) - s(G=0) at same p,O′ — visualizes objective lift when gate passes."},
-          {"name": "formula", "type": "string", "description": "Literal formula string from public tests/paper_score.py documentation."}
+          {
+            "name": "p_process_fraction",
+            "type": "number",
+            "description": "Soft constraint satisfaction fraction p in [0,1]."
+          },
+          {
+            "name": "O_prime_objective_normalized",
+            "type": "number",
+            "description": "Normalized objective O' vs certified bound and naive baseline in [0,1]."
+          },
+          {
+            "name": "G_hard_gate",
+            "type": "integer",
+            "description": "Hard feasibility gate G: 1 pass, 0 fail (one critical miss forces 0)."
+          },
+          {
+            "name": "paper_score_s",
+            "type": "number",
+            "description": "Composite score s = 0.4*p + 0.6*G*O'."
+          },
+          {
+            "name": "process_term",
+            "type": "number",
+            "description": "Decomposed term 0.4*p."
+          },
+          {
+            "name": "objective_term",
+            "type": "number",
+            "description": "Decomposed term 0.6*G*O' (zero when G=0)."
+          },
+          {
+            "name": "G0_score_ceiling_at_p",
+            "type": "number",
+            "description": "Maximum s at given p when G=0 (equals 0.4*p)."
+          },
+          {
+            "name": "cliff_lift_if_G1",
+            "type": "number",
+            "description": "s(G=1) - s(G=0) at same p,O' visualizing objective lift when gate passes."
+          },
+          {
+            "name": "formula",
+            "type": "string",
+            "description": "Literal formula string from public tests/paper_score.py documentation."
+          }
         ]
       }
     },
     {
       "path": "gga_latency_action_budget.csv",
-      "description": "Real-time GGA harness latency pedagogy: 20fps canvas, 200ms agent callback grid, mode duty cycles.",
+      "description": "Real-time GGA harness latency budget (41 rows): 20 fps canvas, 200 ms (5.0 Hz) decision grid (grid_tick_reference bug fixed from 20 to 5.0 Hz in v2), and mode duty cycles.",
       "schema": {
         "fields": [
-          {"name": "row_id", "type": "integer", "description": "Stable row identifier within the budget table."},
-          {"name": "harness_fps", "type": "integer", "description": "Browser game frame rate (20 fps in public kit)."},
-          {"name": "decision_grid_ms", "type": "integer", "description": "Milliseconds between Agent.step calls (200 ms)."},
-          {"name": "grid_index_per_second", "type": "integer", "description": "Decision opportunities per second (= fps at nominal cadence)."},
-          {"name": "actor_slot_s", "type": "float", "description": "Reference actor pacing slot ACT_SECONDS (~0.25 s in public Qwen stacks)."},
-          {"name": "additional_delay_s", "type": "float", "description": "Synthetic inference/network delay added to the actor path for sensitivity sweeps."},
-          {"name": "effective_period_s", "type": "float", "description": "max(decision_grid, actor_slot, additional_delay) — bottleneck period per decision."},
-          {"name": "effective_decision_hz", "type": "float", "description": "Reciprocal of effective_period_s — achievable decision rate under bottleneck."},
-          {"name": "delay_sensitivity_progress_mult", "type": "float", "description": "Pedagogical capped-progress multiplier vs delay; anchors public off_line ablation endpoints."},
-          {"name": "control_mode", "type": "string", "description": "Harness control policy label: live_actor, turn_settle, controller_5hz, coach_plan_spike, or grid_tick_reference."},
-          {"name": "actor_vlm_duty_cycle", "type": "float", "description": "Fraction of grid points using vision-language actor calls in this mode (0–1 pedagogy)."},
-          {"name": "turn_settle_duty_cycle", "type": "float", "description": "Fraction of grid points waiting for turn/board settle (Turn Mode v2)."},
-          {"name": "controller_5hz_duty_cycle", "type": "float", "description": "Fraction under closed-loop Python controller tick (0.2 s / 5 Hz)."},
-          {"name": "commit_skip_fraction", "type": "float", "description": "Estimated fraction of steps in sequence commit skip window (up to COMMIT_MAX_S)."},
-          {"name": "notes", "type": "string", "description": "Free-text provenance; cites public architecture constants only."}
+          {
+            "name": "row_id",
+            "type": "integer",
+            "description": "Stable row identifier within the budget table."
+          },
+          {
+            "name": "harness_fps",
+            "type": "integer",
+            "description": "Browser game frame rate (20 fps in public kit)."
+          },
+          {
+            "name": "decision_grid_ms",
+            "type": "integer",
+            "description": "Milliseconds between Agent.step calls (200 ms = 5.0 Hz grid)."
+          },
+          {
+            "name": "grid_index_per_second",
+            "type": "integer",
+            "description": "Canvas frame ticks per second (20 fps nominal rendering cadence)."
+          },
+          {
+            "name": "actor_slot_s",
+            "type": "number",
+            "description": "Reference actor pacing slot ACT_SECONDS (~0.25 s in public stacks)."
+          },
+          {
+            "name": "additional_delay_s",
+            "type": "number",
+            "description": "Synthetic inference/network delay added to actor path for sensitivity sweeps."
+          },
+          {
+            "name": "effective_period_s",
+            "type": "number",
+            "description": "max(decision_grid, actor_slot, additional_delay) bottleneck period per decision."
+          },
+          {
+            "name": "effective_decision_hz",
+            "type": "number",
+            "description": "Reciprocal of effective_period_s (5.0 Hz at 200 ms grid_tick_reference; fixed in v2)."
+          },
+          {
+            "name": "delay_sensitivity_progress_mult",
+            "type": "number",
+            "description": "Pedagogical capped-progress multiplier vs delay anchored to public off_line endpoints."
+          },
+          {
+            "name": "control_mode",
+            "type": "string",
+            "description": "Harness control policy label: live_actor, turn_settle, controller_5hz, coach_plan_spike, or grid_tick_reference."
+          },
+          {
+            "name": "actor_vlm_duty_cycle",
+            "type": "number",
+            "description": "Fraction of grid points using vision-language actor calls in this mode (0-1 pedagogy)."
+          },
+          {
+            "name": "turn_settle_duty_cycle",
+            "type": "number",
+            "description": "Fraction of grid points waiting for turn/board settle."
+          },
+          {
+            "name": "controller_5hz_duty_cycle",
+            "type": "number",
+            "description": "Fraction under closed-loop Python controller tick (0.2 s / 5.0 Hz)."
+          },
+          {
+            "name": "commit_skip_fraction",
+            "type": "number",
+            "description": "Estimated fraction of steps in sequence commit skip window."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Free-text provenance citing public architecture constants only."
+          }
+        ]
+      }
+    },
+    {
+      "path": "ple_8_sponsored_models_matrix.csv",
+      "description": "Compatibility matrix for all 8 Google-sponsored google-cloud/<id> PLE models from official docs/models.md: APIs, default reasoning, caching rules, and HTTP 400 footguns.",
+      "schema": {
+        "fields": [
+          {
+            "name": "model_api",
+            "type": "string",
+            "description": "Exact submission.yaml model_api identifier (google-cloud/<id>)."
+          },
+          {
+            "name": "display_name",
+            "type": "string",
+            "description": "Human-readable model name from official docs/models.md."
+          },
+          {
+            "name": "supported_apis",
+            "type": "string",
+            "description": "API protocols supported by the model gateway for this model."
+          },
+          {
+            "name": "default_reasoning_level",
+            "type": "string",
+            "description": "Default reasoning/thinking setting when omitted from requests."
+          },
+          {
+            "name": "prompt_caching_mode",
+            "type": "string",
+            "description": "Whether prefix caching is automatic or requires explicit ephemeral breakpoints."
+          },
+          {
+            "name": "http_400_footguns",
+            "type": "string",
+            "description": "Request parameters or patterns known to trigger HTTP 400 rejections."
+          },
+          {
+            "name": "hosted_tools_policy",
+            "type": "string",
+            "description": "Provider-hosted tools explicitly rejected with HTTP 400 under fair play."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Free-text provenance citing public architecture constants only."
+          }
+        ]
+      }
+    },
+    {
+      "path": "ple_artifact_gate_limits.csv",
+      "description": "Official PLE submission artifact limits and stream timeouts (14 rows) from docs/artifacts.md and docs/models.md with enforcement tier and failure impact.",
+      "schema": {
+        "fields": [
+          {
+            "name": "rule_id",
+            "type": "string",
+            "description": "Stable identifier for the artifact validation or stream limit rule."
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "description": "Scope affected by the rule (deliverable_file, task_folder, artifacts_dir, repository, model_stream, etc.)."
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "description": "Measurement constrained by this rule (max_bytes, max_files, max_folders, max_idle_minutes, etc.)."
+          },
+          {
+            "name": "limit_value",
+            "type": "integer",
+            "description": "Numeric threshold enforced by the official kit."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit of limit_value (MiB, KiB, bytes, files, folders, minutes)."
+          },
+          {
+            "name": "enforcement_tier",
+            "type": "string",
+            "description": "Consequence category: refused, task_scores_0, truncated, omitted, warning, or dropped_conn."
+          },
+          {
+            "name": "failure_effect",
+            "type": "string",
+            "description": "Exact outcome described in official docs/artifacts.md or docs/models.md."
+          },
+          {
+            "name": "source_doc",
+            "type": "string",
+            "description": "Official google-research/ple documentation path."
+          }
         ]
       }
     },
     {
       "path": "ple_gga_cover.png",
-      "description": "1280×640 matplotlib cover banner (no AI imagery)."
+      "description": "1280x640 matplotlib cover banner (no AI imagery)."
     },
     {
       "path": "figures/diag_ple_paper_score_G0_cliff.png",
-      "description": "Diagnostic: paper-score G=0 cliff slice at O′=1."
+      "description": "Diagnostic: paper-score G=0 cliff slice at O'=1."
     },
     {
       "path": "figures/diag_gga_delay_sensitivity.png",
@@ -90,6 +352,10 @@
     {
       "path": "atlas_summary.json",
       "description": "Build provenance: row counts, kit SHA, SHA-256 of artifacts, leakage posture."
+    },
+    {
+      "path": "README.md",
+      "description": "Dataset overview, Version 2 changelog, leakage posture, and quick-load snippet."
     }
   ]
 }

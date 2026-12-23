@@ -1,0 +1,15 @@
+rule_id,scope,metric,limit_value,unit,enforcement_tier,failure_effect,source_doc
+single_deliverable_size,deliverable_file,max_bytes,95,MiB,task_scores_0,Task scores 0 (GitHub rejects >100 MiB),docs/artifacts.md
+task_folder_size,task_folder,max_bytes,256,MiB,task_scores_0,Task scores 0,docs/artifacts.md
+task_folder_files,task_folder,max_files,2000,files,task_scores_0,Task scores 0,docs/artifacts.md
+artifacts_total_size,artifacts_dir,max_bytes,512,MiB,refused,Entire commit refused,docs/artifacts.md
+artifacts_total_files,artifacts_dir,max_files,10000,files,refused,Entire commit refused,docs/artifacts.md
+repo_total_with_git,repository,max_bytes_incl_git,1024,MiB,refused,Repo exceeds 1 GiB cap (warn at 512 MiB),docs/artifacts.md
+final_message_size,final_message_md,max_bytes,1,MiB,truncated,Truncated at 1 MiB,docs/artifacts.md
+deleted_txt_size,deleted_txt,max_bytes,256,KiB,truncated,Only complete lines within limit used,docs/artifacts.md
+trajectory_json_size,trajectory_json,max_bytes,32,MiB,omitted,Omitted by exporter (never graded),docs/artifacts.md
+manifest_json_size,manifest_json,max_bytes,4,MiB,warning,Ignored with warning,docs/artifacts.md
+path_nesting_depth,deliverable_path,max_folders,64,folders,task_scores_0,Task scores 0,docs/artifacts.md
+path_length_bytes,deliverable_path,max_bytes,1024,bytes,task_scores_0,Task scores 0,docs/artifacts.md
+filename_length_bytes,deliverable_filename,max_bytes,255,bytes,task_scores_0,Task scores 0,docs/artifacts.md
+egress_idle_timeout,model_stream,max_idle_minutes,30,minutes,dropped_conn,Proxy closes stream; Claude CLI drops at 5-6 min without API_FORCE_IDLE_TIMEOUT=0,docs/models.md

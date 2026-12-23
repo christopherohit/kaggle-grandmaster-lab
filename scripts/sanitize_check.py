@@ -43,6 +43,8 @@ FORBIDDEN_LITERALS = (
     "eea0" + "b104",
     "Q=88" + "4",
     "Q=88" + "8",
+    "ple-vpfd-" + "b1",
+    "gga_v4_" + "proto",
 )
 
 

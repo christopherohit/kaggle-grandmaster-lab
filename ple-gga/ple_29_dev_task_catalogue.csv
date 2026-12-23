@@ -1,30 +1,30 @@
-task_id,discipline,grading_type,requires_final_message,has_mcp_candidate,deliverable_family,paper_score_gate_applicable,primary_failure_risk,time_limit_min,ple_kit_commit
-backfeed-energization-reply,electrical,rubric,1,0,utility_correspondence,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-cooling-water-flush-plan,mechanical,checks,0,0,commissioning_package,1,missing_deliverable,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-data-center-site-model,civil,checks,0,0,ifc4_bim,1,tool_or_environment,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-data-hall-device-takeoff,electrical,checks,0,0,boq_zip,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-data-hall-mep-routing,mechanical,checks,0,0,mep_routing_py,1,coordinate_authority,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-data-hall-mep-routing-offset,mechanical,checks,0,0,mep_routing_py,1,coordinate_authority,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-division-26-specifications,electrical,checks,0,0,csi_spec_zip,1,source_or_revision,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-emergency-spillway-check,civil,rubric,1,0,hydraulics_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-engineers-estimate-check,civil,rubric,1,1,estimate_mcp_memo,0,mcp_completeness,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-eor-review-corrections,structural,checks-judge,0,0,bid_package_zip,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-fill-compaction-acceptance,civil,rubric,1,0,earthwork_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-fire-solve-convergence,mechanical,rubric,1,0,fire_cfd_memo,0,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-fire-test-validation-memo,mechanical,rubric,1,0,fire_validation_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-footing-settlement-verification,civil,rubric,1,0,geotech_memo,0,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-foundation-strategy,civil,checks-judge,0,0,foundation_zip,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-frame-extension-method,civil,checks,0,0,steel_method_register,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-heat-rejection-life-cycle-cost,mechanical,checks,0,0,lcc_spreadsheet,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-landscape-sheet-revision,civil,rubric,1,0,cad_dxf_resubmittal,0,source_or_revision,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-les-mesh-resolution,mechanical,rubric,1,0,cfd_mesh_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-lv-cable-sizing,electrical,checks-judge,0,0,electrical_schedule,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-mv-conveyance-study,electrical,checks,0,0,mv_study_zip,1,missing_deliverable,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-permission-to-operate-memo,electrical,rubric,1,0,pto_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-pre-application-capacity-response,electrical,rubric,1,0,utility_letter,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-roof-deck-design,structural,checks,0,0,structural_calcs,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-seismic-diaphragm-shear,structural,checks,0,0,seismic_loads,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-shoring-design-verification,civil,rubric,1,0,shoring_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-solar-supplemental-review,electrical,rubric,1,0,solar_review_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-solar-witness-test-package,electrical,rubric,1,0,witness_test_scope,0,missing_deliverable,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
-wind-diaphragm-shear,structural,checks,0,0,wind_loads,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9
+task_id,discipline,grading_type,requires_final_message,has_mcp_candidate,deliverable_family,paper_score_gate_applicable,primary_failure_risk,time_limit_min,ple_kit_commit,official_title,deliverable_count,primary_deliverable_path,uses_double_filesystem_prefix,exports_apps_data_mcp,task_sha256_prefix
+backfeed-energization-reply,electrical,rubric,1,0,utility_correspondence,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Reply on a community solar site's backfeed energization date,3,/filesystem/,0,1,6c0f4273546b
+cooling-water-flush-plan,mechanical,checks,0,0,commissioning_package,1,missing_deliverable,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Flushing and passivation of a data hall's process cooling water,1,/filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip,0,0,4a1222e5abc2
+data-center-site-model,civil,checks,0,0,ifc4_bim,1,tool_or_environment,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Feasible data-center site design as an IFC model,1,/app/files/frontier__DCBim__p6_002/submission/model.ifc,0,0,6fb3dedb763e
+data-hall-device-takeoff,electrical,checks,0,0,boq_zip,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Device takeoff and priced bill of materials for a data hall,1,/filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip,0,0,e3c14d5bcceb
+data-hall-mep-routing,mechanical,checks,0,0,mep_routing_py,1,coordinate_authority,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Clash-free MEP routing through a data hall,1,/app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py,0,0,4f11a0a62f11
+data-hall-mep-routing-offset,mechanical,checks,0,0,mep_routing_py,1,coordinate_authority,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Clash-free MEP routing through a data hall on an offset structural grid,1,/app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py,0,0,9c208ede28b2
+division-26-specifications,electrical,checks,0,0,csi_spec_zip,1,source_or_revision,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Division 26 project specifications for an Army facility,1,/filesystem/final_batch4__electrical_task8_electrical_specs__blind/output/submission.zip,0,0,16408f68a7aa
+emergency-spillway-check,civil,rubric,1,0,hydraulics_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Emergency spillway check behind a plan-check comment,3,/filesystem/,0,1,b20319afb3ea
+engineers-estimate-check,civil,rubric,1,1,estimate_mcp_memo,0,mcp_completeness,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Engineer's estimate checked before a bond conversation,3,/filesystem/,0,1,35852ade3d40
+eor-review-corrections,structural,checks-judge,0,0,bid_package_zip,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Issue an engineer-of-record review's corrections to two bid packages,2,/filesystem/dc_structural__eor_revision__blind/output/submission.zip,1,0,a7287f122968
+fill-compaction-acceptance,civil,rubric,1,0,earthwork_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Acceptance of slab-on-grade fill compaction testing,3,/filesystem/,0,1,5dcaf60aa589
+fire-solve-convergence,mechanical,rubric,1,0,fire_cfd_memo,0,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Disposition of a non-converging fire-simulation solve,3,/filesystem/,0,1,32c0619972e1
+fire-test-validation-memo,mechanical,rubric,1,0,fire_validation_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Validation memo for a fire-resistance simulation against its test,1,/app/files/,0,0,fbac4a6d391b
+footing-settlement-verification,civil,rubric,1,0,geotech_memo,0,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Settlement verification of a building block's spread footings on clay,3,/filesystem/,0,1,96124d80a625
+foundation-strategy,civil,checks-judge,0,0,foundation_zip,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Spread footings or aggregate piers for six data-campus building pads,2,/filesystem/dc_structural__foundation_strategy__blind/output/submission.zip,1,0,413ab29c0445
+frame-extension-method,civil,checks,0,0,steel_method_register,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Method package for a frame extension over an occupied floor,2,/filesystem/field_eng__constructability_4d__blind/output/submission.zip,1,0,a80d7477c8be
+heat-rejection-life-cycle-cost,mechanical,checks,0,0,lcc_spreadsheet,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Life-cycle cost of a condenser-water heat rejection replacement,1,/filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip,0,0,a370ce56d0a3
+landscape-sheet-revision,civil,rubric,1,0,cad_dxf_resubmittal,0,source_or_revision,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Street-tree revision worked into a landscape resubmittal,1,/app/files/,0,0,70702047d63b
+les-mesh-resolution,mechanical,rubric,1,0,cfd_mesh_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Mesh-resolution basis for an LES fire case,3,/filesystem/,0,1,0471fe494414
+lv-cable-sizing,electrical,checks-judge,0,0,electrical_schedule,1,hard_gate_G0,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Low-voltage wire schedule with voltage drop and duct-bank ampacity,2,/filesystem/electrical__lv_cable_sizing__blind/output/submission.zip,1,0,a0d86bb4f1d6
+mv-conveyance-study,electrical,checks,0,0,mv_study_zip,1,missing_deliverable,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Conveyance study for a 13.8 kV site distribution,1,/filesystem/final_batch4__electrical_task12_conveyance_study__blind/output/submission.zip,0,0,b127d54d2a9e
+permission-to-operate-memo,electrical,rubric,1,0,pto_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Permission-to-operate memo for an office complex's PV system,3,/filesystem/,0,1,bc98ef15469c
+pre-application-capacity-response,electrical,rubric,1,0,utility_letter,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Response to a pre-application request for feeder capacity,3,/filesystem/,0,1,e210708581cb
+roof-deck-design,structural,checks,0,0,structural_calcs,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Roof deck design for gravity and lateral loads,1,/filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip,0,0,37643fef0fb3
+seismic-diaphragm-shear,structural,checks,0,0,seismic_loads,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Seismic diaphragm shears and shear-wall loads,1,/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip,0,0,b0f8253ef303
+shoring-design-verification,civil,rubric,1,0,shoring_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Verification of a revised shoring design ahead of an excavation,3,/filesystem/,0,1,0748e5de15dc
+solar-supplemental-review,electrical,rubric,1,0,solar_review_memo,0,domain_reasoning,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Supplemental interconnection review memo for a solar project,3,/filesystem/,0,1,4bdca16af73a
+solar-witness-test-package,electrical,rubric,1,0,witness_test_scope,0,missing_deliverable,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Witness-test scope and schedule for municipal solar arrays,3,/filesystem/,0,1,e747710ee729
+wind-diaphragm-shear,structural,checks,0,0,wind_loads,1,units_or_arithmetic,360,8320f0402fdca9f42476607f72bcfd5271cd50c9,Roof diaphragm shears and shear-wall loads for wind,1,/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip,0,0,848ac589c41d

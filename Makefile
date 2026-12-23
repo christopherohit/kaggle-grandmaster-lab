@@ -1,4 +1,4 @@
-.PHONY: audit build-ntl-audit build-ntl-nb push-ntl-dataset push-ntl-notebook build-santa-audit build-santa-nb push-santa-dataset push-santa-notebook build-qcc-audit build-qcc-nb push-qcc-dataset push-qcc-notebook
+.PHONY: audit build-ntl-audit build-ntl-nb push-ntl-dataset push-ntl-notebook build-santa-audit build-santa-nb push-santa-dataset push-santa-notebook build-qcc-audit build-qcc-nb push-qcc-dataset push-qcc-notebook build-ple-audit build-ple-nb push-ple-dataset push-ple-notebook
 
 PYTHON ?= python3
 NTL_POOL ?= data/ntl_open_pool.parquet
@@ -12,6 +12,9 @@ QCC_INVSQRT_JSON ?= data/invsqrt_audit_summary.json
 QCC_DFTHC_RECEIPTS ?= data/submission_C45_receipt.json data/submission_C44_receipt.json data/submission_C43_receipt.json data/submission_C42_receipt.json data/submission_C40_receipt.json data/submission_B95_C45_receipt.json
 QCC_BUILD ?= build/qcc_dataset_v2
 QCC_NB_BUILD ?= build/qcc_notebook_v2
+PLE_DEV_YAML ?= data/dev_set.yaml
+PLE_BUILD ?= build/ple_dataset_v2
+PLE_NB_BUILD ?= build/ple_notebook_v2
 
 audit:
 	$(PYTHON) scripts/sanitize_check.py
@@ -81,3 +84,26 @@ push-qcc-dataset: audit
 
 push-qcc-notebook: audit build-qcc-nb
 	kaggle kernels push -p $(QCC_NB_BUILD)
+
+build-ple-audit:
+	$(PYTHON) ple-gga/build_ple_gga_v2_audit.py \
+		--dev-yaml $(PLE_DEV_YAML) \
+		--v1-cat-csv ple-gga/ple_29_dev_task_catalogue.csv \
+		--v1-lat-csv $(PLE_BUILD)/gga_latency_action_budget.csv \
+		--out-dir ple-gga \
+		--fig-out assets/ple_gga_traps_and_limits.png
+
+build-ple-nb:
+	$(PYTHON) ple-gga/build_notebook5.py \
+		--out $(PLE_NB_BUILD)/ple_gga_harness_eda.ipynb
+	cp ple-gga/kernel-metadata.json $(PLE_NB_BUILD)/kernel-metadata.json
+
+push-ple-dataset: audit
+	@test -d $(PLE_BUILD) || (echo "Stage all 5 CSVs + figures + atlas_summary.json + README.md in $(PLE_BUILD) first"; exit 1)
+	$(PYTHON) ple-gga/build_dataset_metadata.py --dataset-dir $(PLE_BUILD)
+	kaggle datasets version -p $(PLE_BUILD) \
+		-m "v2: add 29-task dev_set.yaml traps, 8-model API matrix, artifact limits & 5.0Hz GGA fix" \
+		--dir-mode zip
+
+push-ple-notebook: audit build-ple-nb
+	kaggle kernels push -p $(PLE_NB_BUILD)
