@@ -28,7 +28,7 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 | :--- | :--- | :--- | :--- |
 | **VehiDE v2 — Complete EDA, COCO Masks & YOLO11s-Seg Baseline** | Kaggle GPU T4 | `yolo11s-seg` (15 epochs, full `2,272` val): **Box mAP@50 = `0.4248`** (`mAP@50-95 = 0.2641`), **Mask mAP@50 = `0.3857`** (`mAP@50-95 = 0.2039`); `shattered_glass` = `0.7729 / 0.7117`. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/vehide-v2-complete-eda-coco-masks-yolo11-seg-b) |
 | **Name That LLM \| Open Pool Audit & Drop-In OOF Kit (v2)** | Kaggle CPU (`440.7s`) | Open Pool v22 risk audit + 5-fold `GroupKFold(prompt_id)` CPU Orthogonal Blend (`125` inline forensic features + TF-IDF) + drop-in `USER_OOF_PATH` **5-way textbook decoder benchmark**: Raw/Temp/Bayes BAcc **`0.3671`**, LogLoss `1.9460 → 1.8096` (`T = 0.585`), Saerens (2002) EM **`0.3507`** *(prior collapse `[0.0026, 0.0884]`)*, Hungarian Panel Assignment **`0.4745`** (`+0.1074`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/name-that-llm-open-pool-audit-drop-in-oof-kit) |
-| **Santa 2026 \| 5 C++20 Solvers (0 Gain) & Verifier (v2)** | Kaggle CPU (`37.2s`) | Phase-0 `T1–T5` `H_rand` audit + 30-puzzle 5-engine negative result (`7,196 → 7,196`, `27/30` at `48`-reg ceiling) + compiled `g++ -O3 -std=c++20` baseline (**`320,224` ops**, `4.65×` shorter) + drop-in `USER_SUBMISSION_PATH` strict spec verifier (`0.94s`, `1000/1000` valid, `Peak live: mean=33.61, max=42`, `Shared hubs: mean=32.11`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier) |
+| **Santa 2026 \| 5 C++20 Solvers (0 Gain) & Verifier (v3)** | Kaggle CPU (`32.7s`) | Phase-0 `T1–T5` `H_rand` audit + 30-puzzle 5-engine negative result (`7,196 → 7,196`, `27/30` at `48`-reg ceiling) + compiled `g++ -O3 -std=c++20` baseline (**`320,224` ops**, `4.65×` shorter) + drop-in `USER_SUBMISSION_PATH` strict spec verifier (`0.99s`, `1000/1000` valid, `Peak live: mean=33.61, max=42`, `Shared hubs: mean=32.11`) + **read-only cross-check vs public `best.csv` (`123,798` ops, JSON-only)** (`independent` = `34.8%` ops, `r_naf=+0.996`, `headroom=0b` mean `156.06`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier) |
 | **QCC Verifier Trap: 3.13M Audit & Cost Checker (v2)** | Kaggle CPU (Offline) | 3.13M `invsqrt` false-positive trap & 7 tightness audits (`0` valid 0-T edits) + DFTHC `C=44` / `B'=95` cliffs (`6/6` gate parity, `max \|d(λ_eff)\| = 2.390e-06`) + DQI Clopper–Pearson exact `R(0)=1.191260465` (`+0.459%` at `k=1`, parity `9.259e-17 / 2.220e-16`) + exported `910` deterministic stress vectors (`654` in-domain + `256` edge `[0x300000..0x3000ff]`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/qcc-verifier-trap-3-13m-audit-cost-checker) |
 | **PLE & GGA Harness Traps: Gate & Budget Checker (v2)** | Kaggle CPU (Offline) | 29-task `dev_set.yaml` traps + 8-model `HTTP 400` matrix + drop-in `paper_score` (`1.110e-16` parity), `audit_ple_artifact_manifest` (`3` traps caught), `check_gga_latency_budget` (fixed `5.0 Hz` grid, `0.825 → 0.118`, `-85.7%` @ `1.25 s`), & exported 29-task preflight checklist. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/ple-gga-harness-traps-gate-budget-checker) |
 
@@ -41,7 +41,8 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 ![18-Model Forensic Typography Fingerprints](assets/ntl_forensic_fingerprints.png)
 ![18x18 GroupKFold Confusion Matrix and Per-Model Recall](assets/ntl_confusion_and_recall.png)
 
-### 2. Santa 2026 — Phase-0 `H_rand` Audit, 48-Register Wall & Algebraic Anatomy
+### 2. Santa 2026 — Atlas v2 vs. Public `123,798`-op `best.csv`, Phase-0 `H_rand` & 48-Register Wall
+![Santa 2026 Atlas v2 vs Public best.csv (123,798 ops)](assets/santa_2026_atlas_vs_best123k.png)
 ![Santa 2026 Phase-0 H_rand Audit and 48-Register Wall](assets/santa_2026_phase0_and_regwall.png)
 ![Santa 2026 Algebraic Anatomy](assets/santa_2026_algebraic_anatomy.png)
 
@@ -68,7 +69,7 @@ python3 name-that-llm/build_stylometry_suite.py --data-dir <ntl_data_dir> --out-
 python3 name-that-llm/build_open_pool_audit.py --pool-parquet <open_pool.parquet> --out-dir name-that-llm --fig-out assets/ntl_open_pool_v22_audit.png
 make build-ntl-nb
 
-# 2. Santa 2026 — 1,000-puzzle Pollard-Rho atlas, Phase-0/48-reg audit, Notebook v2 & C++20 baseline
+# 2. Santa 2026 — 1,000-puzzle Pollard-Rho atlas, Phase-0/48-reg audit, Notebook v3 & C++20 baseline
 python3 santa-2026/build_atlas.py --data-dir <santa_data_dir> --out-dir <out_dir>
 python3 santa-2026/build_phase0_benchmark_audit.py --phase0-json <phase0.json> --bench-json <improved_30.json> --out-dir santa-2026 --fig-out assets/santa_2026_phase0_and_regwall.png
 make build-santa-nb

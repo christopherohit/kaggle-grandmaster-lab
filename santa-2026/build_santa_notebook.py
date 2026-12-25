@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Santa 2026 Notebook v2: Phase-0 H_rand, 48-Reg Wall Audit & Drop-In Verifier."""
+"""Build Santa 2026 Notebook v3: Phase-0 H_rand, 48-Reg Wall, Verifier & Public 123.8k Cross-Check."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-_ap = argparse.ArgumentParser(description="Build Santa 2026 companion notebook v2.")
+_ap = argparse.ArgumentParser(description="Build Santa 2026 companion notebook v3.")
 _ap.add_argument("--cpp", type=Path, default=Path(__file__).resolve().parent / "santa_baseline.cpp")
 _ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "santa_2026_algebraic_anatomy_cpp_solver.ipynb")
 _args = _ap.parse_args()
@@ -47,6 +47,7 @@ A fast, **100% CPU-only** (`< 1 min`, zero GPU queue wait, Internet OFF) diagnos
 1. **Above-the-Fold Negative-Result Audit (Dataset v2):** Documents why **5 small-cone CPU C++20 engines stalled at `7,196 → 7,196` (`saved = 0` on `0/30` hard/medium puzzles)**, why **`27/30` lock directly at the `48`-register ceiling**, and why **Phase-0 `T1–T5` tests** show the 60-bit half behaves like pseudorandom **`H_rand`** (no planted-divisor / LLL / continued-fraction shortcut).
 2. **Compiled C++20 (`g++ -O3 -std=c++20`) Multi-Family Baseline:** Runs all `1,000` scored puzzles in `< 2s`, cutting `sample_submission.csv` from **`1,490,379` → `320,224` (`4.65×` shorter)** and outputting `/kaggle/working/submission.csv`.
 3. **Drop-In `verify_and_profile_submission(sub_df, puzzles_df)`:** Set **`USER_SUBMISSION_PATH`** in Cell 1 to **any** competitor `submission.csv` to validate all `1,000` programs (`registers`, `value_limit`, exact division, `<= 4,096` ops, all targets hit) AND profile SSA `peak_live_regs`, shared-hub counts (`out_deg >= 2`), and per-puzzle register headroom!
+4. **Read-Only Empirical Cross-Check vs. Public `123,798`-op `best.csv` (New in v3):** Correlates our zero-leakage Atlas (`scored_puzzles_atlas.csv`) against [`ghazarosbarseghyan91/santa-2026-program-pool`](https://www.kaggle.com/datasets/ghazarosbarseghyan91/santa-2026-program-pool) strictly via JSON op-counting (`json.loads` only — **zero** program execution), exposing where the score actually lives (`independent` = `34.8%` of ops from `22.8%` of puzzles, `r_naf = +0.996`) and the `vlim_headroom_bits = 0` penalty (`156.06` mean ops).
 
 **Companion Dataset v2 (Usability `10.00 / 10`, zero solver programs):** [`hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas`](https://www.kaggle.com/datasets/hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas)  
 **Open-Source Mirror:** [`christopherohit/kaggle-grandmaster-lab/santa-2026`](https://github.com/christopherohit/kaggle-grandmaster-lab/tree/main/santa-2026)"""
@@ -531,6 +532,192 @@ display(merged[merged["valid"]].sort_values(["peak_live_regs", "ops"], ascending
     ["id", "pred_family", "max_target_bits", "ops", "ops_per_target", "peak_live_regs", "distinct_regs_used", "n_shared_hubs", "hits_reg_ceiling"]
 ].reset_index(drop=True))
 print(f"Saved /kaggle/working/submission_liveness_profile.csv | Total runtime: {time.time() - t0_all:.1f}s")
+"""
+)
+
+md(
+    """## 3. Read-Only Empirical Cross-Check vs. Public `santa-2026-program-pool` (`best.csv`)
+
+Here we cross-check our zero-leakage structural Atlas (`scored_puzzles_atlas.csv`) against the public [`ghazarosbarseghyan91/santa-2026-program-pool`](https://www.kaggle.com/datasets/ghazarosbarseghyan91/santa-2026-program-pool) `best.csv` (`123,798` total ops — full credit to `ghazarosbarseghyan91`).
+
+> **Safety & Provenance:** Strictly **read-only** — `best.csv` programs are parsed solely as JSON arrays via `json.loads` to count instruction length and operator frequencies (`+`, `-`, `*`, `/`). **Zero** external program text is ever executed."""
+)
+
+code(
+    """# Cell 5: Read-Only Statistical Cross-Check vs Public santa-2026-program-pool/best.csv
+def _find_pool_best_csv() -> Path | None:
+    direct = Path("/kaggle/input/santa-2026-program-pool/best.csv")
+    if direct.is_file():
+        return direct
+    matches = sorted(Path("/kaggle/input").rglob("best.csv"))
+    for m in matches:
+        if "program-pool" in str(m).lower():
+            return m
+    return matches[0] if matches else None
+
+p_best = _find_pool_best_csv()
+p_atlas = _find_dataset_file("scored_puzzles_atlas.csv")
+
+if p_best and p_atlas:
+    best_df = pd.read_csv(p_best)
+    atlas_df = pd.read_csv(p_atlas)
+    op_counts = Counter()
+    best_rows = []
+    for _, r in best_df.iterrows():
+        prog = json.loads(r["program"])
+        for ins in prog:
+            op_counts[ins[0]] += 1
+        best_rows.append({"id": str(r["id"]), "best_ops": len(prog)})
+    bstats = pd.DataFrame(best_rows)
+    xc = atlas_df.merge(bstats, on="id", how="inner")
+    assert len(xc) > 0, "No overlapping puzzle IDs between Atlas and best.csv!"
+
+    tot_best = int(xc["best_ops"].sum())
+    print("=== Read-Only Cross-Check: Atlas v2 vs Public best.csv (JSON-Only, Zero Execution) ===")
+    print(f"  Pool file      : {p_best}")
+    print(f"  Matched puzzles: {len(xc):,} | Total best_ops: {tot_best:,}")
+    print(f"  best_ops stats : mean={xc['best_ops'].mean():.3f} | sd={xc['best_ops'].std(ddof=1):.3f} | med={xc['best_ops'].median():.1f} | min={xc['best_ops'].min()} | max={xc['best_ops'].max()}")
+    print(f"  Quantiles      : p10={xc['best_ops'].quantile(0.10):.0f} | p25={xc['best_ops'].quantile(0.25):.0f} | p75={xc['best_ops'].quantile(0.75):.0f} | p90={xc['best_ops'].quantile(0.90):.0f}")
+    op_str = " | ".join(f"'{k}': {op_counts[k]:,} ({100.0 * op_counts[k] / max(1, tot_best):.1f}%)" for k in ("+", "-", "*", "/"))
+    print(f"  Op breakdown   : {op_str}")
+
+    # Pure pandas/numpy Pearson & Spearman correlations across numeric Atlas columns
+    corr_rows = []
+    for col in xc.columns:
+        if col in ("id", "best_ops", "split", "true_family", "true_design_tier", "true_lower_bound"):
+            continue
+        if not pd.api.types.is_numeric_dtype(xc[col]):
+            continue
+        s = xc[col].astype(float)
+        if s.nunique(dropna=True) < 2:
+            continue
+        r_p = float(s.corr(xc["best_ops"], method="pearson"))
+        r_s = float(s.rank().corr(xc["best_ops"].rank(), method="pearson"))
+        corr_rows.append({"feature": col, "pearson_r": r_p, "spearman_rho": r_s, "abs_rho": abs(r_s)})
+    corr_df = pd.DataFrame(corr_rows).sort_values("abs_rho", ascending=False).reset_index(drop=True)
+    print("\\nTop-12 Atlas Predictors of Real best_ops (sorted by |Spearman rho|):")
+    display(corr_df.head(12)[["feature", "pearson_r", "spearman_rho"]].round(4))
+
+    print("\\nBounds & Baselines vs best_ops:")
+    bound_rows = []
+    for col in ("est_lower_bound", "doubling_lower_bound", "est_indep_naf_steps", "sample_sub_steps"):
+        if col not in xc.columns:
+            continue
+        bsum = float(xc[col].sum())
+        n_lt = int((xc["best_ops"] < xc[col]).sum())
+        n_eq = int((xc["best_ops"] == xc[col]).sum())
+        n_gt = int((xc["best_ops"] > xc[col]).sum())
+        bound_rows.append({
+            "reference": col,
+            "sum_ref": round(bsum, 1),
+            "total_ratio_best_div_ref": round(tot_best / max(1e-9, bsum), 4),
+            "n_best_lt": n_lt,
+            "n_best_eq": n_eq,
+            "n_best_gt": n_gt,
+        })
+    display(pd.DataFrame(bound_rows))
+
+    fam_rows = []
+    for fam, g in xc.groupby("pred_family"):
+        fam_sum = int(g["best_ops"].sum())
+        est_mean = float(g["est_lower_bound"].mean())
+        r_naf = float(g["est_indep_naf_steps"].corr(g["best_ops"])) if g["est_indep_naf_steps"].nunique() > 1 else np.nan
+        fam_rows.append({
+            "pred_family": fam,
+            "n_puzzles": len(g),
+            "pct_puzzles": round(100.0 * len(g) / len(xc), 1),
+            "sum_ops": fam_sum,
+            "pct_total_ops": round(100.0 * fam_sum / tot_best, 1),
+            "mean_ops": round(float(g["best_ops"].mean()), 2),
+            "med_ops": float(g["best_ops"].median()),
+            "ratio_vs_est_lb": round(float(g["best_ops"].mean()) / max(1e-9, est_mean), 2),
+            "r_naf": round(r_naf, 3),
+        })
+    fam_tbl = pd.DataFrame(fam_rows).sort_values("sum_ops", ascending=False).reset_index(drop=True)
+    print("\\nBreakdown by pred_family:")
+    display(fam_tbl)
+
+    hl_tbl = xc.groupby("vlim_headroom_bits").agg(
+        n_puzzles=("id", "count"),
+        sum_ops=("best_ops", "sum"),
+        mean_ops=("best_ops", "mean"),
+        med_ops=("best_ops", "median"),
+        mean_est_lb=("est_lower_bound", "mean"),
+    ).reset_index()
+    hl_tbl["pct_total_ops"] = (100.0 * hl_tbl["sum_ops"] / tot_best).round(1)
+    hl_tbl["ratio_vs_est_lb"] = (hl_tbl["mean_ops"] / hl_tbl["mean_est_lb"]).round(2)
+    hl_tbl["mean_ops"] = hl_tbl["mean_ops"].round(2)
+    hl_tbl["mean_est_lb"] = hl_tbl["mean_est_lb"].round(2)
+    print("\\nBreakdown by vlim_headroom_bits:")
+    display(hl_tbl)
+
+    xc["ratio_vs_est_lb"] = xc["best_ops"] / xc["est_lower_bound"].clip(lower=1e-9)
+    print("\\nTop-10 Hardest Puzzles (by best_ops):")
+    display(xc.sort_values("best_ops", ascending=False).head(10)[
+        ["id", "best_ops", "est_lower_bound", "ratio_vs_est_lb", "pred_family", "n_targets", "n_starts", "max_target_bits", "reg_pressure_ratio"]
+    ].round({"ratio_vs_est_lb": 2, "reg_pressure_ratio": 4}).reset_index(drop=True))
+
+    print("\\nTop-5 Ratio (best_ops / est_lower_bound):")
+    display(xc.sort_values("ratio_vs_est_lb", ascending=False).head(5)[
+        ["id", "best_ops", "est_lower_bound", "ratio_vs_est_lb", "pred_family", "n_targets", "max_target_bits", "vlim_headroom_bits"]
+    ].round({"ratio_vs_est_lb": 2}).reset_index(drop=True))
+
+    # Real 3-panel visualization
+    PAL = {"multiplicative": "#2563eb", "shared": "#10b981", "mixed": "#f59e0b", "independent": "#ef4444", "tiny": "#8b5cf6"}
+    fig, axes = plt.subplots(1, 3, figsize=(17.6, 5.4), gridspec_kw={"width_ratios": [1.12, 0.95, 1.05]})
+
+    for fam in ["tiny", "multiplicative", "shared", "mixed", "independent"]:
+        sub = xc[xc["pred_family"] == fam]
+        if sub.empty:
+            continue
+        r_f = float(sub["est_indep_naf_steps"].corr(sub["best_ops"])) if len(sub) > 2 else np.nan
+        lbl = f"{fam} (n={len(sub)}, r={r_f:.3f})" if np.isfinite(r_f) else f"{fam} (n={len(sub)})"
+        axes[0].scatter(sub["est_indep_naf_steps"], sub["best_ops"], color=PAL[fam], alpha=0.68, s=26, edgecolor="white", lw=0.3, label=lbl)
+    r_all_naf = float(xc["est_indep_naf_steps"].corr(xc["best_ops"]))
+    rho_all_naf = float(xc["est_indep_naf_steps"].rank().corr(xc["best_ops"].rank()))
+    axes[0].set_title(f"A. best_ops vs NAF Estimate (r={r_all_naf:.3f}, ρ={rho_all_naf:.3f})", fontweight="bold", pad=9)
+    axes[0].set_xlabel("Atlas est_indep_naf_steps")
+    axes[0].set_ylabel("Public best.csv ops")
+    axes[0].legend(frameon=True, fontsize=7.6, loc="lower right")
+
+    fplot = fam_tbl.iloc[::-1].reset_index(drop=True)
+    y = np.arange(len(fplot))
+    bars = axes[1].barh(y, fplot["pct_total_ops"], color=[PAL[f] for f in fplot["pred_family"]], alpha=0.88, edgecolor="#0f172a", lw=0.45)
+    axes[1].set_yticks(y)
+    axes[1].set_yticklabels([f"{r['pred_family']}\\n({int(r['n_puzzles'])} puz)" for _, r in fplot.iterrows()], fontsize=8.4)
+    axes[1].set_xlim(0, max(44.0, float(fplot["pct_total_ops"].max()) * 1.32))
+    for bar, (_, r) in zip(bars, fplot.iterrows()):
+        axes[1].text(bar.get_width() + 0.7, bar.get_y() + bar.get_height() / 2,
+                     f"{r['pct_total_ops']:.1f}% ({int(r['sum_ops']):,} ops)\\nmean={r['mean_ops']:.1f} · {r['ratio_vs_est_lb']:.2f}× LB",
+                     va="center", fontsize=7.6, fontweight="bold", color="#1e293b")
+    axes[1].set_xlabel(f"Share of Total {tot_best:,} Ops (%)")
+    axes[1].set_title("B. Total Score Share by Predicted Family", fontweight="bold", pad=9)
+
+    hl_colors = {0: "#dc2626", 1: "#0f766e", 2: "#2563eb"}
+    for hb in sorted(xc["vlim_headroom_bits"].unique()):
+        sub = xc[xc["vlim_headroom_bits"] == hb]
+        axes[2].scatter(sub["frac_smooth_1m"], sub["best_ops"], color=hl_colors.get(int(hb), "#64748b"),
+                        alpha=0.62, s=24, edgecolor="white", lw=0.25,
+                        label=f"headroom={int(hb)}b (n={len(sub)}, mean={sub['best_ops'].mean():.1f})")
+    rho_sm = float(xc["frac_smooth_1m"].rank().corr(xc["best_ops"].rank()))
+    axes[2].set_title(f"C. Smoothness & vlim Headroom (ρ={rho_sm:.3f})", fontweight="bold", pad=9)
+    axes[2].set_xlabel("Fraction 10^6-Smooth Targets (frac_smooth_1m)")
+    axes[2].set_ylabel("Public best.csv ops")
+    axes[2].legend(frameon=True, fontsize=7.6, loc="upper right")
+
+    fig.suptitle(f"Santa 2026 — Atlas v2 vs Public santa-2026-program-pool/best.csv ({tot_best:,} ops, JSON-only read-only)", fontsize=12.6, fontweight="bold", y=0.99)
+    plt.tight_layout(rect=[0, 0, 1, 0.945])
+    plt.savefig("/kaggle/working/santa_2026_atlas_vs_best123k.png", dpi=140)
+    plt.show()
+
+    xc[["id", "pred_family", "best_ops", "est_lower_bound", "doubling_lower_bound", "est_indep_naf_steps", "sample_sub_steps", "frac_smooth_1m", "vlim_headroom_bits", "reg_pressure_ratio", "ratio_vs_est_lb"]].to_csv(
+        "/kaggle/working/santa_2026_atlas_vs_best_ops_summary.csv", index=False
+    )
+    print("Saved /kaggle/working/santa_2026_atlas_vs_best123k.png & /kaggle/working/santa_2026_atlas_vs_best_ops_summary.csv")
+else:
+    print("NOTE: Attach both hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas and ghazarosbarseghyan91/santa-2026-program-pool to run the read-only cross-check.")
+
+print(f"Total notebook runtime: {time.time() - t0_all:.1f}s")
 """
 )
 

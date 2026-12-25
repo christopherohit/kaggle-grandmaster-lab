@@ -2,10 +2,15 @@
 
 A zero-leakage mathematical & structural complexity atlas for [**Santa 2026 — The Elf Calculator**](https://www.kaggle.com/competitions/santa-2026), covering all **200 practice puzzles** (`practice_puzzles.csv`), all **1,000 scored puzzles** (`puzzles.csv`), and **Version 2 statistical negative-result audits** across 30 hard/medium benchmark puzzles.
 
-- **Companion Notebook (CPU, < 1 min, Drop-In Strict Spec Verifier):** [Santa 2026 | 5 C++20 Solvers (0 Gain) & Verifier](https://www.kaggle.com/code/hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier)
+- **Companion Notebook v3 (CPU, `32.7s`, Drop-In Strict Spec Verifier & Public `123.8k` Cross-Check):** [Santa 2026 | 5 C++20 Solvers (0 Gain) & Verifier](https://www.kaggle.com/code/hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier)
 - **Open-Source Mirror & Reproducible Scripts:** [christopherohit/kaggle-grandmaster-lab/santa-2026](https://github.com/christopherohit/kaggle-grandmaster-lab/tree/main/santa-2026)
 
 > **Zero Solution Leakage**: Contains strictly algebraic properties of puzzle inputs, aggregate statistical test results, and register-pressure profiles — zero solver programs, zero private search code, and zero hidden solutions.
+
+## Notebook v3 Changelog
+- Attached public [`ghazarosbarseghyan91/santa-2026-program-pool`](https://www.kaggle.com/datasets/ghazarosbarseghyan91/santa-2026-program-pool) (`best.csv`, `123,798` total ops) as a second `dataset_sources` input and added **Section 3 (Cell 5)**: a strictly **read-only, JSON-only** (`json.loads` op counts — zero program execution) empirical cross-check against `scored_puzzles_atlas.csv`.
+- Key verified findings: `independent` puzzles (`228/1,000`, `22.8%`) account for **`43,058 / 123,798` ops (`34.8%`)** with `r_naf = +0.996`; `vlim_headroom_bits = 0` (`n=255`) averages **`156.06`** ops (`5.53×` LB); `frac_smooth_1m` correlates at `rho = -0.894`.
+- Exports real Kaggle-rendered 3-panel chart `assets/santa_2026_atlas_vs_best123k.png` (`32.7s` total CPU runtime).
 
 ## Version 2 Changelog
 - Added **`santa_2026_phase0_t1_t5_audit.csv`** (`30` rows × `16` columns): per-puzzle Phase-0 `T1–T5` statistical audit across `shared_big30` (`27` hard 60-bit puzzles + `3` medium puzzles). All `27` hard 60-bit puzzles show **`0` 4-target MITM hits `< 2^36` (`T2`)**, **`0` continued-fraction anomalies `< 2^32` (`T4`)**, and residue-vote z-scores **`-0.849 / +0.584` (`T3`)** — consistent with pseudorandom `H_rand` on the 60-bit half (no planted divisor / LLL shortcut).

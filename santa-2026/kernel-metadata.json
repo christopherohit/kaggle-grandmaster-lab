@@ -9,7 +9,8 @@
   "enable_tpu": false,
   "enable_internet": false,
   "dataset_sources": [
-    "hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas"
+    "hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas",
+    "ghazarosbarseghyan91/santa-2026-program-pool"
   ],
   "competition_sources": [
     "santa-2026"
