@@ -1,0 +1,9 @@
+table,train_rows,train_n_cols,train_unique_patients,train_pct_patients_covered,train_visits_min,train_visits_p10,train_visits_p50,train_visits_p90,train_visits_max,train_overall_pct_null,train_day_min,train_day_max,train_day_gt99_violations,test_rows,test_unique_patients,test_s1_rows,test_s2_rows,test_day_min,test_day_max,test_day_gt99_violations
+VS,4632,7,1120,97.73,1,1.0,4.0,6.0,8,9.13,-75.0,99.0,0,8,6,5,3,-7.0,98.0,0
+ECOG,4311,3,1041,90.84,1,1.0,4.0,6.0,8,0.0,0.0,99.0,0,7,5,4,3,-3.0,91.0,0
+ECG,2324,9,930,81.15,1,1.0,2.0,4.0,8,10.04,-236.0,99.0,0,6,5,3,3,-10.0,84.0,0
+QS1,1336,5,889,77.57,1,1.0,1.0,2.0,3,0.43,-21.0,99.0,0,6,4,4,2,0.0,91.0,0
+QS2,1335,4,887,77.4,1,1.0,1.0,2.0,3,0.19,-35.0,99.0,0,6,4,4,2,0.0,91.0,0
+PriorMED,1180,7,622,54.28,1,1.0,2.0,3.0,6,14.07,-13078.0,78.0,0,4,4,2,2,-900.0,42.0,0
+PriorRAD,738,5,600,52.36,1,1.0,1.0,2.0,4,2.36,-14534.5,41.0,0,3,3,1,2,-540.5,12.0,0
+PriorSUR,909,3,725,63.26,1,1.0,1.0,2.0,4,0.62,-16574.0,-5.0,0,4,4,2,2,-1500.0,-90.0,0

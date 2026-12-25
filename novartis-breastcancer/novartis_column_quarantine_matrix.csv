@@ -1,0 +1,294 @@
+column,prefix_group,dtype,train_n_missing,train_pct_missing,train_n_nonzero,train_pct_zero_excl_na,train_nunique_excl_na,train_nunique_incl_na,train_mean,train_std,test_s1_nonzero_cnt,test_s2_nonzero_cnt,test_s1_missing_cnt,test_s2_missing_cnt,quarantine_tier,note
+USUBJID,ID_DOMAIN,str,0,0.0,1146,0.0,1146,1146,,,3,3,0,0,ID_OR_DOMAIN_KEY,Exclude from features; STUDYTYPE is 100% constant (=2) in train
+STUDYTYPE,ID_DOMAIN,int64,0,0.0,1146,0.0,1,1,2.0,0.0,3,3,0,0,ID_OR_DOMAIN_KEY,Exclude from features; STUDYTYPE is 100% constant (=2) in train
+ETHNIC,ETHNIC,int64,0,0.0,1146,0.0,5,5,4.13351,17.11881,3,3,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MENOSTAT,CLINICAL_BASE,float64,11,0.96,1135,0.0,2,3,1.89515,0.30649,2,3,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+AGEGROUP,CLINICAL_BASE,int64,0,0.0,1146,0.0,5,5,3.08028,1.14022,3,3,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+STAGEINIT,STAGE,float64,54,4.71,1092,0.0,7,8,5.26099,2.47084,3,2,0,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+STAGEINITDAY,STAGE,float64,0,0.0,1146,0.0,784,784,-2245.3726,2769.57878,3,2,0,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+STAGEBSL,STAGE,float64,10,0.87,1136,0.0,7,8,7.9463,0.4319,2,3,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+META,CLINICAL_BASE,float64,8,0.7,1116,1.93,2,3,0.98067,0.13775,3,2,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+LOC,CLINICAL_BASE,float64,4,0.35,833,27.06,2,3,0.72942,0.44445,1,3,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+METALOC1,CLINICAL_BASE,int64,0,0.0,281,75.48,2,2,0.2452,0.43039,3,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+METALOC2,CLINICAL_BASE,int64,0,0.0,747,34.82,2,2,0.65183,0.4766,0,2,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+METALOC3,CLINICAL_BASE,int64,0,0.0,12,98.95,2,2,0.01047,0.10184,2,1,0,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+METALOC4,CLINICAL_BASE,int64,0,0.0,222,80.63,2,2,0.19372,0.39538,1,1,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+METALOC5,CLINICAL_BASE,int64,0,0.0,305,73.39,2,2,0.26614,0.44213,1,2,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+METALOC6,CLINICAL_BASE,int64,0,0.0,248,78.36,2,2,0.2164,0.41197,1,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+RECSTATUS1,CLINICAL_BASE,float64,136,11.87,30,97.03,2,3,0.0297,0.16985,2,0,0,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+RECSTATUS2,CLINICAL_BASE,float64,93,8.12,918,12.82,2,3,0.87179,0.33448,2,3,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+RECSTATUS3,CLINICAL_BASE,float64,90,7.85,1040,1.52,2,3,0.98485,0.12221,0,0,0,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+HISTGRAD,HIST,float64,86,7.5,1060,0.0,5,6,3.2066,9.82989,2,3,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+AEACNRIB,CLINICAL_BASE,float64,621,54.19,525,0.0,2,3,1.19048,0.39305,2,1,1,2,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+SAECOUNT,CLINICAL_BASE,int64,0,0.0,172,84.99,9,9,0.24346,0.74004,2,1,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+SAESOC_1,SAESOC,float64,989,86.3,15,90.45,3,4,0.10828,0.35045,1,1,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_2,SAESOC,float64,989,86.3,32,79.62,4,5,0.24841,0.55071,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_3,SAESOC,float64,989,86.3,9,94.27,2,3,0.05732,0.23321,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_4,SAESOC,float64,989,86.3,8,94.9,3,4,0.05732,0.25924,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_5,SAESOC,float64,989,86.3,10,93.63,4,5,0.09554,0.47749,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_6,SAESOC,float64,989,86.3,21,86.62,3,4,0.1465,0.3892,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_7,SAESOC,float64,989,86.3,27,82.8,4,5,0.22293,0.55004,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_8,SAESOC,float64,989,86.3,6,96.18,3,4,0.05096,0.29518,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_9,SAESOC,float64,989,86.3,8,94.9,2,3,0.05096,0.22061,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_10,SAESOC,float64,989,86.3,18,88.54,3,4,0.12739,0.38773,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_11,SAESOC,float64,989,86.3,7,95.54,3,4,0.05096,0.24797,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_12,SAESOC,float64,989,86.3,5,96.82,2,3,0.03185,0.17615,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_13,SAESOC,float64,989,86.3,2,98.73,2,3,0.01274,0.1125,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_14,SAESOC,float64,989,86.3,9,94.27,2,3,0.05732,0.23321,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_15,SAESOC,float64,989,86.3,9,94.27,3,4,0.06369,0.26989,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_16,SAESOC,float64,989,86.3,24,84.71,4,5,0.19108,0.49528,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAESOC_17,SAESOC,float64,989,86.3,7,95.54,2,3,0.04459,0.20705,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_1,SAEHLG,float64,989,86.3,7,95.54,3,4,0.05732,0.28289,0,1,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_2,SAEHLG,float64,989,86.3,1,99.36,2,3,0.01274,0.15962,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_3,SAEHLG,float64,989,86.3,8,94.9,2,3,0.05096,0.22061,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_4,SAEHLG,float64,989,86.3,1,99.36,2,3,0.01274,0.15962,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_5,SAEHLG,float64,989,86.3,4,97.45,2,3,0.02548,0.15808,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_6,SAEHLG,float64,989,86.3,4,97.45,2,3,0.02548,0.15808,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_7,SAEHLG,float64,989,86.3,7,95.54,2,3,0.04459,0.20705,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_8,SAEHLG,float64,989,86.3,1,99.36,2,3,0.00637,0.07981,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_9,SAEHLG,float64,989,86.3,2,98.73,2,3,0.01274,0.1125,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_10,SAEHLG,float64,989,86.3,0,100.0,1,2,0.0,0.0,1,0,2,2,TRAIN_ZERO_TEST_S1_ACTIVE,All-zero in STUDYTYPE=2 train yet non-zero in STUDYTYPE=1 test placeholder
+SAEHLG_11,SAEHLG,float64,989,86.3,5,96.82,2,3,0.03185,0.17615,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_12,SAEHLG,float64,989,86.3,8,94.9,3,4,0.05732,0.25924,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_14,SAEHLG,float64,989,86.3,18,88.54,3,4,0.12102,0.34623,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_15,SAEHLG,float64,989,86.3,18,88.54,3,4,0.13376,0.39379,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_16,SAEHLG,float64,989,86.3,7,95.54,2,3,0.04459,0.20705,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_17,SAEHLG,float64,989,86.3,1,99.36,2,3,0.00637,0.07981,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_18,SAEHLG,float64,989,86.3,5,96.82,2,3,0.03185,0.17615,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_19,SAEHLG,float64,989,86.3,1,99.36,2,3,0.00637,0.07981,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_20,SAEHLG,float64,989,86.3,3,98.09,2,3,0.01911,0.13734,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_21,SAEHLG,float64,989,86.3,13,91.72,3,4,0.09554,0.35416,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_23,SAEHLG,float64,989,86.3,1,99.36,2,3,0.00637,0.07981,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_24,SAEHLG,float64,989,86.3,13,91.72,3,4,0.08917,0.30751,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_25,SAEHLG,float64,989,86.3,2,98.73,2,3,0.01274,0.1125,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_26,SAEHLG,float64,989,86.3,2,98.73,2,3,0.01274,0.1125,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_27,SAEHLG,float64,989,86.3,4,97.45,2,3,0.02548,0.15808,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_28,SAEHLG,float64,989,86.3,2,98.73,2,3,0.01274,0.1125,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_29,SAEHLG,float64,989,86.3,0,100.0,1,2,0.0,0.0,0,0,2,2,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+SAEHLG_30,SAEHLG,float64,989,86.3,7,95.54,2,3,0.04459,0.20705,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_31,SAEHLG,float64,989,86.3,5,96.82,2,3,0.03185,0.17615,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_32,SAEHLG,float64,989,86.3,1,99.36,2,3,0.00637,0.07981,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_33,SAEHLG,float64,989,86.3,3,98.09,2,3,0.01911,0.13734,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_34,SAEHLG,float64,989,86.3,20,87.26,4,5,0.15924,0.46007,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_35,SAEHLG,float64,989,86.3,13,91.72,3,4,0.09554,0.35416,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_36,SAEHLG,float64,989,86.3,1,99.36,2,3,0.00637,0.07981,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_37,SAEHLG,float64,989,86.3,0,100.0,1,2,0.0,0.0,0,0,2,2,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+SAEHLG_38,SAEHLG,float64,989,86.3,2,98.73,2,3,0.01274,0.1125,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_39,SAEHLG,float64,989,86.3,2,98.73,2,3,0.01274,0.1125,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_40,SAEHLG,float64,989,86.3,5,96.82,2,3,0.03185,0.17615,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+SAEHLG_41,SAEHLG,float64,989,86.3,3,98.09,2,3,0.01911,0.13734,0,0,2,2,HIGH_MISSING_GE80,Sparse indicator (>=80% missing in train)
+CTCCOUNT,CLINICAL_BASE,int64,0,0.0,371,67.63,9,9,0.50611,0.95509,1,2,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_1,CLINICAL_BASE,float64,775,67.63,69,81.4,6,7,0.2345,0.57563,1,2,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_2,CLINICAL_BASE,float64,775,67.63,28,92.45,3,4,0.08625,0.31725,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_3,CLINICAL_BASE,float64,775,67.63,16,95.69,2,3,0.04313,0.20342,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_4,CLINICAL_BASE,float64,775,67.63,9,97.57,2,3,0.02426,0.15406,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_5,CLINICAL_BASE,float64,775,67.63,7,98.11,3,4,0.02156,0.16297,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCSOC_6,CLINICAL_BASE,float64,775,67.63,20,94.61,3,4,0.06199,0.27299,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_7,CLINICAL_BASE,float64,775,67.63,208,43.94,6,7,0.71968,0.80008,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_8,CLINICAL_BASE,float64,775,67.63,9,97.57,3,4,0.02695,0.17806,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_9,CLINICAL_BASE,float64,775,67.63,12,96.77,2,3,0.03235,0.17715,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_10,CLINICAL_BASE,float64,775,67.63,15,95.96,3,4,0.04313,0.2163,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_11,CLINICAL_BASE,float64,775,67.63,11,97.04,3,4,0.03235,0.1918,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_12,CLINICAL_BASE,float64,775,67.63,12,96.77,2,3,0.03235,0.17715,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_13,CLINICAL_BASE,float64,775,67.63,3,99.19,2,3,0.00809,0.08968,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCSOC_14,CLINICAL_BASE,float64,775,67.63,10,97.3,2,3,0.02695,0.16217,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_15,CLINICAL_BASE,float64,775,67.63,12,96.77,3,4,0.03504,0.19827,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_16,CLINICAL_BASE,float64,775,67.63,29,92.18,4,5,0.09434,0.35905,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCSOC_17,CLINICAL_BASE,float64,775,67.63,10,97.3,2,3,0.02695,0.16217,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_1,CLINICAL_BASE,float64,775,67.63,39,89.49,4,5,0.14286,0.46333,1,2,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_2,CLINICAL_BASE,float64,775,67.63,12,96.77,2,3,0.03235,0.17715,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_3,CLINICAL_BASE,float64,775,67.63,2,99.46,2,3,0.00539,0.07332,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_4,CLINICAL_BASE,float64,775,67.63,6,98.38,2,3,0.01617,0.12631,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_5,CLINICAL_BASE,float64,775,67.63,10,97.3,2,3,0.02695,0.16217,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_6,CLINICAL_BASE,float64,775,67.63,8,97.84,2,3,0.02156,0.14545,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_7,CLINICAL_BASE,float64,775,67.63,4,98.92,2,3,0.01078,0.10341,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_8,CLINICAL_BASE,float64,775,67.63,5,98.65,2,3,0.01348,0.11546,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_9,CLINICAL_BASE,float64,775,67.63,4,98.92,2,3,0.01078,0.10341,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_10,CLINICAL_BASE,float64,775,67.63,17,95.42,4,5,0.05391,0.26974,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_11,CLINICAL_BASE,float64,775,67.63,189,49.06,5,6,0.63881,0.75265,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_12,CLINICAL_BASE,float64,775,67.63,18,95.15,3,4,0.05121,0.23265,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_13,CLINICAL_BASE,float64,775,67.63,5,98.65,2,3,0.01348,0.11546,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_14,CLINICAL_BASE,float64,775,67.63,6,98.38,2,3,0.01617,0.12631,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_15,CLINICAL_BASE,float64,775,67.63,14,96.23,3,4,0.04043,0.21049,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_16,CLINICAL_BASE,float64,775,67.63,13,96.5,3,4,0.03774,0.20449,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_17,CLINICAL_BASE,float64,775,67.63,2,99.46,2,3,0.00539,0.07332,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_18,CLINICAL_BASE,float64,775,67.63,16,95.69,3,4,0.04852,0.23895,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_19,CLINICAL_BASE,float64,775,67.63,5,98.65,2,3,0.01348,0.11546,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_20,CLINICAL_BASE,float64,775,67.63,2,99.46,2,3,0.00539,0.07332,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_21,CLINICAL_BASE,float64,775,67.63,11,97.04,2,3,0.02965,0.16985,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_22,CLINICAL_BASE,float64,775,67.63,10,97.3,2,3,0.02695,0.16217,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_23,CLINICAL_BASE,float64,775,67.63,23,93.8,4,5,0.07547,0.32833,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CTCHLG_24,CLINICAL_BASE,float64,775,67.63,7,98.11,3,4,0.02156,0.16297,0,0,2,1,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+CTCHLG_25,CLINICAL_BASE,float64,775,67.63,9,97.57,2,3,0.02426,0.15406,0,0,2,1,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHCOUNT,CLINICAL_BASE,int64,0,0.0,918,19.9,17,17,2.49215,2.49654,2,3,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_1,CLINICAL_BASE,float64,228,19.9,25,97.28,4,5,0.03813,0.25508,2,3,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_2,CLINICAL_BASE,float64,228,19.9,138,84.97,4,5,0.16667,0.41966,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_3,CLINICAL_BASE,float64,228,19.9,197,78.54,6,7,0.27015,0.58796,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_4,CLINICAL_BASE,float64,228,19.9,228,75.16,5,6,0.31046,0.60579,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_5,CLINICAL_BASE,float64,228,19.9,536,41.61,4,5,0.61656,0.55359,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_6,CLINICAL_BASE,float64,228,19.9,9,99.02,2,3,0.0098,0.09858,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHSOC_7,CLINICAL_BASE,float64,228,19.9,121,86.82,4,5,0.15795,0.43822,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_8,CLINICAL_BASE,float64,228,19.9,14,98.47,3,4,0.01634,0.13517,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHSOC_9,CLINICAL_BASE,float64,228,19.9,28,96.95,3,4,0.03486,0.20592,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_10,CLINICAL_BASE,float64,228,19.9,124,86.49,4,5,0.15577,0.42125,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_11,CLINICAL_BASE,float64,228,19.9,17,98.15,3,4,0.0207,0.16381,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHSOC_12,CLINICAL_BASE,float64,228,19.9,44,95.21,3,4,0.05229,0.24152,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_13,CLINICAL_BASE,float64,228,19.9,28,96.95,3,4,0.03377,0.19801,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_14,CLINICAL_BASE,float64,228,19.9,27,97.06,4,5,0.04139,0.26915,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_15,CLINICAL_BASE,float64,228,19.9,44,95.21,3,4,0.05011,0.22806,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_16,CLINICAL_BASE,float64,228,19.9,30,96.73,5,6,0.04793,0.33334,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_17,CLINICAL_BASE,float64,228,19.9,25,97.28,4,5,0.03268,0.2115,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_18,CLINICAL_BASE,float64,228,19.9,111,87.91,4,5,0.13399,0.38015,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_19,CLINICAL_BASE,float64,228,19.9,60,93.46,3,4,0.07081,0.27707,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_20,CLINICAL_BASE,float64,228,19.9,107,88.34,5,6,0.13617,0.40978,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_21,CLINICAL_BASE,float64,228,19.9,273,70.26,3,4,0.30283,0.47144,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_22,CLINICAL_BASE,float64,228,19.9,51,94.44,3,4,0.05664,0.23596,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_23,CLINICAL_BASE,float64,228,19.9,123,86.6,7,8,0.21133,0.64796,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHSOC_24,CLINICAL_BASE,float64,228,19.9,122,86.71,4,5,0.1427,0.3827,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_1,CLINICAL_BASE,float64,228,19.9,5,99.46,4,5,0.0098,0.14361,2,3,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_2,CLINICAL_BASE,float64,228,19.9,3,99.67,2,3,0.00327,0.0571,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_3,CLINICAL_BASE,float64,228,19.9,86,90.63,4,5,0.10784,0.35921,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_4,CLINICAL_BASE,float64,228,19.9,42,95.42,3,4,0.04902,0.23067,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_5,CLINICAL_BASE,float64,228,19.9,5,99.46,2,3,0.00545,0.07364,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_6,CLINICAL_BASE,float64,228,19.9,6,99.35,3,4,0.00763,0.09877,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_7,CLINICAL_BASE,float64,228,19.9,21,97.71,3,4,0.02505,0.17606,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_8,CLINICAL_BASE,float64,228,19.9,15,98.37,4,5,0.01961,0.16724,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_9,CLINICAL_BASE,float64,228,19.9,5,99.46,2,3,0.00545,0.07364,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_10,CLINICAL_BASE,float64,228,19.9,527,42.59,4,5,0.59804,0.53927,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_11,CLINICAL_BASE,float64,228,19.9,128,86.06,2,3,0.13943,0.34659,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_12,CLINICAL_BASE,float64,228,19.9,14,98.47,2,3,0.01525,0.12261,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_13,CLINICAL_BASE,float64,228,19.9,6,99.35,2,3,0.00654,0.08062,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_14,CLINICAL_BASE,float64,228,19.9,47,94.88,3,4,0.05229,0.22757,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_15,CLINICAL_BASE,float64,228,19.9,74,91.94,3,4,0.08388,0.28891,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_16,CLINICAL_BASE,float64,228,19.9,34,96.3,2,3,0.03704,0.18896,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_17,CLINICAL_BASE,float64,228,19.9,25,97.28,2,3,0.02723,0.16285,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_18,CLINICAL_BASE,float64,228,19.9,13,98.58,2,3,0.01416,0.11822,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_19,CLINICAL_BASE,float64,228,19.9,24,97.39,2,3,0.02614,0.15965,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_20,CLINICAL_BASE,float64,228,19.9,29,96.84,3,4,0.03377,0.19242,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_21,CLINICAL_BASE,float64,228,19.9,7,99.24,2,3,0.00763,0.08704,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_22,CLINICAL_BASE,float64,228,19.9,17,98.15,3,4,0.01961,0.14637,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_23,CLINICAL_BASE,float64,228,19.9,27,97.06,4,5,0.04139,0.26915,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_24,CLINICAL_BASE,float64,228,19.9,15,98.37,3,4,0.01743,0.13901,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_25,CLINICAL_BASE,float64,228,19.9,271,70.48,3,4,0.29956,0.46774,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_26,CLINICAL_BASE,float64,228,19.9,7,99.24,2,3,0.00763,0.08704,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_27,CLINICAL_BASE,float64,228,19.9,33,96.41,3,4,0.03704,0.19464,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_28,CLINICAL_BASE,float64,228,19.9,15,98.37,3,4,0.01852,0.15019,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_29,CLINICAL_BASE,float64,228,19.9,6,99.35,2,3,0.00654,0.08062,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_30,CLINICAL_BASE,float64,228,19.9,18,98.04,2,3,0.01961,0.13872,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_31,CLINICAL_BASE,float64,228,19.9,7,99.24,2,3,0.00763,0.08704,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_32,CLINICAL_BASE,float64,228,19.9,12,98.69,3,4,0.01416,0.12711,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_33,CLINICAL_BASE,float64,228,19.9,2,99.78,2,3,0.00218,0.04665,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_34,CLINICAL_BASE,float64,228,19.9,22,97.6,4,5,0.0305,0.22188,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_35,CLINICAL_BASE,float64,228,19.9,8,99.13,4,5,0.01416,0.17101,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_36,CLINICAL_BASE,float64,228,19.9,3,99.67,3,4,0.00436,0.08077,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_37,CLINICAL_BASE,float64,228,19.9,16,98.26,2,3,0.01743,0.13094,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_38,CLINICAL_BASE,float64,228,19.9,22,97.6,3,4,0.02614,0.17277,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_39,CLINICAL_BASE,float64,228,19.9,5,99.46,2,3,0.00545,0.07364,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_40,CLINICAL_BASE,float64,228,19.9,13,98.58,3,4,0.01525,0.13121,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_41,CLINICAL_BASE,float64,228,19.9,13,98.58,2,3,0.01416,0.11822,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_42,CLINICAL_BASE,float64,228,19.9,9,99.02,3,4,0.01089,0.11387,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_43,CLINICAL_BASE,float64,228,19.9,5,99.46,3,4,0.00654,0.09317,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_44,CLINICAL_BASE,float64,228,19.9,14,98.47,2,3,0.01525,0.12261,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_45,CLINICAL_BASE,float64,228,19.9,3,99.67,3,4,0.00545,0.10939,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_46,CLINICAL_BASE,float64,228,19.9,35,96.19,2,3,0.03813,0.19161,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_47,CLINICAL_BASE,float64,228,19.9,78,91.5,3,4,0.08606,0.28446,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_48,CLINICAL_BASE,float64,228,19.9,12,98.69,2,3,0.01307,0.11364,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_49,CLINICAL_BASE,float64,228,19.9,13,98.58,4,5,0.01743,0.16084,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_50,CLINICAL_BASE,float64,228,19.9,47,94.88,3,4,0.05229,0.22757,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_51,CLINICAL_BASE,float64,228,19.9,23,97.49,3,4,0.02614,0.16634,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_52,CLINICAL_BASE,float64,228,19.9,71,92.27,3,4,0.07843,0.27302,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_53,CLINICAL_BASE,float64,228,19.9,13,98.58,2,3,0.01416,0.11822,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_54,CLINICAL_BASE,float64,228,19.9,18,98.04,2,3,0.01961,0.13872,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_55,CLINICAL_BASE,float64,228,19.9,15,98.37,2,3,0.01634,0.12685,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_56,CLINICAL_BASE,float64,228,19.9,70,92.37,2,3,0.07625,0.26555,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_57,CLINICAL_BASE,float64,228,19.9,43,95.32,3,4,0.05338,0.25233,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_58,CLINICAL_BASE,float64,228,19.9,3,99.67,2,3,0.00327,0.0571,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_59,CLINICAL_BASE,float64,228,19.9,10,98.91,2,3,0.01089,0.10386,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_60,CLINICAL_BASE,float64,228,19.9,14,98.47,4,5,0.01961,0.17364,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_61,CLINICAL_BASE,float64,228,19.9,19,97.93,2,3,0.0207,0.14245,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_62,CLINICAL_BASE,float64,228,19.9,17,98.15,2,3,0.01852,0.13489,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_63,CLINICAL_BASE,float64,228,19.9,11,98.8,2,3,0.01198,0.10887,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_64,CLINICAL_BASE,float64,228,19.9,77,91.61,4,5,0.0915,0.31728,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_65,CLINICAL_BASE,float64,228,19.9,24,97.39,5,6,0.03595,0.2554,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_66,CLINICAL_BASE,float64,228,19.9,11,98.8,3,4,0.01307,0.12287,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_67,CLINICAL_BASE,float64,228,19.9,13,98.58,2,3,0.01416,0.11822,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_68,CLINICAL_BASE,float64,228,19.9,75,91.83,2,3,0.0817,0.27406,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_69,CLINICAL_BASE,float64,228,19.9,6,99.35,3,4,0.00763,0.09877,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_70,CLINICAL_BASE,float64,228,19.9,21,97.71,2,3,0.02288,0.14959,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+MHHLG_71,CLINICAL_BASE,float64,228,19.9,13,98.58,2,3,0.01416,0.11822,0,0,1,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+MHHLG_72,CLINICAL_BASE,float64,228,19.9,21,97.71,2,3,0.02288,0.14959,0,0,1,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMCOUNT,CLINICAL_BASE,int64,0,0.0,1053,8.12,28,28,4.70681,4.31262,3,2,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_1,CMATC,int64,0,0.0,651,43.19,5,5,0.72339,0.75652,0,2,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_2,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,2,0,0,0,TRAIN_ZERO_TEST_S1_ACTIVE,All-zero in STUDYTYPE=2 train yet non-zero in STUDYTYPE=1 test placeholder
+CMATC_3,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,1,0,0,0,TRAIN_ZERO_TEST_S1_ACTIVE,All-zero in STUDYTYPE=2 train yet non-zero in STUDYTYPE=1 test placeholder
+CMATC_4,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_5,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_6,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_7,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_8,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_9,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_10,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_11,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_12,CMATC,int64,0,0.0,673,41.27,6,6,0.69808,0.71267,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_13,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_14,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_15,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_16,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_17,CMATC,int64,0,0.0,77,93.28,3,3,0.07243,0.27878,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_18,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_19,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_20,CMATC,int64,0,0.0,276,75.92,5,5,0.27051,0.51539,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_21,CMATC,int64,0,0.0,186,83.77,6,6,0.18586,0.48146,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_22,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_23,CMATC,int64,0,0.0,338,70.51,3,3,0.30279,0.47646,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_24,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_25,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_26,CMATC,int64,0,0.0,101,91.19,7,7,0.11955,0.52752,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_27,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_28,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_29,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_30,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_31,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_32,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_33,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_34,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_35,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_36,CMATC,int64,0,0.0,201,82.46,5,5,0.20157,0.48779,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_37,CMATC,int64,0,0.0,256,77.66,6,6,0.2644,0.5722,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_38,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_39,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_40,CMATC,int64,0,0.0,62,94.59,6,6,0.07853,0.39752,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_41,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_42,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_43,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_44,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_45,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_46,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_47,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_48,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_49,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_50,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_51,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_52,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_53,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_54,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_55,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_56,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_57,CMATC,int64,0,0.0,680,40.66,9,9,0.8726,1.02433,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_58,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_59,CMATC,int64,0,0.0,569,50.35,7,7,0.64572,0.78866,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_60,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_61,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_62,CMATC,int64,0,0.0,274,76.09,5,5,0.26091,0.50585,0,0,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+CMATC_63,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_64,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_66,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_67,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_68,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_69,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+CMATC_70,CMATC,int64,0,0.0,0,100.0,1,1,0.0,0.0,0,0,0,0,TRAIN_ZERO_ALIAS_60,All-zero (excl. NaN) in STUDYTYPE=2 train; candidate study-specific alias
+THERAPY1,THERAPY,int64,0,0.0,238,79.23,2,2,0.20768,0.40582,0,2,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+THERAPY2,THERAPY,int64,0,0.0,870,24.08,2,2,0.75916,0.42778,3,1,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+THERAPY3,THERAPY,int64,0,0.0,61,94.68,2,2,0.05323,0.22459,0,1,0,0,ACTIVE_SHARED_CANDIDATE,Observed non-constant feature in train; still validate under shift
+THERAPY4,THERAPY,int64,0,0.0,15,98.69,2,2,0.01309,0.11371,0,1,0,0,ULTRA_RARE_LT2PCT,>=98% zero among non-null train rows; high domain-shift variance risk
+THERAPY5,THERAPY,int64,0,0.0,0,100.0,1,1,0.0,0.0,1,0,0,0,TRAIN_ZERO_TEST_S1_ACTIVE,All-zero in STUDYTYPE=2 train yet non-zero in STUDYTYPE=1 test placeholder

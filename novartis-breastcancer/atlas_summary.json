@@ -1,0 +1,39 @@
+{
+  "competition": "novartis-breastcancer",
+  "zero_patient_leakage": true,
+  "train_shape": [
+    1146,
+    295
+  ],
+  "test_placeholder_shape": [
+    6,
+    293
+  ],
+  "train_event_count": 606,
+  "train_event_rate": 0.528796,
+  "train_progressday_min": 100.0,
+  "train_progressday_median": 772.5,
+  "train_progressday_max": 2515.0,
+  "quarantine_tier_counts": {
+    "ACTIVE_SHARED_CANDIDATE": 117,
+    "ULTRA_RARE_LT2PCT": 61,
+    "TRAIN_ZERO_ALIAS_60": 56,
+    "HIGH_MISSING_GE80": 53,
+    "TRAIN_ZERO_TEST_S1_ACTIVE": 4,
+    "ID_OR_DOMAIN_KEY": 2
+  },
+  "train_zero_cols_total": 60,
+  "test_s1_active_among_train_zero": [
+    "CMATC_2",
+    "CMATC_3",
+    "SAEHLG_10",
+    "THERAPY5"
+  ],
+  "ecg_study1_missing_traps": [
+    "QRSINTERV",
+    "PRINTERV"
+  ],
+  "day99_violations_train": 0,
+  "day99_violations_test": 0,
+  "full_baseline_oof_harrell_c": 0.59923
+}

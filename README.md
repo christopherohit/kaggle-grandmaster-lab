@@ -6,11 +6,11 @@
   <a href="https://christopherohit.github.io/ai4e/"><img src="https://img.shields.io/badge/AI4E-Interactive_Lab-10b981?style=for-the-badge" alt="AI4E" /></a>
 </p>
 
-Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://www.kaggle.com/hendrichscullen) — housing **all 5 public open research datasets**, reproducible data-curation scripts, metadata-only leakage audits, diagnostic atlases, and public benchmark notebooks. *(Active competition private models, raw competition texts, and private solver checkpoints are strictly excluded.)*
+Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://www.kaggle.com/hendrichscullen) — housing **all 6 public open research datasets**, reproducible data-curation scripts, metadata-only leakage audits, diagnostic atlases, and public benchmark notebooks. *(Active competition private models, raw competition texts, and private solver checkpoints are strictly excluded.)*
 
 ---
 
-## Published Kaggle Datasets (5 / 5 Mirrored)
+## Published Kaggle Datasets (6 / 6 Mirrored)
 
 | Dataset | Usability | Domain | Highlights | Links |
 | :--- | :---: | :--- | :--- | :--- |
@@ -19,10 +19,11 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 | **Santa 2026 — 1,000-Puzzle Algebraic Complexity Atlas (v2)** | `10.00 / 10` | Combinatorial Optimization | Exact 64-bit Miller-Rabin + Pollard-Rho prime factorizations, pairwise GCD/difference graphs, 5-fold CV labels across `1,000` scored + `200` practice puzzles, **plus Phase-0 `T1–T5` `H_rand` audit & 30-puzzle 5-engine `7,196 → 7,196` / `48`-reg wall CSVs**. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/santa-2026-1000-puzzle-algebraic-complexity-atlas) · [Code](santa-2026/) |
 | **Google QCC — Verifier Atlas & Salt Ledger (v2)** | `10.00 / 10` | Fault-Tolerant Quantum Compilation | `7,294` analytical & audit rows across 6 CSVs: **plus 3.13M `invsqrt` false-positive verifier-trap & tightness audit**, `FeMoCo76o113e` DFTHC-SOS truncation cliffs (`C=44` `99.76%` trace FAIL, `B'=95` 7-bit quant cliff), and fixed DQI `k=0` floor (`R(0)=1.191260465`). Zero circuit leakage. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/google-qcc-verifier-atlas-salt-ledger) · [Code](google-qcc/) |
 | **PLE & GGA — Agent Harness Benchmark Atlas (v2)** | `10.00 / 10` | Agent Systems · Multimodal Engineering | `974` rows across 5 CSVs: 29/29 `dev_set.yaml` deliverable traps (`12` `/app/tools/.apps_data/`, `4` double-`/filesystem/filesystem/`), **8-model `HTTP 400` API matrix**, **14 official artifact limits**, `0.4p + 0.6·G·O'` cliff (`882` rows), and **fixed `5.0 Hz`** (`200 ms`) GGA latency grid. | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/ple-gga-agent-harness-benchmark-atlas) · [Code](ple-gga/) |
+| **Novartis Day-99 Shift & Quarantine Atlas (v1)** | `9.41 / 10` *(pending cover)* | Clinical Survival · Tabular Shift | **Metadata-only, zero patient IDs/rows** across 5 CSVs: all `293` cols (`60` train-zero, `4` `STUDYTYPE=1`-active), `8` longitudinal tables (`0` Day>99 violations, `ECG.QRSINTERV`/`PRINTERV` `100%` null on `STUDYTYPE=1`), visit-masking ablation & 2-dec LB tie bootstrap (`Public SD=0.0248`). | [Kaggle Dataset](https://www.kaggle.com/datasets/hendrichscullen/novartis-day99-shift-quarantine-atlas) · [Code](novartis-breastcancer/) |
 
 ---
 
-## Published Public Notebooks (5 / 5 Mirrored)
+## Published Public Notebooks (6 / 6 Mirrored)
 
 | Notebook | Hardware | Verified Result | Links |
 | :--- | :--- | :--- | :--- |
@@ -31,6 +32,7 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 | **Santa 2026 \| 5 C++20 Solvers (0 Gain) & Verifier (v3)** | Kaggle CPU (`32.7s`) | Phase-0 `T1–T5` `H_rand` audit + 30-puzzle 5-engine negative result (`7,196 → 7,196`, `27/30` at `48`-reg ceiling) + compiled `g++ -O3 -std=c++20` baseline (**`320,224` ops**, `4.65×` shorter) + drop-in `USER_SUBMISSION_PATH` strict spec verifier (`0.99s`, `1000/1000` valid, `Peak live: mean=33.61, max=42`, `Shared hubs: mean=32.11`) + **read-only cross-check vs public `best.csv` (`123,798` ops, JSON-only)** (`independent` = `34.8%` ops, `r_naf=+0.996`, `headroom=0b` mean `156.06`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/santa-2026-5-c-20-solvers-0-gain-verifier) |
 | **QCC Verifier Trap: 3.13M Audit & Cost Checker (v2)** | Kaggle CPU (Offline) | 3.13M `invsqrt` false-positive trap & 7 tightness audits (`0` valid 0-T edits) + DFTHC `C=44` / `B'=95` cliffs (`6/6` gate parity, `max \|d(λ_eff)\| = 2.390e-06`) + DQI Clopper–Pearson exact `R(0)=1.191260465` (`+0.459%` at `k=1`, parity `9.259e-17 / 2.220e-16`) + exported `910` deterministic stress vectors (`654` in-domain + `256` edge `[0x300000..0x3000ff]`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/qcc-verifier-trap-3-13m-audit-cost-checker) |
 | **PLE & GGA Harness Traps: Gate & Budget Checker (v2)** | Kaggle CPU (Offline) | 29-task `dev_set.yaml` traps + 8-model `HTTP 400` matrix + drop-in `paper_score` (`1.110e-16` parity), `audit_ple_artifact_manifest` (`3` traps caught), `check_gga_latency_budget` (fixed `5.0 Hz` grid, `0.825 → 0.118`, `-85.7%` @ `1.25 s`), & exported 29-task preflight checklist. | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/ple-gga-harness-traps-gate-budget-checker) |
+| **Novartis Day99 CIndex Shift Visit Stress Kit (v1)** | Kaggle CPU (`49.9s` / `23.4s` script, Offline) | Zero-dep pure-NumPy `harrell_c_index` (`PARITY_OK 0.96875`, `ORACLE 1.0`) + `60`-col quarantine & `ECG` `STUDYTYPE=1` traps + visit-masking ablation (`base_only=0.6020` vs `with_counts=0.5992`) + 2-dec LB bootstrap (`Public SD=0.0248`, `90% CI=0.0813`) + drop-in `USER_OOF_PATH` audit (`ECG` present `0.6060` vs absent `0.5682`, `gap=+0.0379`). | [Kaggle Notebook](https://www.kaggle.com/code/hendrichscullen/novartis-day99-cindex-shift-visit-stress-kit) |
 
 ---
 
@@ -55,6 +57,10 @@ Public GitHub mirror synchronized with [**kaggle.com/hendrichscullen**](https://
 ![PLE and GGA Harness Traps and 5.0 Hz Latency Budget](assets/ple_gga_traps_and_limits.png)
 ![PLE Paper Score G=0 Cliff](assets/diag_ple_paper_score_G0_cliff.png)
 ![GGA Latency Delay Sensitivity](assets/diag_gga_delay_sensitivity.png)
+
+### 5. Novartis Breast Cancer — 60-Col Shift Quarantine, Visit-Masking & 2-Decimal LB Variance
+![Novartis 60-Col Shift Quarantine and Day-99 Longitudinal Coverage](assets/novartis_shift_and_cadence_audit.png)
+![Novartis Visit-Masking Ablation and 2-Decimal LB Tie Variance](assets/novartis_visit_masking_and_lb_ties.png)
 
 ---
 
@@ -85,7 +91,11 @@ python3 ple-gga/build_ple_gga_atlas.py
 make build-ple-audit
 make build-ple-nb
 
-# 5. VehiDE v2 — see vehide-v2/README.md and companion repo:
+# 5. Novartis Breast Cancer — metadata-only shift atlas & zero-dep C-index/visit-masking kit
+python3 novartis-breastcancer/build_novartis_v1_atlas.py --data-dir <novartis_data_dir> --out-dir <out_dir>
+python3 novartis-breastcancer/build_novartis_notebook.py --out build/novartis_nb_v1/novartis_day99_cindex_shift_visit_kit.ipynb
+
+# 6. VehiDE v2 — see vehide-v2/README.md and companion repo:
 #    https://github.com/christopherohit/CarInspectionDamage
 ```
 

@@ -1,0 +1,5 @@
+split_regime,n_study1,n_study2,n_total,n_boot,c_mean,c_sd,c_p05,c_p50,c_p95,ci90_width,modal_2dec_bin,pct_in_modal_2dec_bin,n_distinct_2dec_bins,note
+public_lb_35pct_est,121,201,322,400,0.59706,0.02479,0.55455,0.59913,0.63583,0.08128,0.6,16.2,14,35% of hidden ~920 (approx. 121 S1 + 201 S2) — LB uses 2 decimals
+private_lb_65pct_est,225,373,598,400,0.59884,0.01747,0.57066,0.59957,0.62581,0.05516,0.6,22.8,14,65% of hidden ~920 (approx. 225 S1 + 373 S2)
+full_hidden_test_est,346,574,920,400,0.60063,0.01426,0.57618,0.60129,0.62372,0.04754,0.6,28.7,9,100% hidden ~920 (approx. 346 S1 + 574 S2)
+single_arm_train_scale,0,1146,1146,400,0.59854,0.01249,0.57865,0.59854,0.62008,0.04143,0.59,28.2,9,"Train STUDYTYPE=2 single-arm size (n=1,146)"

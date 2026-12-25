@@ -1,0 +1,10 @@
+regime,drop_post_day0_frac,include_visit_counts,n_features,oof_harrell_c_index,delta_vs_base_only,delta_vs_full_with_counts
+baseline_table_only_no_longitudinal,1.0,False,231,0.60198,0.0,0.00275
+with_counts_drop0,0.0,True,339,0.59923,-0.00275,0.0
+with_counts_drop25,0.25,True,339,0.60526,0.00328,0.00603
+with_counts_drop50,0.5,True,339,0.6012,-0.00078,0.00197
+with_counts_drop75,0.75,True,339,0.60029,-0.0017,0.00106
+no_counts_drop0,0.0,False,331,0.59605,-0.00594,-0.00318
+no_counts_drop25,0.25,False,331,0.597,-0.00498,-0.00223
+no_counts_drop50,0.5,False,331,0.59823,-0.00376,-0.001
+no_counts_drop75,0.75,False,331,0.5979,-0.00409,-0.00133

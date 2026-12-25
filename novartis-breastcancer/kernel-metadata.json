@@ -1,0 +1,18 @@
+{
+  "id": "hendrichscullen/novartis-day99-cindex-shift-visit-stress-kit",
+  "title": "Novartis Day99 CIndex Shift Visit Stress Kit",
+  "code_file": "novartis_day99_cindex_shift_visit_kit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hendrichscullen/novartis-day99-shift-quarantine-atlas"
+  ],
+  "competition_sources": [
+    "novartis-breastcancer"
+  ],
+  "kernel_sources": []
+}
