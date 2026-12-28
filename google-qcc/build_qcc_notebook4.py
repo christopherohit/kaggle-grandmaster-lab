@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Public Notebook #4 (v3): QCC Verifier Trap — 3.13M Audit, Worst-Gate Margin & Cost Checker (CPU, Internet OFF)."""
+"""Generate Public Notebook #4 (v4): QCC Verifier Trap — 3.13M Audit, Top-2 Gate Margins & Cost Checker (CPU, Internet OFF)."""
 from __future__ import annotations
 
 import argparse
@@ -46,7 +46,7 @@ def make_cells() -> list[dict]:
 - Edit `USER_COSTS`, `USER_DFTHC_METRICS`, or `USER_DQI_SPEC` in **Cell 1** to score your own candidate against exact official verifier formulas, hard gates, and **normalized worst-case gate utilization (`worst_gate_utilization`)**.
 - Download **`/kaggle/working/invsqrt_corner_test_vectors.csv`** (deterministic boundary + carry-overflow stress suite) and **`/kaggle/working/dfthc_gate_utilization_summary.csv`** (per-gate `% of limit` margins).
 
-> **v3 Update** *(suggested by `Mina Gayid` on [discussion #771910](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/discussion/771910#3576422))*: Added **`worst_gate_utilization()`** normalizing every hard gate into `% of limit` (`>= 100%` = FAIL, `< 100%` = PASS). Across all 5 DFTHC gates, **`sample_C45_pass`** actually sits closest to **`E_gap > 3.914898` (`98.7%`, margin `+1.3%`)** — even tighter than `error_2` (`93.2%`) — while **`C=44`** hits **`error_1 = 99.9%`** and **`error_2 = 103.9%`**.
+> **v4 Update** *(follow-up suggestion by `Mina Gayid` on [discussion #771910](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/discussion/771910#3577420))*: **`worst_gate_utilization()`** now reports **both the #1 binding gate and the #2 second-worst gate** (`second_worst_gate`, `second_worst_pct_of_limit`, `gap_to_second_pp`) — distinguishing real headroom improvements from simply shifting the bottleneck (e.g., `sample_C45_pass`: `#1 E_gap = 98.7%`, `#2 error_2 = 93.2%`, gap `5.5 pp`; `C=44`: `#1 error_2 = 103.9%`, `#2 error_1 = 99.9%`, gap `4.0 pp`).
 
 | Setting | Value |
 | --- | --- |
@@ -281,7 +281,7 @@ display(invsqrt_audit_df[["audit_id", "category", "op_range", "observed_value", 
 Exact pure-Python/NumPy implementations matching the official verifiers (zero `scipy` underflow at `delta = 2^-128`):
 - `clopper_pearson_upper_bound(k, n=102400, log2_delta=-128.0)` — matches `verify_submission_dqi.py:139-171`.
 - `check_dfthc_gates(...)` — checks `error_1 < 0.02`, `error_2 < 0.02`, `Lambda > 49.0`, `E_gap > 3.914898`, and `0 < E_gap < 2*Lambda`, and attaches **`worst_gate_utilization`** (`binding_gate`, `% of limit`, relative margin).
-- `worst_gate_utilization(...)` *(New in v3)* — collapses all DFTHC (and optional DQI `eps_plus < 1/16`) hard gates into one decision metric where **`< 100%` = PASS** and **`>= 100%` = FAIL**.
+- `worst_gate_utilization(...)` *(v3 + v4)* — collapses all DFTHC (and optional DQI `eps_plus < 1/16`) hard gates into the **#1 binding gate AND #2 second-worst gate** (`< 100%` = PASS, `>= 100%` = FAIL).
 - `check_qcc_gates_and_score(...)` — computes exact 3-task geometric-mean improvement factor + unified worst-case gate margin across DFTHC and DQI.
 - `build_invsqrt_corner_test_vectors(...)` — exports deterministic boundary & carry-overflow stress addresses to `/kaggle/working/invsqrt_corner_test_vectors.csv` (includes `x=484`, `x=4,617`, `x=1,493,566`, every `2^k ± {0,1,2}`, and the entire `[0x300000..0x3000ff]` window)."""
     )
@@ -350,8 +350,12 @@ def worst_gate_utilization(
     if dqi_eps_plus is not None:
         utils["dqi_eps_lt_0.0625"] = float(dqi_eps_plus) / (1.0 / 16.0)
 
-    worst_gate, worst_u = max(utils.items(), key=lambda kv: kv[1])
+    ranked = sorted(utils.items(), key=lambda kv: kv[1], reverse=True)
+    worst_gate, worst_u = ranked[0]
+    second_gate, second_u = ranked[1] if len(ranked) > 1 else ("none", 0.0)
     margin_pct = 100.0 * (1.0 - worst_u)
+    second_margin_pct = 100.0 * (1.0 - second_u)
+    gap_to_second_pp = 100.0 * (worst_u - second_u)
     status = "PASS" if worst_u < 1.0 else "FAIL"
     return {
         "status": status,
@@ -360,7 +364,14 @@ def worst_gate_utilization(
         "worst_utilization": float(worst_u),
         "worst_pct_of_limit": float(worst_u * 100.0),
         "worst_margin_pct": float(margin_pct),
-        "summary": f"{status} | closest gate: {worst_gate} at {worst_u * 100.0:.1f}% of limit (margin {margin_pct:+.1f}%)",
+        "second_worst_gate": second_gate,
+        "second_worst_pct_of_limit": float(second_u * 100.0),
+        "second_worst_margin_pct": float(second_margin_pct),
+        "gap_to_second_pp": float(gap_to_second_pp),
+        "summary": (
+            f"{status} | #1: {worst_gate} at {worst_u * 100.0:.1f}% (margin {margin_pct:+.1f}%) | "
+            f"#2: {second_gate} at {second_u * 100.0:.1f}% (gap {gap_to_second_pp:.1f} pp)"
+        ),
     }
 
 
@@ -541,6 +552,10 @@ for _, r in dfthc_cliff_df.iterrows():
         "worst_gate": wgu["worst_gate"],
         "worst_pct_of_limit": round(wgu["worst_pct_of_limit"], 2),
         "worst_margin_pct": round(wgu["worst_margin_pct"], 2),
+        "second_worst_gate": wgu["second_worst_gate"],
+        "second_worst_pct_of_limit": round(wgu["second_worst_pct_of_limit"], 2),
+        "second_worst_margin_pct": round(wgu["second_worst_margin_pct"], 2),
+        "gap_to_second_pp": round(wgu["gap_to_second_pp"], 2),
         "summary": wgu["summary"],
     })
 wgu_df = pd.DataFrame(wgu_rows)
@@ -550,9 +565,11 @@ print(f"Saved {wgu_csv} ({len(wgu_df)} probes)")
 for _, wr in wgu_df.iterrows():
     print(f"  {wr['probe_id']:26s} -> {wr['summary']}")
 assert wgu_df.loc[wgu_df["probe_id"] == "sample_C45_pass", "worst_gate"].iloc[0] == "E_gap_gt_3.914898"
+assert wgu_df.loc[wgu_df["probe_id"] == "sample_C45_pass", "second_worst_gate"].iloc[0] == "error_2_lt_0.02"
 assert wgu_df.loc[wgu_df["probe_id"] == "compact_R9_B127_C44_fail", "worst_gate"].iloc[0] == "error_2_lt_0.02"
+assert wgu_df.loc[wgu_df["probe_id"] == "compact_R9_B127_C44_fail", "second_worst_gate"].iloc[0] == "error_1_lt_0.02"
 assert wgu_df.loc[wgu_df["probe_id"] == "compact_R9_B95_C45_fail", "worst_gate"].iloc[0] == "error_1_lt_0.02"
-display(wgu_df[["probe_id", "status", "error_1_pct", "error_2_pct", "E_gap_pct", "Lambda_pct", "worst_gate", "worst_pct_of_limit", "worst_margin_pct"]])
+display(wgu_df[["probe_id", "status", "worst_gate", "worst_pct_of_limit", "second_worst_gate", "second_worst_pct_of_limit", "gap_to_second_pp"]])
 
 # Evaluate user-supplied metrics if edited in Cell 1
 if USER_DFTHC_METRICS is not None and USER_COSTS is not None and USER_DQI_SPEC is not None:
@@ -597,10 +614,14 @@ ax_l.barh(y + bh, near["error_1_pct"], height=bh, color="#2563eb", edgecolor="#1
 ax_l.barh(y, near["error_2_pct"], height=bh, color="#f97316", edgecolor="#9a3412", lw=0.45, label="error_2 / 0.02")
 ax_l.barh(y - bh, near["E_gap_pct"], height=bh, color="#0f766e", edgecolor="#115e59", lw=0.45, label="3.914898 / E_gap")
 ax_l.axvline(100.0, color="#dc2626", ls="--", lw=1.8, label="100% limit (PASS < 100%)")
+# Put labels cleanly inside bars when they sit near 90-100% so zero text crosses the red 100% line!
 for i, r in near.iterrows():
-    ax_l.text(r["error_1_pct"] + 1.5, i + bh, f"{r['error_1_pct']:.1f}%", va="center", fontsize=7.1, color="#1e3a8a", fontweight="bold")
-    ax_l.text(r["error_2_pct"] + 1.5, i, f"{r['error_2_pct']:.1f}%", va="center", fontsize=7.1, color="#9a3412", fontweight="bold")
-    ax_l.text(r["E_gap_pct"] + 1.5, i - bh, f"{r['E_gap_pct']:.1f}%", va="center", fontsize=7.1, color="#115e59", fontweight="bold")
+    for off, col_name, txt_col in [(bh, "error_1_pct", "#1e3a8a"), (0.0, "error_2_pct", "#9a3412"), (-bh, "E_gap_pct", "#115e59")]:
+        val = float(r[col_name])
+        if 80.0 <= val <= 100.5:
+            ax_l.text(val - 2.0, i + off, f"{val:.1f}%", va="center", ha="right", fontsize=6.9, color="white", fontweight="bold")
+        else:
+            ax_l.text(val + 1.8, i + off, f"{val:.1f}%", va="center", ha="left", fontsize=7.0, color=txt_col, fontweight="bold")
 ax_l.set_yticks(y)
 ax_l.set_yticklabels(short_lbls, fontsize=8.6)
 ax_l.set_xlim(0, 175)
@@ -609,7 +630,7 @@ ax_l.set_title("A. Normalized Gate Utilization Near the 100% Boundary", fontsize
 ax_l.legend(loc="lower right", fontsize=7.7, framealpha=0.92)
 ax_l.grid(axis="y", visible=False)
 
-# Right: All 6 probes — single worst-case binding gate utilization (clipped display + exact text for B'=95)
+# Right: All 6 probes — #1 worst-case binding gate + #2 second-worst gate
 all_w = wgu_df.iloc[::-1].reset_index(drop=True)
 all_lbls = [
     "Sample C=45" if p == "sample_C45_pass" else ("R=9, B'=95, C=45" if "B95" in p else f"R=9, B=127, C={p.split('_C')[1].split('_')[0]}")
@@ -620,22 +641,25 @@ colors_w = ["#16a34a" if s == "PASS" else "#dc2626" for s in all_w["status"]]
 yr = np.arange(len(all_w))
 bars_r = ax_r.barh(yr, disp_vals, height=0.58, color=colors_w, alpha=0.86, edgecolor="#0f172a", lw=0.45)
 ax_r.axvline(100.0, color="#7f1d1d", ls="--", lw=1.8, label="100% gate limit")
-gate_short = {"E_gap_gt_3.914898": "E_gap", "error_2_lt_0.02": "error_2", "error_1_lt_0.02": "error_1"}
+gate_short = {"E_gap_gt_3.914898": "E_gap", "error_2_lt_0.02": "err2", "error_1_lt_0.02": "err1"}
 for i, (_, r) in enumerate(all_w.iterrows()):
-    g_lbl = gate_short.get(r["worst_gate"], r["worst_gate"])
+    g1 = gate_short.get(r["worst_gate"], r["worst_gate"])
+    g2 = gate_short.get(r["second_worst_gate"], r["second_worst_gate"])
     if r["worst_pct_of_limit"] > 160.0:
-        ax_r.text(162.0, i, f"{r['worst_pct_of_limit']:,.0f}% ({g_lbl}, clipped)", va="center", fontsize=7.5, color="#7f1d1d", fontweight="bold")
+        ax_r.text(162.5, i, f"#1 {r['worst_pct_of_limit']:,.0f}% ({g1}, clipped)\\n#2 {r['second_worst_pct_of_limit']:,.0f}% ({g2})", va="center", fontsize=6.9, color="#7f1d1d", fontweight="bold")
+    elif r["worst_pct_of_limit"] <= 100.0:
+        ax_r.text(102.5, i, f"#1 {r['worst_pct_of_limit']:.1f}% ({g1}) · #2 {r['second_worst_pct_of_limit']:.1f}% ({g2})", va="center", fontsize=7.0, color="#14532d", fontweight="bold")
     else:
-        ax_r.text(disp_vals[i] + 2.2, i, f"{r['worst_pct_of_limit']:.1f}% ({g_lbl}, {r['worst_margin_pct']:+.1f}%)", va="center", fontsize=7.6, color="#0f172a", fontweight="bold")
+        ax_r.text(disp_vals[i] + 2.4, i, f"#1 {r['worst_pct_of_limit']:.1f}% ({g1}) · #2 {r['second_worst_pct_of_limit']:.1f}% ({g2})", va="center", fontsize=7.0, color="#0f172a", fontweight="bold")
 ax_r.set_yticks(yr)
 ax_r.set_yticklabels(all_lbls, fontsize=8.6)
-ax_r.set_xlim(0, 278)
+ax_r.set_xlim(0, 295)
 ax_r.set_xlabel("Worst-Case Gate Utilization (% of Limit; B'=95 clipped at 160%)")
-ax_r.set_title("B. Single Binding Gate Decision Metric (All 6 Probes)", fontsize=11.0, fontweight="bold", pad=9)
+ax_r.set_title("B. Top-2 Binding Gates Decision Metric (All 6 Probes)", fontsize=11.0, fontweight="bold", pad=9)
 ax_r.legend(loc="lower right", fontsize=7.8, framealpha=0.92)
 ax_r.grid(axis="y", visible=False)
 
-fig.suptitle("QCC DFTHC-SOS — Worst-Case Normalized Gate Utilization (v3, Suggested by Mina Gayid)", fontsize=12.6, fontweight="bold", y=0.985)
+fig.suptitle("QCC DFTHC-SOS — Top-2 Binding Normalized Gates (v4, Suggested by Mina Gayid)", fontsize=12.6, fontweight="bold", y=0.985)
 fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.945])
 wgu_png = OUT_DIR / "qcc_worst_gate_utilization.png"
 fig.savefig(wgu_png, dpi=145, facecolor="white")
@@ -764,7 +788,7 @@ def build_notebook(out_path: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build QCC Notebook v3 (.ipynb).")
+    parser = argparse.ArgumentParser(description="Build QCC Notebook v4 (.ipynb).")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
     build_notebook(args.out)

@@ -3,7 +3,7 @@
 Leak-free educational tables and empirical verifier-trap audits for the [Google Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) competition. Every formula and cost series is derived strictly from public verifier mathematics (`dfthcsos/verify.py`, `invsqrt/verify_submission_invsqrt.py`, `dqi/verify_submission_dqi.py`, and `SCORING_README.md`).
 
 Companion Kaggle Dataset: [**hendrichscullen/google-qcc-verifier-atlas-salt-ledger**](https://www.kaggle.com/datasets/hendrichscullen/google-qcc-verifier-atlas-salt-ledger) (`Usability 10.00 / 10`).  
-Companion Kaggle Notebook: [**hendrichscullen/qcc-verifier-trap-3-13m-audit-cost-checker**](https://www.kaggle.com/code/hendrichscullen/qcc-verifier-trap-3-13m-audit-cost-checker) (upgraded in **v3** with normalized **`worst_gate_utilization()`** & `qcc_worst_gate_utilization.png`, suggested by `Mina Gayid` on discussion `#771910`).
+Companion Kaggle Notebook: [**hendrichscullen/qcc-verifier-trap-3-13m-audit-cost-checker**](https://www.kaggle.com/code/hendrichscullen/qcc-verifier-trap-3-13m-audit-cost-checker) (upgraded in **v4** with top-2 **`worst_gate_utilization()`** [`#1` binding + `#2` second-worst gate] & polished `qcc_worst_gate_utilization.png`, suggested by `Mina Gayid` on discussion `#771910`).
 
 ---
 
